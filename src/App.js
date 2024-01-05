@@ -1,24 +1,38 @@
-import logo from './logo.svg';
 import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Navigate } from "react-router-dom";
+
+import { Suspense, lazy } from "react";
+import "./App.css";
+
+const Loading = lazy(() => import("./components/Loading.js"));
+const Landing = lazy(() => import("./pages/Landing.js"));
+const Login = lazy(() => import("./pages/Login.js"));
+const Verify = lazy(() => import("./pages/Verify.js"));
+const Register = lazy(() => import("./pages/Register.js"));
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <div className="App" >
+      {" "}
+      <BrowserRouter>
+        <Suspense fallback={<Loading />}>
+          <Routes>
+            <Route path="/landing" element={<Landing />} />
+            <Route path="/loading" element={<Loading />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/verify" element={<Verify />} />
+            <Route path="/register" element={<Register />} />
+            {/* <Route path="/home" element={<Home />} />
+            <Route path="/letsPlay" element={<LetsPlay />} />
+            <Route path="/miniGame" element={<MiniGame />} />
+            <Route path="/upload" element={<Upload />} />
+            <Route path="/rewards/submissions" element={<Rewards />} /> */}
+            <Route path="*" element={<Navigate to="/login" />} />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </div >
   );
 }
 

@@ -1,38 +1,79 @@
 .App {
   text-align: center;
+  max-width: 500px;
+  margin: 0 auto
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.bauhaus {
+  font-family: Bauhaus;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.montserrat {
+  font-family: 'Montserrat', sans-serif;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+#loading-container {
+  background-image: url('./assets/Landing\ -\ 1.png');
+  height: 100vh;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.content-container {
+  padding: 40% 10px;
+  position: relative;
+}
+
+.left-triangle {
+  width: 16px;
+  height: 16px;
+  background-color: #fe5000;
+  clip-path: polygon(100% 0, 0 51%, 100% 100%);
+  position: fixed;
+  top: 40%;
+}
+
+.right-triangle {
+  width: 16px;
+  height: 16px;
+  background-color: #fe5000;
+  clip-path: polygon(0 0, 100% 46%, 0 100%);
+  position: fixed;
+  top: 40%;
+  right: 3%;
+}
+
+.landing-btn {
+  height: 40px;
+  font-size: 17px;
+  margin-top: 30px;
+  width: 90%;
+  background-color: #fe5000;
+  color: white;
+  font-weight: 600;
+}
+
+.landing-btn:disabled {
+  background-color: #9c9c9c;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.modal-overlay {
+  background-color: rgba(0, 0, 0, 0.8);
+  height: 100vh;
+  width: 100%;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.ant-input:disabled {
+  color: black;
+}
+
+.ant-checkbox-checked .ant-checkbox-inner {
+  background-color: #fe5000;
+  border-color: #fe5000;
+}
+
+.ant-modal-content {
+  background-color: #fff3ed !important;
 }
