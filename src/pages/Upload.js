@@ -1,0 +1,265 @@
+import { Button, Form, Input, DatePicker, Carousel, Modal } from "antd";
+import { useRef } from "react";
+import { useState } from "react";
+import trash from '../assets/icons/camera (1) 1.png';
+import info from '../assets/icons/Frame 2608150.png';
+import uploadIcon from '../assets/icons/file-upload 1.png';
+import BottomBar from '../components/BottomBar';
+import physicalSample from '../assets/Group 38238(1).png'
+import onlineSample from '../assets/Group 22744.png'
+
+const Upload = () => {
+  const [imageUrl, setImageUrl] = useState(null);
+  const [imageFile, setImageFile] = useState(null);
+  const [date, setDate] = useState(null)
+  const [disabled, setDisabled] = useState(true);
+  const [sample, setSample] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('')
+  const uploadref = useRef();
+
+
+  const handleDisplayImage = (e) => {
+    let render = new FileReader();
+
+    if (e.target.files[0]) {
+      setImageFile(e.target.files[0]);
+      render.readAsDataURL(e.target.files[0]);
+      render.onload = (res) => {
+        setImageUrl(res.target.result);
+      };
+    }
+  };
+
+  const onChangeDate = (date, dateString) => {
+    setDate(dateString);
+  };
+
+  // const submitForm = async (values) => {
+  //   if (imageFile) {
+  //     setLoading(true);
+  //     try {
+  //       const res = await authApi.upload({
+  //         ...values,
+  //         resubmitId: location.state.resubmitId ? location.state.resubmitId : null,
+  //         campaign: location.state.campaign,
+  //         brand: location.state.brand,
+  //         number: user && user.number,
+  //         receiptDate: date,
+  //         image: imageFile,
+  //       });
+  //       if (res) {
+  //         setLoading(false);
+  //         setIsModalOpen(true);
+  //       }
+  //     } catch (err) {
+  //       setLoading(false);
+  //       console.error(err);
+  //       message.error(err.response.data.error);
+  //     }
+  //   } else {
+  //     setLoading(false);
+  //     setError("Please upload an image");
+  //   }
+  // };
+
+  return (
+    <div id="upload-page" className="px-3">
+      <h3 className="font-weight-bold m-auto bauhaus mt-5">Upload Receipt</h3>
+      <div className="upload-receipt-input-file-box">
+        {imageUrl ? (
+          <>
+            <img
+              src={imageUrl}
+              alt="receipt"
+              style={{
+                maxWidth: "100%",
+                maxHeight: "100%",
+                height: "100%",
+                width: "100%",
+                objectFit: "cover",
+              }}
+            />
+            <img
+              src={trash}
+              alt=""
+              onClick={() => { setConfirm(true) }}
+              style={{
+                width: '42px',
+                position: "absolute",
+                zIndex: "99",
+                right: "5%",
+                top: "5%",
+              }}
+            />
+          </>
+        ) : (
+          <div className="upload-receipt-input-file-grid">
+            <div className="upload-receipt-input-file-textone">
+              <img
+                style={{ width: '32px' }}
+                onClick={() => uploadref.current.click()}
+                className="m-auto fit-contain cursor-pointer"
+                src={uploadIcon}
+              />
+              <p className="t-white">Upload a photo of your receipt</p>
+              {error ? <span className="t-red">{error}</span> : null}
+            </div>
+            <img
+              style={{ width: '26px', right: '3%', bottom: '5%' }}
+              onClick={() => setSample(true)}
+              className="align-right pos-abs d-block info cursor-pointer"
+              src={info}
+              alt=""
+            />
+          </div>
+        )}
+        <input
+          type="file"
+          name="receiptImage"
+          accept="image/*"
+          ref={uploadref}
+          onChange={(e) => handleDisplayImage(e)}
+          style={{ width: "0px", height: "0px", opacity: "0" }}
+          required
+        />
+      </div>
+      <Form>
+        <h3 className="align-left">Receipt Amount</h3>
+        <Form.Item
+          name="receiptAmount"
+          rules={[
+            {
+              required: true,
+              message: "Receipt amount is required",
+            },
+            {
+              validator: (_, value) => {
+                let regNumber = /^\d{0,8}(\.\d{0,2})?$/;
+                if (!regNumber.test(value)) {
+                  return Promise.reject(
+                    new Error(
+                      "Invalid price format. Supported price format is 'XX.XX' OR 'XX'"
+                    )
+                  );
+                } else {
+                  return Promise.resolve();
+                }
+              },
+            },
+          ]}
+        >
+          <Input
+            type="number"
+            style={{
+              paddingTop: "8px",
+              paddingBottom: "8px",
+            }}
+            className="mt-1 receipt-input"
+            placeholder="Enter the amount"
+            min={50}
+            step={0.01}
+          />
+        </Form.Item>
+        <h3 className="align-left">Receipt Date</h3>
+        <Form.Item
+          name="receiptDate"
+          rules={[
+            {
+              required: true,
+              message: "Receipt date is required",
+            },
+          ]}
+        >
+          <DatePicker
+            onChange={onChangeDate}
+            className="mt-1 full-width receipt-date receipt-input"
+            placeholder="DD/MM/YYYY"
+          // size="large"
+          />
+        </Form.Item>
+        <h3 className="align-left">Receipt Number</h3>
+        <Form.Item
+          name="receiptNo"
+          rules={[
+            {
+              required: true,
+              message: "Receipt number is required",
+            },
+          ]}
+        >
+          <Input
+            style={{
+              paddingTop: "8px",
+              paddingBottom: "8px",
+            }}
+            className="mt-1 receipt-input"
+            placeholder="Enter receipt number"
+          />
+        </Form.Item>
+
+        <Button
+          style={{
+            marginTop: "auto",
+          }}
+          loading={loading}
+          disabled={disabled}
+          htmlType="submit"
+          className='my-1 mt-3 form-submit-btn landing-btn'
+        >
+          Submit
+        </Button>
+      </Form>
+      <BottomBar />
+      <Modal
+        open={sample}
+        cancelButtonProps={{ style: { display: 'none' } }}
+        okButtonProps={{ style: { display: 'none' } }}
+        centered
+        className="sample-modal"
+        onCancel={() => setSample(false)}
+      >
+        <div className="carousel-container">
+          <Carousel
+          // autoplay
+          >
+            <div className="mt-5">
+              <h2 className="align-center">Receipt Sample</h2>
+              <p className="align-center">Sample of physical receipt:</p>
+              <img className="mt-2" src={physicalSample} alt="" />
+            </div>
+            <div className="mt-5">
+              <h2 className="align-center">Receipt Sample</h2>
+              <p className="align-center">Sample of e-commerce receipt:</p>
+              <img src={onlineSample} style={{ maxHeight: '330px' }} className="mt-2 full-width fit-contain" alt="" />
+            </div>
+          </Carousel>
+        </div>
+      </Modal >
+      <Modal
+        open={confirm}
+        cancelButtonProps={{ style: { display: 'none' } }}
+        okButtonProps={{ style: { display: 'none' } }}
+        centered
+        closable={false}
+        onCancel={() => setConfirm(false)}
+      >
+        <div className="align-center">
+          <h2 className="mt-2">Are you sure?</h2>
+          <p className="mt-1 t-grey">Are you sure you want to delete this item?</p>
+          <Button onClick={() => setConfirm(false)} className="border-btn" style={{ width: '40%', borderRadius: '12px', fontWeight: '700' }}>Cancel</Button>
+          <Button onClick={() => {
+            setImageUrl(null);
+            setConfirm(false)
+          }}
+            style={{ fontWeight: '700', width: '40%', borderRadius: '12px' }} className="ml-2 landing-btn">
+            Delete
+          </Button>
+        </div>
+      </Modal>
+    </div >
+  )
+}
+
+export default Upload;

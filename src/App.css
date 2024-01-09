@@ -12,6 +12,31 @@
   font-family: 'Montserrat', sans-serif;
 }
 
+.orange-bubble {
+  background-color: #fe5000; 
+  /* transform: translateY(-20%); */
+  padding: 6px;
+  border-radius: 20px;
+}
+
+#bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  box-shadow: 0px -2px 4px 0px rgba(0, 0, 0, 0.25);
+  height: 8vh;
+  width: 100%;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-evenly;
+  padding: 0 20px;
+  align-items: center;
+  background-color: white;
+  z-index: 1000;
+  object-fit: contain;
+  color: #febc9e;  
+}
+
 #loading-container {
   background-image: url('./assets/Landing\ -\ 1.png');
   height: 100vh;
@@ -54,6 +79,17 @@
   font-weight: 600;
 }
 
+.border-btn {
+  height: 40px;
+  font-size: 17px;
+  margin-top: 30px;
+  width: 90%;
+  border: 2px solid #fe5000;
+  background-color: transparent;
+  color: #fe5000;
+  font-weight: 600;
+}
+
 .landing-btn:disabled {
   background-color: #9c9c9c;
   color: white;
@@ -63,6 +99,147 @@
   background-color: rgba(0, 0, 0, 0.8);
   height: 100vh;
   width: 100%;
+}
+
+.home-content {
+  background: url('./assets/Rectangle 22699.png');
+  height: fit-content;
+  position: absolute;
+  z-index: 10;
+  width: 100%;
+  top: 23%;
+}
+
+.details-card {
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.25);
+  background: white;
+  transform: translateY(-10%);
+  border-radius: 20px;
+}
+
+.features-container {
+  /* width: 52px; */
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  padding: 10px;
+  height: fit-content;
+}
+
+.line {
+  margin: 0 auto;
+  border-right: 2px solid black;
+  height: 28px;
+  align-self: center;
+}
+
+.grey-box {
+  border-top: 4px solid #eeeeee;
+  border-bottom: 4px solid #eeeeee;
+  width: 100%;
+  margin-top: 30px;
+  /* position: fixed; */
+  /* left: 0; */
+  /* top: 60%; */
+}
+
+.status-container {
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  padding: 10px 5px;
+  justify-content: center;
+  margin: 15px 0;
+  font-size: 14px;
+  border-radius: 8px;
+  width: 120px;
+  white-space: nowrap;
+}
+
+.x-scrolling {
+  overflow-x: scroll;
+}
+
+.reward {
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  width: 38vw;
+  height: 210px;
+  padding: 8px;
+  max-height: 220px;
+}
+
+.img-container {
+  width: 100%;
+  max-width: 100%;
+  height: 55%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.plus-btn {
+  display: flex;
+  align-items: self-end;
+  background-color: #fe5000;
+  color: white;
+  border-radius: 12px;
+  width: 24px;
+  height: 24px;
+  justify-content: center;
+}
+
+.upload-receipt-input-file-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:#f66522;
+  color: white;
+  border-radius: 10px;
+  height: 180px;
+  margin: 20px auto;
+  width: 100%;
+  box-shadow: 0px 0px 26px rgba(0, 0, 0, 0.13);
+  position: relative;
+}
+
+.receipt-input {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: white;
+  border: 1px solid black;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.carousel-container {
+  /* background-image: url('./assets/Group\ 2.png'); */
+  /* background-size: contain; */
+  /* background-repeat: no-repeat; */
+  height: 490px;
+  width: 100%;
+  /* background-position: center; */
+}
+
+/* ANTD STYLING */
+
+.ant-slider {
+  cursor: default !important;
+}
+
+.ant-slider.ant-slider-disabled .ant-slider-handle::after {
+  background-image: url(./assets/icons/Layer_1\(3\).png);
+  background-size: contain;
+  background-position: top;
+  background-color: #fe5000;
+  box-shadow: 0 0 0 1px #fe5000;
+  width: 18px;
+  height: 18px;
+  top: -5%;
+  cursor: default;
+}
+
+.ant-tooltip-open {
+  display: none;
 }
 
 .ant-input:disabled {
@@ -76,4 +253,56 @@
 
 .ant-modal-content {
   background-color: #fff3ed !important;
+}
+
+.sample-modal > .ant-modal-content {
+  background-color: white !important;
+}
+
+.ant-slider.ant-slider-disabled .ant-slider-track {
+  background-color: #fe5000 !important;
+}
+
+.ant-slider.ant-slider-disabled .ant-slider-rail {
+  background-color: #feb695 !important;
+}
+
+.ant-select-selector {
+  border: 1px solid #feb695 !important;
+}
+
+.ant-select-arrow {
+  color: #feb695 !important;
+}
+
+.slick-dots li.slick-active {
+  width: 16px !important;
+}
+
+.slick-dots > li > button {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 100% !important;
+  background: #fff3ed !important;
+  opacity: 1 !important
+}
+
+.slick-dots li.slick-active button {
+  background: #fe5000 !important;
+}
+
+/* .ant-carousel {
+  transform: translateY(43%);
+} */
+
+/* .ant-carousel .slick-list .slick-slide {
+  display: grid;
+  place-items: center;
+} */
+
+
+@media screen and (max-height: 780px) {
+  .details-card {
+    transform: translateY(-0%);
+  }
 }
