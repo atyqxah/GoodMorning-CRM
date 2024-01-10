@@ -13,13 +13,23 @@
 }
 
 .orange-bubble {
-  background-color: #fe5000; 
+  background-color: #fe5000;
+  width: 42px;
+  height: 42px;
   /* transform: translateY(-20%); */
   padding: 6px;
-  border-radius: 20px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#pointShop-page {
+  overflow-y: hidden;
 }
 
 #bottom-bar {
+  max-width: 500px;
   position: fixed;
   bottom: 0;
   left: 0;
@@ -118,7 +128,7 @@
 }
 
 .features-container {
-  /* width: 52px; */
+  cursor: pointer;
   box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.25);
   border-radius: 10px;
   padding: 10px;
@@ -188,6 +198,12 @@
   justify-content: center;
 }
 
+.plus-btn.small {
+  width: 18px;
+  height: 18px;
+  align-items: center;
+}
+
 .upload-receipt-input-file-box {
   display: flex;
   justify-content: center;
@@ -219,6 +235,76 @@
   width: 100%;
   /* background-position: center; */
 }
+
+.point-tab {
+  font-size: 18px;
+  border-radius: 12px;
+  width: 50%;
+  text-align: center;
+  padding: 15px 20px;
+  box-shadow: 0px -2px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.point-tab.selected-tab {
+background-color: #fff3ed;
+}
+
+.point-rewards {
+  /* position: relative; */
+  transform: translateY(-1%);
+  background: #fff3ed;
+  /* background-color: #fff3ed; */
+  height: 80vh;
+  display: flex;
+}
+
+.point-rewards > div > ul {
+  border-right: 1px solid #f66522;
+  height: 100%;
+}
+
+.total-points-display {
+  display: flex;
+  justify-content: space-between;
+  position: fixed;
+  left: 0;
+  bottom: 8%;
+  padding: 10px 15px 15px;
+  background-color: white;
+  width: 100%;
+}
+
+.add-to-cart-container {
+  background-color: #fe5000;
+  height: 175px;
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  color: white;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+.reward-card {
+  box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.25);
+  padding: 15px;
+  background-color: white;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+.copied {
+  position: fixed;
+  top: 50%;
+  right: 20%;
+  background-color: rgba(18, 16, 16, 0.85);
+  /* opacity: .7; */
+  width: 55%;
+  margin: 0 auto;
+  padding: 20px 10px;
+  border-radius: 10px;
+}
+
 
 /* ANTD STYLING */
 

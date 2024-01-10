@@ -4,19 +4,21 @@ import uploadIcon from '../assets/icons/Vector(7).png'
 import historyIcon from '../assets/icons/g2037.png'
 import profileIcon from '../assets/icons/g362.png'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 const BottomBar = () => {
   const navigate = useNavigate()
-  const [activePage, setActivePage] = useState('');
+  const url = useLocation()
+  const [activePage, setActivePage] = useState(url ? url.pathname.split('/')[1] : '');
+  console.log(url)
 
   const navClick = (page) => {
     if (page === 'home') {
       setActivePage('home')
       navigate('/home')
-    } else if (page === 'rewards') {
-      setActivePage('rewards')
-
+    } else if (page === 'pointShop') {
+      setActivePage('pointShop')
+      navigate('/pointShop')
     } else if (page === 'upload') {
       setActivePage('upload')
       navigate('/upload')
@@ -31,32 +33,32 @@ const BottomBar = () => {
 
   return (
     <div id="bottom-bar" className="d-flex justify-content-between">
-      <div>
-        <div className={activePage === 'home' ? 'orange-bubble' : null} onClick={() => navClick('home')}>
+      <div className='center-grid'>
+        <div className={`cursor-pointer ${activePage === 'home' ? 'orange-bubble' : null}`} onClick={() => navClick('home')}>
           <img src={homeIcon} alt="" />
         </div>
         <p>Home</p>
       </div>
-      <div>
-        <div className={activePage === 'rewards' ? 'orange-bubble' : null} onClick={() => navClick('rewards')}>
+      <div className='center-grid'>
+        <div className={`cursor-pointer ${activePage === 'pointShop' || activePage === 'reward' ? 'orange-bubble' : null}`} onClick={() => navClick('pointShop')}>
           <img src={rewardsIcon} alt="" />
         </div>
         <p>Rewards</p>
       </div>
-      <div>
-        <div className={activePage === 'upload' ? 'orange-bubble' : null} onClick={() => navClick('upload')}>
+      <div className='center-grid'>
+        <div className={`cursor-pointer ${activePage === 'upload' ? 'orange-bubble' : null}`} onClick={() => navClick('upload')}>
           <img src={uploadIcon} alt="" />
         </div>
         <p>Upload Receipt</p>
       </div>
-      <div>
-        <div className={activePage === 'history' ? 'orange-bubble' : null} onClick={() => navClick('history')}>
+      <div className='center-grid'>
+        <div className={`cursor-pointer ${activePage === 'history' ? 'orange-bubble' : null}`} onClick={() => navClick('history')}>
           <img src={historyIcon} alt="" />
         </div>
         <p>History</p>
       </div>
-      <div>
-        <div className={activePage === 'profile' ? 'orange-bubble' : null} onClick={() => navClick('profile')}>
+      <div className='center-grid'>
+        <div className={`cursor-pointer ${activePage === 'profile' ? 'orange-bubble' : null}`} onClick={() => navClick('profile')}>
           <img src={profileIcon} alt="" />
         </div>
         <p>Profile</p>

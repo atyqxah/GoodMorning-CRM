@@ -1,9 +1,20 @@
 import { Form, Input, Button } from 'antd';
 import loginImg from '../assets/Group 1.png'
 import { useState } from 'react';
+import checkInputFormat from '../utils/misc/validation';
 
 const Login = () => {
   const [disabled, setDisabled] = useState(true)
+
+  const validator = async (rule, value) => {
+    const { result, message } = checkInputFormat({ [rule.field]: value });
+    if (!result) {
+      setDisabled(true);
+      return Promise.reject(new Error(message));
+    } else {
+      setDisabled(false);
+    }
+  };
 
   return (
     <div id='login-page' className='px-2'>
@@ -14,7 +25,7 @@ const Login = () => {
         <Form.Item
           name='number'
           rules={[
-            // { validator },
+            { validator },
             {
               required: true,
               message: 'Phone number is required'
@@ -33,14 +44,14 @@ const Login = () => {
               style={{ width: '78%', border: '2px solid grey' }}
             />
           </div>
-          <Form.Item>
-            <Button disabled={disabled} style={{ width: '100%' }} className='mt-5 landing-btn'>
-              Login
-            </Button>
-          </Form.Item>
+        </Form.Item>
+        <Form.Item>
+          <Button disabled={disabled} style={{ width: '100%' }} className='mt-5 landing-btn'>
+            Login
+          </Button>
         </Form.Item>
       </Form>
-    </div>
+    </div >
   )
 }
 

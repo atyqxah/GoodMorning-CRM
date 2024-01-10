@@ -4,7 +4,6 @@ import successImg from '../assets/icons/Group 38257.png'
 const SuccessModal = ({ success, setSuccess }) => {
   return (
     <div>
-      <div className="modal-overlay"></div>
       <Modal
         open={success}
         okButtonProps={{ style: { display: 'none' } }}

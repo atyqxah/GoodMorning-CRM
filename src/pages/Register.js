@@ -3,11 +3,22 @@ import registerImg from '../assets/Group 1(1).png'
 import { useState } from 'react';
 import SuccessModal from '../components/SuccessModal';
 import UnsuccessModal from '../components/UnsuccessfulModal';
+import checkInputFormat from '../utils/misc/validation';
 
 const Register = () => {
   const [disabled, setDisabled] = useState(true)
   const [success, setSuccess] = useState(false);
   const [unsuccess, setUnsuccess] = useState(false);
+
+  const validator = async (rule, value) => {
+    const { result, message } = checkInputFormat({ [rule.field]: value });
+    if (!result) {
+      setDisabled(true);
+      return Promise.reject(new Error(message));
+    } else {
+      setDisabled(false);
+    }
+  };
 
   return (
     <div id='register-page' className='px-2'>
@@ -18,7 +29,7 @@ const Register = () => {
         <Form.Item
           name='name'
           rules={[
-            // { validator },
+            { validator },
             {
               required: true,
               message: 'Full name is required'
@@ -34,7 +45,7 @@ const Register = () => {
         <Form.Item
           name='number'
           rules={[
-            // { validator },
+            { validator },
             {
               required: true,
               message: 'Phone number is required'
@@ -55,9 +66,9 @@ const Register = () => {
           </div>
         </Form.Item>
         <Form.Item
-          name='name'
+          name='email'
           rules={[
-            // { validator },
+            { validator },
             {
               required: true,
               message: 'Email is required'

@@ -396,6 +396,11 @@ body {
   font-size: 20px;
 }
 
+.center-grid {
+  display: grid;
+  place-items: center;
+}
+
 .d-flex {
   display: flex !important;
 }

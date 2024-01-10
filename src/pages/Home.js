@@ -2,7 +2,7 @@ import { Slider, Select } from 'antd';
 import banner from '../assets/Mask group.png';
 import gmLogo from '../assets/icons/Layer_1(1).png';
 import personIcon from '../assets/icons/kk.png';
-import coin from '../assets/icons/Group 21.png';
+import coin from '../assets/icons/Group 21(1).png';
 import pointShopImg from '../assets/icons/Group 38249.png';
 import referImg from '../assets/icons/Group 38248.png';
 import badgesImg from '../assets/icons/Group 38247.png';
@@ -15,8 +15,16 @@ import ewalletImg from '../assets/MicrosoftTeams-image (8) 1(1).png'
 import cookwareImg from '../assets/image 70(2).png'
 import pediasureImg from '../assets/Frame 2608163.png'
 import BottomBar from '../components/BottomBar';
+import { useState } from 'react';
+import ConstructionModal from '../components/ConstructionModal';
+import { useNavigate } from 'react-router-dom';
+import { homeArr } from '../utils/rewardsArr';
+
+console.log(homeArr)
 
 const Home = () => {
+  const navigate = useNavigate()
+  const [construction, setConstruction] = useState(false);
 
   const handleChange = (value) => {
 
@@ -34,7 +42,7 @@ const Home = () => {
               </div>
               <div className='ml-2 full-width'>
                 <h3 style={{ fontSize: '24px' }} className="bauhaus align-left">Lisa Ismail</h3>
-                <Slider tooltip={{ open: false }} defaultValue={50} disabled={true} />
+                <Slider tooltip={{ open: false }} value={50} disabled={true} />
                 <p style={{ marginTop: '-5px', fontWeight: "600" }} className="t-lgrey xs-t align-right">250 more to GOLD</p>
               </div>
             </div>
@@ -48,16 +56,16 @@ const Home = () => {
           </div>
         </div>
         <div className="d-flex px-3 justify-content-between">
-          <div className="features-container"><img src={pointShopImg} alt="" /></div>
-          <div className="features-container"><img src={referImg} alt="" /></div>
-          <div className="features-container"><img src={badgesImg} alt="" /></div>
+          <div onClick={() => navigate('/pointShop', { state: 'point' })} className="features-container"><img src={pointShopImg} alt="" /></div>
+          <div onClick={() => setConstruction(true)} className="features-container"><img src={referImg} alt="" /></div>
+          <div onClick={() => setConstruction(true)} className="features-container"><img src={badgesImg} alt="" /></div>
           <div className="features-container"><img src={redPacket} style={{ width: '50px' }} alt="" /></div>
         </div>
         <div style={{ marginTop: '5px' }} className='px-3 d-flex justify-content-between small-t align-center'>
           <p>Point Shop</p>
           <p style={{ marginRight: '5px' }}>Refer & Earn</p>
-          <p style={{ marginRight: '8px' }}>Badges</p>
-          <p>Red Packet</p>
+          <p>Badges</p>
+          <p>Spend & Win</p>
         </div>
         <div className='grey-box px-3'>
           <div className="mt-1 d-flex">
@@ -123,7 +131,7 @@ const Home = () => {
               ]}
             />
           </div>
-          <div className="d-flex mt-1 xs-t" style={{ alignItems: 'center' }}>
+          <div className="d-flex mt-1 xs-t" style={{ alignItems: 'center', justifyContent: 'center' }}>
             <span className='small-t no-wrap'>Redeem RM5 </span>
             <img className='fit-contain align-center' src={tngLogoMini} alt="" />
             <span className='no-wrap small-t'>eWallet Credit for every Purchase*</span>
@@ -139,83 +147,86 @@ const Home = () => {
         </div>
         <div className="d-flex px-2">
           <h2 style={{ fontSize: '20px', fontWeight: '600' }} className='mt-1'>Popular Rewards</h2>
-          <span className="t-lgrey xs-t mt-2" style={{ marginLeft: 'auto' }}>View All</span>
+          <span className="cursor-pointer t-lgrey xs-t mt-2" style={{ marginLeft: 'auto' }}>View All</span>
         </div>
         <div className="x-scrolling d-flex px-2 mt-2 pb-5">
-          {/* {rewards && rewards.length */}
-          {/* // ? rewards.map((e, i) => { */}
-          {/* // return ( */}
-          <div className="mr-1 mt-1">
-            <div className="reward">
-              <div className="img-container">
-                <img
-                  style={{
-                    objectFit: "contain",
-                    borderRadius: "10px",
-                    width: "90%",
-                  }}
-                  src={ewalletImg}
-                  alt=""
-                />
-              </div>
-              <p className="align-left font-weight-bold small-t">RM10 Touch n' Go</p>
-              <p className="align-left font-weight-boldish t-grey mb-1" style={{ marginTop: '5px', fontSize: '10px' }}>
-                eWallet Reload Pin
-              </p>
-              <div className="d-flex justify-content-between">
-                <span className='align-left xs-t'>50 pts</span>
-                <div className="plus-btn"><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
-              </div>
-            </div>
-          </div>
-          <div className="mr-1 mt-1">
-            <div className="reward">
-              <div className="img-container">
-                <img
-                  style={{
-                    objectFit: "contain",
-                    borderRadius: "10px",
-                    width: "90%",
-                  }}
-                  src={ewalletImg}
-                  alt=""
-                />
-              </div>
-              <p className="align-left font-weight-bold small-t">RM10 Touch n' Go</p>
-              <p className="align-left font-weight-boldish t-grey mb-1" style={{ marginTop: '5px', fontSize: '10px' }}>
-                eWallet Reload Pin
-              </p>
-              <div className="d-flex justify-content-between">
-                <span className='align-left xs-t'>50 pts</span>
-                <div className="plus-btn"><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
-              </div>            </div>
-          </div>
-          <div className="mr-1 mt-1">
-            <div className="reward">
-              <div className="img-container">
-                <img
-                  style={{
-                    objectFit: "contain",
-                    borderRadius: "10px",
-                    width: "90%",
-                  }}
-                  src={ewalletImg}
-                  alt=""
-                />
-              </div>
-              <p className="align-left font-weight-bold small-t">RM10 Touch n' Go</p>
-              <p className="align-left font-weight-boldish t-grey mb-1" style={{ marginTop: '5px', fontSize: '10px' }}>
-                eWallet Reload Pin
-              </p>
-              <div className="d-flex justify-content-between">
-                <span className='align-left xs-t'>50 pts</span>
-                <div className="plus-btn"><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
-              </div>
-            </div>
-          </div>
+          {homeArr && homeArr.length
+            ? homeArr.map((e, i) => {
+              return (
+                <div key={i} className="mr-1 mt-1">
+                  <div className="reward">
+                    <div className="img-container">
+                      <img
+                        style={{
+                          objectFit: "contain",
+                          borderRadius: "10px",
+                          width: "90%",
+                        }}
+                        src={e.image}
+                        alt=""
+                      />
+                    </div>
+                    <p className="align-left font-weight-bold small-t">{e.name}</p>
+                    <p className="align-left font-weight-boldish t-grey mb-1" style={{ marginTop: '5px', fontSize: '10px' }}>
+                      {e.desc}
+                    </p>
+                    <div className="d-flex justify-content-between">
+                      <span className='align-left xs-t'>{e.points} pts</span>
+                      <div className="plus-btn"><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
+                    </div>
+                  </div>
+                </div>
+                // <div className="mr-1 mt-1">
+                //   <div className="reward">
+                //     <div className="img-container">
+                //       <img
+                //         style={{
+                //           objectFit: "contain",
+                //           borderRadius: "10px",
+                //           width: "90%",
+                //         }}
+                //         src={cookwareImg}
+                //         alt=""
+                //       />
+                //     </div>
+                //     <p className="align-left font-weight-bold small-t">Cookware</p>
+                //     <p className="align-left font-weight-boldish t-grey mb-1" style={{ marginTop: '5px', fontSize: '10px' }}>
+                //       5-piece Cookware Set
+                //     </p>
+                //     <div className="d-flex justify-content-between">
+                //       <span className='align-left xs-t'>50 pts</span>
+                //       <div className="plus-btn"><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
+                //     </div>            </div>
+                // </div>
+                // <div className="mr-1 mt-1">
+                //   <div className="reward">
+                //     <div className="img-container">
+                //       <img
+                //         style={{
+                //           objectFit: "contain",
+                //           borderRadius: "10px",
+                //           width: "90%",
+                //         }}
+                //         src={pediasureImg}
+                //         alt=""
+                //       />
+                //     </div>
+                //     <p className="align-left font-weight-bold small-t">GSure</p>
+                //     <p className="align-left font-weight-boldish t-grey mb-1" style={{ marginTop: '5px', fontSize: '10px' }}>
+                //       7 Satchets (60g)
+                //     </p>
+                //     <div className="d-flex justify-content-between">
+                //       <span className='align-left xs-t'>50 pts</span>
+                //       <div className="plus-btn"><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
+                //     </div>
+                //   </div>
+                // </div>
+              )
+            }) : null}
           <br />
         </div>
       </div>
+      <ConstructionModal setConstruction={setConstruction} construction={construction} />
       <BottomBar />
     </div>
   )

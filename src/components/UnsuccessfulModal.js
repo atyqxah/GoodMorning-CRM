@@ -5,7 +5,6 @@ const UnsuccessModal = ({ unsuccess, setUnsuccess }) => {
   console.log(setUnsuccess)
   return (
     <div>
-      <div className="modal-overlay"></div>
       <Modal
         open={unsuccess}
         okButtonProps={{ style: { display: 'none' } }}

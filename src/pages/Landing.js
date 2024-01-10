@@ -32,7 +32,7 @@ const Landing = () => {
                 setSlide(slide - 1)
               }
             }}></div>
-            <img style={{ width: '80%', marginTop: '10%' }} src={slide2} alt="" />
+            <img style={{ width: '72%', marginTop: '10%' }} src={slide2} alt="" />
             <div className="right-triangle" onClick={() => {
               if (slide < 3) {
                 setSlide(slide + 1)
@@ -47,7 +47,7 @@ const Landing = () => {
                 setSlide(slide - 1)
               }
             }}></div>
-            <img style={{ width: '80%', marginTop: '10%' }} src={slide3} alt="" />
+            <img style={{ width: '72%', marginTop: '10%' }} src={slide3} alt="" />
             <div className="right-triangle"></div>
             <p className="bauhaus" style={{ fontSize: '34px' }}>Collect Points</p>
             <p className="mt-2 small-t">Collect more points to unlock the tier and redeem exciting rewards!​</p>
