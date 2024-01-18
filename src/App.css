@@ -118,6 +118,7 @@
   z-index: 10;
   width: 100%;
   top: 23%;
+  max-width: 500px;
 }
 
 .details-card {
@@ -131,8 +132,9 @@
   cursor: pointer;
   box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.25);
   border-radius: 10px;
-  padding: 10px;
   height: fit-content;
+  max-width: 72px;
+  max-height: 72px;
 }
 
 .line {
@@ -173,7 +175,7 @@
   box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.25);
   border-radius: 12px;
   width: 38vw;
-  height: 210px;
+  height: 200px;
   padding: 8px;
   max-height: 220px;
 }
@@ -274,6 +276,13 @@ background-color: #fff3ed;
   width: 100%;
 }
 
+.filter-active {
+  background-color: #fe5000;
+  color: white;
+  border-radius: 20px;
+  padding: 2px 0;
+}
+
 .add-to-cart-container {
   background-color: #fe5000;
   height: 175px;
@@ -283,6 +292,44 @@ background-color: #fff3ed;
   position: fixed;
   bottom: 0;
   width: 100%;
+}
+
+.pickup-container {
+    background-color: white !important;
+    border-radius: 10px;
+    padding-left: 16px;
+    height: 10vh;
+    padding-top: 10px;
+  }
+
+.change-outlet-btn {
+    width: 45%;
+    background-color:black !important;
+    padding: 10px 16px;
+    border-radius: 20px 0px 10px 0px;
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    color: white;
+}
+
+.adjust-quantity-btn {
+  border-radius: 50px;
+  width: 16px;
+  height: 16px;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ant-checkbox-input {
+  background-color: aliceblue;
+  
+}
+
+.add-to-cart-width {
+    width: 80%;
 }
 
 .reward-card {
@@ -305,6 +352,81 @@ background-color: #fff3ed;
   border-radius: 10px;
 }
 
+.delivery-details-font {
+    /* font-family: Hero New; */
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 35px;
+    letter-spacing: 0em;
+}
+
+.max-address-font {
+    /* font-family: Hero New; */
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 17px;
+    letter-spacing: 0em;
+    text-align: center;
+    position:relative;
+    top: 12px;
+    color: #454545;
+}
+
+.address-card {
+  box-shadow: 0px 0px 23px 0px rgba(0, 0, 0, 0.1);
+    background-color: white !important;
+    border-radius: 10px;
+    padding-left: 16px;
+    /* height: 15vh; */
+    padding-top: 10px
+  }
+
+.edit-address-btn {
+  margin-left: auto;
+    width: 55%;
+    font-size: 14px;
+    background-color: #fff3ed !important;
+    height: 4vh;
+    border-bottom-right-radius: 10px;
+    border-top-left-radius: 15px;
+    /* position: absolute; */
+    /* right: 0; */
+    /* bottom: 0; */
+    color: #f66522;
+}
+
+.delete-address-btn {
+    width: 26px;
+    background-color: #fff3ed !important;
+    height: 26px;
+    border-radius: 50px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    color: #f66522;
+}
+
+.help-btn.inactive {
+  font-size: 14px;
+  background: #fff3ed;
+  color: #feb695;
+  border-radius: 16px;
+  padding: 5px 15px;
+}
+
+.help-btn.active {
+  font-size: 14px;
+  background: #fe5000;
+  color: white;
+  border-radius: 16px;
+  padding: 5px 15px;
+
+}
+
+.pref-check .ant-checkbox-inner{
+  border-radius: none;
+  background-color: #9c9c9c;
+}
 
 /* ANTD STYLING */
 
@@ -377,15 +499,19 @@ background-color: #fff3ed;
   background: #fe5000 !important;
 }
 
-/* .ant-carousel {
-  transform: translateY(43%);
-} */
+.ant-picker {
+  width: 100%;
+  border: 1px solid black;
+  padding: 8px ;
+}
 
-/* .ant-carousel .slick-list .slick-slide {
-  display: grid;
-  place-items: center;
-} */
+.ant-collapse > .ant-collapse-item > .ant-collapse-header {
+  padding-left: 0;
+}
 
+.ant-collapse-item.collapse-line {
+  padding-bottom: 20px;
+}
 
 @media screen and (max-height: 780px) {
   .details-card {

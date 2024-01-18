@@ -17,7 +17,6 @@ const Landing = () => {
       <div className="content-container">
         {slide === 1 ?
           <>
-            <div className="left-triangle"></div>
             <img src={slide1} alt="" />
             <div className="right-triangle" onClick={() => {
               setSlide(slide + 1)
@@ -48,11 +47,10 @@ const Landing = () => {
               }
             }}></div>
             <img style={{ width: '72%', marginTop: '10%' }} src={slide3} alt="" />
-            <div className="right-triangle"></div>
             <p className="bauhaus" style={{ fontSize: '34px' }}>Collect Points</p>
             <p className="mt-2 small-t">Collect more points to unlock the tier and redeem exciting rewards!​</p>
           </> : null}
-        <Button className="landing-btn" onClick={() => navigate('/login')}>Get Started</Button>
+        <Button className="landing-btn" disabled={slide !== 3} onClick={() => navigate('/login')}>Get Started</Button>
       </div>
       <img src={bottomBlob} style={{ position: 'fixed', bottom: '0', left: '0' }} alt="" />
     </div >

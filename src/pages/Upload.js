@@ -1,4 +1,4 @@
-import { Button, Form, Input, DatePicker, Carousel, Modal } from "antd";
+import { Button, Form, Input, DatePicker, Carousel, Modal, message } from "antd";
 import { useRef } from "react";
 import { useState } from "react";
 import trash from '../assets/icons/camera (1) 1.png';
@@ -7,18 +7,25 @@ import uploadIcon from '../assets/icons/file-upload 1.png';
 import BottomBar from '../components/BottomBar';
 import physicalSample from '../assets/Group 38238(1).png'
 import onlineSample from '../assets/Group 22744.png'
+import SuccessModal from "../components/SuccessModal";
+import axiosClient from "../utils/axiosClient";
+import backArrow from '../assets/icons/Combined Shape(1).png';
+import cart from '../assets/icons/Frame 2608361.png'
+import { useNavigate } from "react-router-dom";
 
 const Upload = () => {
+  const navigate = useNavigate();
+  const [success, setSuccess] = useState(false);
   const [imageUrl, setImageUrl] = useState(null);
   const [imageFile, setImageFile] = useState(null);
-  const [date, setDate] = useState(null)
+  const [date, setDate] = useState(null);
   const [disabled, setDisabled] = useState(true);
   const [sample, setSample] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('')
   const uploadref = useRef();
-
+  const campaignId = process.env.REACT_APP_CAMPAIGN_ID;
 
   const handleDisplayImage = (e) => {
     let render = new FileReader();
@@ -36,37 +43,86 @@ const Upload = () => {
     setDate(dateString);
   };
 
-  // const submitForm = async (values) => {
-  //   if (imageFile) {
-  //     setLoading(true);
-  //     try {
-  //       const res = await authApi.upload({
-  //         ...values,
-  //         resubmitId: location.state.resubmitId ? location.state.resubmitId : null,
-  //         campaign: location.state.campaign,
-  //         brand: location.state.brand,
-  //         number: user && user.number,
-  //         receiptDate: date,
-  //         image: imageFile,
-  //       });
-  //       if (res) {
-  //         setLoading(false);
-  //         setIsModalOpen(true);
-  //       }
-  //     } catch (err) {
-  //       setLoading(false);
-  //       console.error(err);
-  //       message.error(err.response.data.error);
-  //     }
-  //   } else {
-  //     setLoading(false);
-  //     setError("Please upload an image");
-  //   }
-  // };
+  const uploadReceipt = async (values) => {
+    const data = new FormData();
+    data.append("image", imageFile);
+
+    // let entryData = {
+    //   campaignId: campaignId,
+    //   type: "RECEIPT",
+    //   selectedRewardIds: _rewardId ? [_rewardId] : [],
+    //   data: {
+    //     ...(receiptAmount && {
+    //       campaignInput: {
+    //         receiptAmount: receiptAmount,
+    //       },
+    //     }),
+    //     // // for resubmit entry
+    //     // ...(prevCamEntry &&
+    //     //   isResubmit && {
+    //     //   prevCampaignEntryId: prevCamEntry.id,
+    //     // }),
+    //   },
+    // };
+
+    // console.log(data)
+
+    // Upload image
+    try {
+      const uploadImageResponse = await axiosClient.post(
+        `/campaigns/${campaignId}/upload-image`,
+        data,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+        }
+      );
+      if (
+        uploadImageResponse.data.data.url &&
+        uploadImageResponse.data.data.key
+      ) {
+        // Update entry data with image data
+        let entryData = {
+          campaignId,
+          type: "RECEIPT",
+          selectedRewardIds: [],
+          data: {
+            imageData: {
+              url: uploadImageResponse.data.data.url,
+              key: uploadImageResponse.data.data.key,
+            },
+            receiptData: {
+              amount: values.receiptAmount,
+              date,
+              invoiceNo: values.receiptNumber
+            }
+          },
+        };
+        // Create entry
+        const entryResponse = await axiosClient.post(
+          `/campaigns/entries`,
+          entryData
+        );
+        if (entryResponse.data.id) {
+          console.log(entryResponse.data)
+          // Set upload success
+          setSuccess(true);
+        }
+      } else {
+        throw new Error("Error on uploading image.");
+      }
+    } catch (error) {
+      console.error(error)
+      // message.error(error.response.data.error)
+    }
+  }
 
   return (
     <div id="upload-page" className="px-3">
-      <h3 className="font-weight-bold m-auto bauhaus mt-5">Upload Receipt</h3>
+      <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
+        <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
+        <h className="bauhaus">Upload Receipt</h>
+        <img src={cart} className="fit-contain" alt="" />
+      </div>
       <div className="upload-receipt-input-file-box">
         {imageUrl ? (
           <>
@@ -125,7 +181,7 @@ const Upload = () => {
           required
         />
       </div>
-      <Form>
+      <Form onFinish={uploadReceipt}>
         <h3 className="align-left">Receipt Amount</h3>
         <Form.Item
           name="receiptAmount"
@@ -158,7 +214,7 @@ const Upload = () => {
             }}
             className="mt-1 receipt-input"
             placeholder="Enter the amount"
-            min={50}
+            // min={50}
             step={0.01}
           />
         </Form.Item>
@@ -204,7 +260,6 @@ const Upload = () => {
             marginTop: "auto",
           }}
           loading={loading}
-          disabled={disabled}
           htmlType="submit"
           className='my-1 mt-3 form-submit-btn landing-btn'
         >
@@ -258,6 +313,7 @@ const Upload = () => {
           </Button>
         </div>
       </Modal>
+      <SuccessModal success={success} setSuccess={setSuccess} message={'Your receipt has been successfully uploaded and will be validated within 3 working days.'} />
     </div >
   )
 }

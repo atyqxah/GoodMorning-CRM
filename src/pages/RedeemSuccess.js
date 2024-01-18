@@ -1,0 +1,24 @@
+import { useNavigate } from 'react-router-dom';
+import successImg from '../assets/Group 1(2).png'
+import { Button } from 'antd';
+import BottomBar from '../components/BottomBar';
+
+const RedeemSuccess = () => {
+  const navigate = useNavigate();
+
+  return (
+    <div id="redeem-success-page" className="center-content">
+      <div>
+        <img src={successImg} style={{ paddingTop: '80px' }} className="half-width" alt="" />
+        <h2 className='t-orange mt-1'>Success.</h2>
+        <p className='font-weight-bold my-2'>You have successfully completed your redemption.</p>
+        <Button className='landing-btn' style={{ marginTop: '150px' }} onClick={() => navigate('/pointShop')}>
+          Go to Rewards
+        </Button>
+        <BottomBar />
+      </div>
+    </div>
+  )
+}
+export default RedeemSuccess;
+

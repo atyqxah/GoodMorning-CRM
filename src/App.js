@@ -15,6 +15,17 @@ const Upload = lazy(() => import("./pages/Upload.js"));
 const PointShop = lazy(() => import("./pages/PointShop.js"));
 const RewardInfo = lazy(() => import("./pages/RewardInfo.js"));
 const RedeemDetails = lazy(() => import("./pages/RedeemDetails.js"));
+const Profile = lazy(() => import("./pages/Profile.js"));
+const ProfileDetails = lazy(() => import("./pages/ProfileDetails.js"));
+const AddressPage = lazy(() => import("./pages/AddressPage.js"));
+const AddAddress = lazy(() => import("./pages/AddAddress.js"));
+const UpdateAddress = lazy(() => import("./pages/UpdateAddress.js"));
+const HelpCenter = lazy(() => import("./pages/HelpCenter.js"));
+const Preferences = lazy(() => import("./pages/Preferences.js"));
+const Tiering = lazy(() => import("./pages/Tiering.js"));
+const Submissions = lazy(() => import("./pages/Submissions.js"));
+const Cart = lazy(() => import("./pages/Cart.js"));
+const Success = lazy(() => import("./pages/RedeemSuccess.js"));
 
 function App() {
   return (
@@ -33,6 +44,17 @@ function App() {
             <Route path="/pointShop" element={<PointShop />} />
             <Route path="/redeem/details" element={<RedeemDetails />} />
             <Route path="/reward/info" element={<RewardInfo />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/profile/details" element={<ProfileDetails />} />
+            <Route path="/allAddress" element={<AddressPage />} />
+            <Route path="/add/address" element={<AddAddress />} />
+            <Route path="/update/address" element={<UpdateAddress />} />
+            <Route path="/helpCenter" element={<HelpCenter />} />
+            <Route path="/preferences" element={<Preferences />} />
+            <Route path="/tiers" element={<Tiering />} />
+            <Route path="/history" element={<Submissions />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/success" element={<Success />} />
             {/*<Route path="/letsPlay" element={<LetsPlay />} />
             <Route path="/miniGame" element={<MiniGame />} />
             <Route path="/upload" element={<Upload />} />

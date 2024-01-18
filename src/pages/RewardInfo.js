@@ -1,19 +1,13 @@
 import { Button, Modal, Rate, message } from 'antd';
 import React, { useEffect, useState } from 'react';
 import {
-  redirect,
   useNavigate,
   useParams,
   useLocation
 } from 'react-router-dom';
 import BottomBar from '../components/BottomBar';
 import backArrow from '../assets/icons/Combined Shape(1).png'
-
-// import SubHeader from '../../components/SubHeader';
-// import Whatsapp from '../../components/Whatsapp';
-// import axiosClient from '../../utils/axiosClient';
-// import delivery from '../../images/Haleon/delivery.svg';
-// import star from '../../images/Haleon/star.png';
+import axiosClient from '../utils/axiosClient';
 
 const RewardInfo = () => {
   const navigate = useNavigate();
@@ -24,7 +18,6 @@ const RewardInfo = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [type, setType] = useState('Product');
   const [isAddingToCart, setIsAddingToCart] = useState(false);
-  const [shopItem, setShopItem] = useState(null)
 
   // const getShopItem = (_id) => {
   //   axiosClient
@@ -51,52 +44,31 @@ const RewardInfo = () => {
   // }, [id]);
 
 
-  // const handleAddToCart = () => {
-  //   // Prevent multiple clicks while the action is processing
-  //   if (isAddingToCart) {
-  //     return;
-  //   }
+  const handleAddToCart = () => {
+    // Prevent multiple clicks while the action is processing
+    if (isAddingToCart) {
+      return;
+    }
 
-  //   const params = {
-  //     shopItemId: shopItem.id,
-  //     qty: 1,
-  //   };
+    const params = {
+      shopItemId: location.state.id,
+      qty: 1,
+    };
 
-  //   axiosClient
-  //     .post('/carts', params)
-  //     .then((res) => {
-  //       setShowMsg(true);
-  //       setTimeout(() => {
-  //         setShowMsg(false);
+    axiosClient
+      .post('/carts', params)
+      .then((res) => {
+        navigate('/cart');
+      })
+      .catch((err) => {
+        console.error('handleAddToCart: ', err);
+        message.error(err?.message || 'Error occur on add to cart.');
+      }).finally(() => setIsAddingToCart(false))
 
-  //         setTimeout(() => {
-  //           navigate('/cartInfo');
-  //         }, 500);
-  //       }, 1000);
-  //     })
-  //     .catch((err) => {
-  //       console.error('handleAddToCart: ', err);
-  //       message.error(err?.message || 'Error occur on add to cart.');
-  //     }).finally(() => setIsAddingToCart(false))
-
-  // };
+  };
 
   // const handleToggleType = (newType) => {
   //   setType(newType);
-  // };
-
-  // // obtain the average rating for each physical item
-  // const calculateAverageRating = () => {
-  //   if (shopItem && shopItem?.itemReview?.length > 0) {
-  //     const totalRating = shopItem.itemReview.reduce(
-  //       (acc, item) => acc + item.rating,
-  //       0
-  //     );
-
-  //     return totalRating / shopItem.itemReview.length;
-  //   }
-
-  //   return 0;
   // };
 
   // const stockBalance =
@@ -114,7 +86,7 @@ const RewardInfo = () => {
           <img className='d-block ml-4 cursor-pointer' onClick={() => navigate(-1)} src={backArrow} alt="" />
           <img
             className='fit-contain'
-            src={location?.state?.image}
+            src={location?.state?.reward.imageUrl}
             alt=""
             style={{ width: '200px' }}
           />
@@ -124,18 +96,11 @@ const RewardInfo = () => {
       <div className="px-2 pt-2 mt-2" style={{
         paddingBottom: '50px', boxShadow: ' 0px 0px 4px 0px rgba(0, 0, 0, 0.25)',
       }}>
-        <div>
-          <p style={{ fontSize: '24px', fontWeight: '700' }}>
-            {shopItem?.name}
-          </p>
-        </div>
         <h1
           className="mt-2 align-left"
           style={{ fontSize: '24px' }}
         >
-          {location?.state?.name
-            ? location.state.name
-            : 'No description for now'}
+          {location?.state?.name}
         </h1>
 
         <div className="mt-1">
@@ -206,7 +171,7 @@ const RewardInfo = () => {
         >
           <div className="ml-3">
             <span className='bauhaus font-weight-bold' style={{ fontSize: '48px' }}>
-              {location?.state?.points}
+              {location?.state?.reward?.rewardValue}
             </span>
             <span
               className='bauhaus'
@@ -221,6 +186,7 @@ const RewardInfo = () => {
           </div>
           <div className="mr-2 mt-1">
             <Button
+              loading={isAddingToCart}
               style={{
                 height: '40px',
                 backgroundColor: 'white',
@@ -229,10 +195,10 @@ const RewardInfo = () => {
                 fontWeight: '500',
               }}
               className="align-center t-orange"
-            // onClick={() => {
-            //   setIsAddingToCart(true);
-            //   handleAddToCart();
-            // }}
+              onClick={() => {
+                setIsAddingToCart(true);
+                handleAddToCart();
+              }}
             >
               Add To Cart
             </Button>

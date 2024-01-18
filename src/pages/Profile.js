@@ -1,0 +1,85 @@
+import { Navigate, useNavigate } from "react-router-dom";
+import { Button } from "antd";
+import BottomBar from "../components/BottomBar";
+import TierCard from "../components/TierCard";
+import backArrow from '../assets/icons/Combined Shape(1).png';
+import cart from '../assets/icons/Frame 2608361.png'
+import ConstructionModal from "../components/ConstructionModal";
+import { useState } from "react";
+
+const Profile = () => {
+  const navigate = useNavigate();
+  const [construction, setConstruction] = useState(false)
+
+  return (
+    <div id="profile-page" className="px-3" style={{ paddingBottom: '120px' }}>
+      <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
+        <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
+        <h2 className="bauhaus">Profile</h2>
+        <img src={cart} className="fit-contain" alt="" />
+      </div>
+      <TierCard />
+      <BottomBar />
+      <div onClick={() => navigate('/profile/details')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
+        boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
+        borderRadius: '20px'
+      }}>
+        <p style={{ fontWeight: '600' }}>Personal Details</p>
+        <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
+      </div>
+      <div onClick={() => navigate('/allAddress')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
+        boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
+        borderRadius: '20px'
+      }}>
+        <p style={{ fontWeight: '600' }}>Delivery Details</p>
+        <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
+      </div>
+      <div onClick={() => setConstruction(true)} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
+        boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
+        borderRadius: '20px'
+      }}>
+        <p style={{ fontWeight: '600' }}>Refer a Friend</p>
+        <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
+      </div>
+      <div onClick={() => navigate('/tiers')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
+        boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
+        borderRadius: '20px'
+      }}>
+        <p style={{ fontWeight: '600' }}>Tiering</p>
+        <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
+      </div>
+      <div onClick={() => setConstruction(true)} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
+        boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
+        borderRadius: '20px'
+      }}>
+        <p style={{ fontWeight: '600' }}>Badges</p>
+        <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
+      </div>
+      <div onClick={() => setConstruction(true)} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
+        boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
+        borderRadius: '20px'
+      }}>
+        <p style={{ fontWeight: '600' }}>Language</p>
+        <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
+      </div>
+      <div onClick={() => navigate('/helpCenter')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
+        boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
+        borderRadius: '20px'
+      }}>
+        <p style={{ fontWeight: '600' }}>Help</p>
+        <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
+      </div>
+      <div onClick={() => navigate('/preferences')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
+        boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
+        borderRadius: '20px'
+      }}>
+        <p style={{ fontWeight: '600' }}>Preferences</p>
+        <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
+      </div>
+      <Button className="landing-btn">Logout</Button>
+      <ConstructionModal construction={construction} setConstruction={setConstruction} />
+    </div>
+  )
+}
+
+export default Profile

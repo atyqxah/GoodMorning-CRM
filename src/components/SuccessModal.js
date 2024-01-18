@@ -1,7 +1,10 @@
 import { Modal, Button } from "antd";
 import successImg from '../assets/icons/Group 38257.png'
+import { useNavigate } from "react-router-dom";
 
-const SuccessModal = ({ success, setSuccess }) => {
+const SuccessModal = ({ success, setSuccess, message }) => {
+  const navigate = useNavigate();
+
   return (
     <div>
       <Modal
@@ -14,8 +17,8 @@ const SuccessModal = ({ success, setSuccess }) => {
         <div className="align-center pos-rel pt-2">
           <img src={successImg} className="pos-abs d-block" style={{ top: '-32%', left: '40%' }} alt="" />
           <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">Success!</h2>
-          <p>Your account has been successfully registered.</p>
-          <Button onClick={() => setSuccess(false)} className='landing-btn'>
+          <p>{message}</p>
+          <Button onClick={() => { setSuccess(false); navigate('/home') }} className='landing-btn'>
             Done
           </Button>
         </div>

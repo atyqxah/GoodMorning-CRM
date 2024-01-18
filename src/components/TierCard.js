@@ -1,0 +1,68 @@
+import { useDispatch, useSelector } from 'react-redux';
+import gmLogo from '../assets/icons/Layer_1(1).png';
+import personIcon from '../assets/icons/kk.png';
+import { Slider } from "antd";
+import axiosClient from '../utils/axiosClient';
+import { saveUser } from '../redux/slices/userSlice';
+import { useEffect, useState } from 'react';
+
+const TierCard = () => {
+  const dispatch = useDispatch()
+  const { user } = useSelector((state) => state.user);
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const check = async () => {
+      try {
+        // const sendData = {
+        //   phone: 0 + values.number,
+        //   // companyId: process.env.REACT_APP_COMPANY_ID,
+        //   // language: "en",
+        // };
+        const res = await axiosClient.get('/users/details');
+
+        if (res) {
+          dispatch(saveUser(res.data.data.personalInfo))
+          console.log(res.data)
+        }
+
+      } catch (error) {
+        console.log(error)
+        // setErrorModal(true);
+        // setLoading(false);
+        // setExist(true);
+        setError(error.response.data.error);
+      }
+    };
+    check()
+  }, [])
+
+  return (
+    <div className="details-card px-1 py-2 mt-3" style={{ transform: 'translateY(0%)' }}>
+      <div className="d-flex">
+        <div>
+          <img src={gmLogo} className='fit-contain' alt="" />
+        </div>
+        <div className='ml-2 full-width'>
+          <h3 style={{ fontSize: '24px' }} className="bauhaus align-left">VSilver</h3>
+          <Slider tooltip={{ open: false }} value={user?.totalUnitsBalance} disabled={true} />
+          <p style={{ marginTop: '-5px' }} className="font-weight-bold xs-t align-right">{user?.totalUnitsBalance}/1000</p>
+        </div>
+      </div>
+      <div className="d-flex mt-1">
+        <div>
+          <p className="t-lgrey small-t align-left">{user?.name}</p>
+          <img src={personIcon} className='fit-contain' style={{ width: '12px' }} alt="" />
+          <span className='bauhaus ml-2' style={{ fontSize: '20px', alignSelf: 'center' }}>{user?.referralCode}</span>
+        </div>
+        <div className="line"></div>
+        <div>
+          <p className="align-left t-grey">Points</p>
+          <h1 className='mr-1 bauhaus'>{user?.totalUnitsBalance}</h1>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default TierCard

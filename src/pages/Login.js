@@ -2,9 +2,14 @@ import { Form, Input, Button } from 'antd';
 import loginImg from '../assets/Group 1.png'
 import { useState } from 'react';
 import checkInputFormat from '../utils/misc/validation';
+import axiosClient from '../utils/axiosClient';
+import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
-  const [disabled, setDisabled] = useState(true)
+  const navigate = useNavigate();
+  const [disabled, setDisabled] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('')
 
   const validator = async (rule, value) => {
     const { result, message } = checkInputFormat({ [rule.field]: value });
@@ -16,12 +21,47 @@ const Login = () => {
     }
   };
 
+  const handleSubmit = async (values) => {
+    // console.log(values);
+    // console.log(process.env.REACT_APP_COMPANY_ID)
+    setLoading(true);
+    try {
+      const sendData = {
+        phone: 0 + values.number,
+        // companyId: process.env.REACT_APP_COMPANY_ID,
+        // language: "en",
+      };
+      const res = await axiosClient.post('/auth/check-user', sendData);
+
+      setLoading(false);
+
+      if (res) {
+        const data = {
+          phone: 0 + values.number,
+          identity: res.data?.identity,
+          // storeId,
+        };
+        if (res.data.identity === 'REGISTER') {
+          navigate('/register', { state: data })
+        } else {
+          navigate('/home')
+        }
+      }
+
+    } catch (error) {
+      // setErrorModal(true);
+      setLoading(false);
+      // setExist(true);
+      setError(error.response.data.error);
+    }
+  };
+
   return (
     <div id='login-page' className='px-2'>
       <h3 className='bauhaus mt-5'>Log In</h3>
       <img src={loginImg} className='mt-5 half-width fit-contain' alt="" />
       <p className='small-t align-left mt-3'>To log in, please provide your phone number:</p>
-      <Form>
+      <Form onFinish={handleSubmit}>
         <Form.Item
           name='number'
           rules={[
@@ -46,7 +86,7 @@ const Login = () => {
           </div>
         </Form.Item>
         <Form.Item>
-          <Button disabled={disabled} style={{ width: '100%' }} className='mt-5 landing-btn'>
+          <Button loading={loading} htmlType='submit' disabled={disabled} style={{ width: '100%' }} className='mt-5 landing-btn'>
             Login
           </Button>
         </Form.Item>
