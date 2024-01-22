@@ -142,7 +142,7 @@ const Home = () => {
           <div onClick={() => navigate('/pointShop', { state: 'point' })} className="features-container px-1 py-1"><img src={pointShopImg} alt="" /></div>
           <div onClick={() => setConstruction(true)} className="features-container px-1 py-1"><img src={referImg} alt="" /></div>
           <div onClick={() => setConstruction(true)} className="features-container px-1 py-1"><img src={badgesImg} alt="" /></div>
-          <div className="features-container"><img src={huatLong} style={{ width: '100%' }} alt="" /></div>
+          <div onClick={() => navigate('/huatlonglong')} className="features-container"><img src={huatLong} style={{ width: '100%' }} alt="" /></div>
         </div>
         <div style={{ marginTop: '5px' }} className='px-3 d-flex justify-content-between small-t align-center'>
           <p>Point Shop</p>

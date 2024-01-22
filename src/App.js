@@ -26,6 +26,7 @@ const Tiering = lazy(() => import("./pages/Tiering.js"));
 const Submissions = lazy(() => import("./pages/Submissions.js"));
 const Cart = lazy(() => import("./pages/Cart.js"));
 const Success = lazy(() => import("./pages/RedeemSuccess.js"));
+const HuatLong = lazy(() => import("./pages/HuatLongLong.js"));
 
 function App() {
   return (
@@ -55,6 +56,7 @@ function App() {
             <Route path="/history" element={<Submissions />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/success" element={<Success />} />
+            <Route path="/huatlonglong" element={<HuatLong />} />
             {/*<Route path="/letsPlay" element={<LetsPlay />} />
             <Route path="/miniGame" element={<MiniGame />} />
             <Route path="/upload" element={<Upload />} />

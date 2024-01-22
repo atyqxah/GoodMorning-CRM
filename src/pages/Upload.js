@@ -237,7 +237,7 @@ const Upload = () => {
         </Form.Item>
         <h3 className="align-left">Receipt Number</h3>
         <Form.Item
-          name="receiptNo"
+          name="receiptNumber"
           rules={[
             {
               required: true,

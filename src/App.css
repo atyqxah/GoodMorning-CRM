@@ -518,3 +518,87 @@ background-color: #fff3ed;
     transform: translateY(-0%);
   }
 }
+
+
+.scrollBackground {
+  background-image: url("../src/assets/ScrollOnly.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.smallScrollBackground {
+  background-image: url("../src/assets/SmallScrollOnly.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.test-carousel .ant-carousel .slick-list .slick-slide {
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.box-style-3 {
+  padding: 5%;
+  width: 100%;
+  margin: 10px 0;
+  box-shadow: 0px 1px 16px #00000014, inset 1px 1px 4px #ffffff40, inset -2px -2px 2px #00455c14;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sales-container {
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+.date {
+  margin-top: 10px;
+  font-size: 19px;
+  color: #9C9C9C;
+}
+
+.invoice-number {
+  font-size: 15px;
+  text-align: left;
+}
+
+.amount {
+  margin-top: 5px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #FE5000;
+  text-align: left;
+}
+
+.attendance-status-processing-color {
+  border-radius: 10px;
+  background-color: #A4A4A4;
+  color: white;
+  margin-top: 10px;
+  padding: 8px;
+}
+
+.attendance-status-approved-color {
+  border-radius: 10px;
+  background-color: #35BF54;
+  color: white;
+  margin-top: 10px;
+  padding: 8px;
+}
+
+.attendance-status-rejected-color {
+  border-radius: 10px;
+  background-color: #C4113C;
+  color: white;
+  margin-top: 10px;
+  padding: 8px;
+}
+
+.ant-tabs-nav-list {
+  display: block !important;
+}
+
+.ant-tabs-nav-wrap {
+  display: block !important;
+}

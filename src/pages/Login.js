@@ -44,6 +44,7 @@ const Login = () => {
         if (res.data.identity === 'REGISTER') {
           navigate('/register', { state: data })
         } else {
+          localStorage.setItem('user-token', res.data.token);
           navigate('/home')
         }
       }
