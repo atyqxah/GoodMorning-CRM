@@ -32,7 +32,7 @@ function App() {
   return (
     <div className="App" >
       {" "}
-      <BrowserRouter>
+      <BrowserRouter basename='/loyalty'>
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/landing" element={<Landing />} />
