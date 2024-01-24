@@ -12,15 +12,14 @@ import loyaltyImg from '../assets/Layer_1(4).png'
 import BottomBar from '../components/BottomBar';
 import { useEffect, useState } from 'react';
 import ConstructionModal from '../components/ConstructionModal';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import axiosClient from '../utils/axiosClient';
 import { useDispatch, useSelector } from 'react-redux';
-import { saveReceipts, saveUser } from '../redux/slices/userSlice';
+import { saveUser } from '../redux/slices/userSlice';
 import { objectToURLSearchParamsString } from '../utils/axiosHelper';
 import { startOfMonth } from 'date-fns';
 
 const Home = () => {
-  const location = useLocation()
   const { user } = useSelector((state) => state.user)
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -46,7 +45,6 @@ const Home = () => {
   const getCurrMonth = allMonths[currMonth];
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [month, setMonth] = useState(currDate.getMonth());
-  const campaignId = process.env.REACT_APP_CAMPAIGN_ID;
   // console.log(month)
   const handleChange = (value) => {
 
@@ -152,7 +150,7 @@ const Home = () => {
     <div id='home-page' style={{ overflowY: 'scroll' }} >
       <div className='d-flex justify-content-between px-2' style={{ height: "6vh", alignItems: 'center' }}>
         <img className='fit-contain' src={loyaltyImg} alt="" />
-        <img className='fit-contain' src={cart} alt="" />
+        <img className='fit-contain' onClick={() => navigate('/cart')} src={cart} alt="" />
       </div>
       <img src={banner} className='full-width fit-contain' alt="" />
       <div className="pos-rel home-content">
