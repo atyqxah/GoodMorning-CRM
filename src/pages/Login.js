@@ -28,6 +28,7 @@ const Login = () => {
     try {
       const sendData = {
         phone: 0 + values.number,
+        type: 'NO_OTP'
         // companyId: process.env.REACT_APP_COMPANY_ID,
         // language: "en",
       };
