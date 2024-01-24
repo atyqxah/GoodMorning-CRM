@@ -272,9 +272,9 @@ const Home = () => {
             <span className="small-t no-wrap">Get 2X Points for First 3 Purchases of the Month</span>
           </div>
           <div className="pb-2 d-flex" style={{ alignItems: 'center' }}>
-            <div className={`approved-bar ${receipts.length === 1 ? 'highlight-bar' : ''}`}></div>
-            <div className={`approved-bar ${receipts.length === 2 ? 'highlight-bar' : ''}`}></div>
-            <div className={`approved-bar ${receipts.length === 3 ? 'highlight-bar' : ''}`}></div>
+            <div className={`approved-bar ${receipts.length >= 1 ? 'highlight-bar' : ''}`}></div>
+            <div className={`approved-bar ${receipts.length >= 2 ? 'highlight-bar' : ''}`}></div>
+            <div className={`approved-bar ${receipts.length >= 3 ? 'highlight-bar' : ''}`}></div>
             <h4 className="ml-2 t-orange">{receipts.length}/3</h4>
           </div>
         </div>

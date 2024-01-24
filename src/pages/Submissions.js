@@ -10,7 +10,6 @@ import BottomBar from '../components/BottomBar';
 
 const { TabPane } = Tabs;
 
-
 const Submissions = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -154,6 +153,7 @@ const Submissions = () => {
       setFilteredPointHistory(filterEarned)
     }
   }
+
   const onSubmissionChange = (value) => {
     if (value === 'all') {
       setFilteredReceipts(receipts)

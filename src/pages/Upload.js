@@ -84,7 +84,7 @@ const Upload = () => {
         let entryData = {
           campaignId: isValid ? doublePointsCampaignId : unlimitedCampaignId,
           type: "RECEIPT",
-          selectedRewardIds: [],
+          selectedRewardIds: isValid ? ['27f9cbf9-3648-411a-970c-a4d4bf0fd9aa', '0b9e9cdc-4945-441b-8e9d-ecfcbfb7f9e8'] : [''],
           data: {
             imageData: {
               url: uploadImageResponse.data.data.url,
