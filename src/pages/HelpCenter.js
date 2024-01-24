@@ -107,7 +107,7 @@ const HelpCenter = () => {
           </Panel>
         </Collapse></> : null}
 
-      <BottomBar />
+      <BottomBar page={'profile'} />
     </div>
   )
 }

@@ -179,7 +179,7 @@ const AddressPage = () => {
           ) : null}
         </div>
       </div>
-      <BottomBar />
+      <BottomBar page={'profile'} />
     </div >
   );
 };

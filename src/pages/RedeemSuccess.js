@@ -15,7 +15,7 @@ const RedeemSuccess = () => {
         <Button className='landing-btn' style={{ marginTop: '150px' }} onClick={() => navigate('/pointShop')}>
           Go to Rewards
         </Button>
-        <BottomBar />
+        <BottomBar page={'pointShop'} />
       </div>
     </div>
   )

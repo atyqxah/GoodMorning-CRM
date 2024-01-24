@@ -132,7 +132,7 @@ const RedeemDetails = () => {
                 TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign.
               </li>
               <li className="my-1">
-                Reload Pin will be expired on 31 May 2023.
+                Reload Pin will be expired on <span className="t-red">31 May 2023.</span>
               </li>
             </ul>
           </div>
@@ -143,7 +143,7 @@ const RedeemDetails = () => {
             <p className="align-center t-white font-weight-bold">Copied to clipboard</p>
           </div> : null}
       </div>
-      <BottomBar />
+      <BottomBar page={'pointShop'} />
     </div>
   );
 };

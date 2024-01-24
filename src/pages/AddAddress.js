@@ -246,7 +246,7 @@ const AddAddress = () => {
           </Button>
         </div>
       </Form >
-      <BottomBar />
+      <BottomBar page={'profile'} />
       {/* <Form
         layout="vertical"
         name="add_update_address"

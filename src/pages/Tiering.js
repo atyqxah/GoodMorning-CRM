@@ -275,7 +275,7 @@ const Tiering = () => {
           </div>
         </div>
       </Carousel>
-      <BottomBar />
+      <BottomBar page={'profile'} />
     </div>
   )
 }

@@ -265,7 +265,7 @@ const Upload = () => {
           Submit
         </Button>
       </Form>
-      <BottomBar />
+      <BottomBar page={'upload'} />
       <Modal
         open={sample}
         cancelButtonProps={{ style: { display: 'none' } }}

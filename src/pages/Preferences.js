@@ -133,7 +133,7 @@ const Preferences = () => {
           Email
         </p>
       </div>
-      <BottomBar />
+      <BottomBar page={'profile'} />
     </div>
   )
 }

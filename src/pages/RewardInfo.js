@@ -194,7 +194,7 @@ const RewardInfo = () => {
           Added to cart successfully!
         </div>
       )}
-      <BottomBar />
+      <BottomBar page={'pointShop'} />
     </div>
   );
 };

@@ -315,7 +315,7 @@ const Home = () => {
         </div>
       </div>
       <ConstructionModal setConstruction={setConstruction} construction={construction} />
-      <BottomBar />
+      <BottomBar page={'home'} />
     </div>
   )
 }

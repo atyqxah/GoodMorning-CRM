@@ -271,7 +271,7 @@ const PointShop = () => {
             <Button onClick={() => navigate('/cart')} style={{ borderRadius: "25px", width: '100%', fontWeight: 'bold', height: '45px', fontSize: '18px' }} className='mt-1 d-block px-3 landing-btn'>View Cart</Button>
           </div>
         </div> : null}
-      <BottomBar />
+      <BottomBar page={'pointShop'} />
     </div>
   )
 }

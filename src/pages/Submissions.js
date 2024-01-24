@@ -228,7 +228,7 @@ const Submissions = () => {
           </TabPane>
         </Tabs>
       </div>
-      <BottomBar />
+      <BottomBar page={'history'} />
     </div>
   )
 }

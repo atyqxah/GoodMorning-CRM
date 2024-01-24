@@ -263,7 +263,7 @@ const UpdateAddress = () => {
           </Button>
         </div>
       </Form >
-      <BottomBar />
+      <BottomBar page={'profile'} />
       <SuccessModal setSuccess={setSuccess} success={success} message={'Address have been successfully updated.'} />
     </div >
   )

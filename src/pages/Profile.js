@@ -27,7 +27,7 @@ const Profile = () => {
         <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <TierCard />
-      <BottomBar />
+      <BottomBar page={'profile'} />
       <div onClick={() => navigate('/profile/details')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'

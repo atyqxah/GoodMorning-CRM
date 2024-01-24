@@ -6,11 +6,9 @@ import profileIcon from '../assets/icons/g362.png'
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
-const BottomBar = () => {
+const BottomBar = ({ page }) => {
   const navigate = useNavigate()
-  const url = useLocation()
-  const [activePage, setActivePage] = useState(url ? url.pathname.split('/')[1] : '');
-  console.log(url.pathname.split('/')[1])
+  const [activePage, setActivePage] = useState(page ? page : '');
 
   const navClick = (page) => {
     if (page === 'home') {
@@ -42,7 +40,7 @@ const BottomBar = () => {
           <p>Home</p>
         </div>
         <div className='center-grid'>
-          <div className={`cursor-pointer ${activePage === 'pointShop' || activePage === 'reward' || activePage === 'success' ? 'orange-bubble' : null}`} onClick={() => navClick('pointShop')}>
+          <div className={`cursor-pointer ${activePage === 'pointShop' ? 'orange-bubble' : null}`} onClick={() => navClick('pointShop')}>
             <img src={rewardsIcon} alt="" />
           </div>
           <p>Rewards</p>
