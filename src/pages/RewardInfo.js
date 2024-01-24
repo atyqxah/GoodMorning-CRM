@@ -1,8 +1,7 @@
-import { Button, Modal, Rate, message } from 'antd';
-import React, { useEffect, useState } from 'react';
+import { Button, message } from 'antd';
+import React, { useState } from 'react';
 import {
   useNavigate,
-  useParams,
   useLocation
 } from 'react-router-dom';
 import BottomBar from '../components/BottomBar';
@@ -12,37 +11,9 @@ import axiosClient from '../utils/axiosClient';
 const RewardInfo = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { id } = useParams();
-
   const [showMsg, setShowMsg] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
   const [type, setType] = useState('Product');
   const [isAddingToCart, setIsAddingToCart] = useState(false);
-
-  // const getShopItem = (_id) => {
-  //   axiosClient
-  //     .get('/shop-items/' + _id)
-  //     .then((res) => {
-  //       if (res?.data?.data) {
-  //         setShopItem(res.data.data);
-  //       }
-  //     })
-  //     .catch((err) => {
-  //       console.error('getShopItem: ', err);
-  //       redirect('/pointshop');
-  //     });
-  // };
-
-  // useEffect(() => {
-  //   if (id) {
-  //     getShopItem(id);
-  //   } else {
-  //     navigate('/pointshop');
-  //   }
-
-  //   // dispatch(checkUserSession({ token: localtoken }));
-  // }, [id]);
-
 
   const handleAddToCart = () => {
     // Prevent multiple clicks while the action is processing
@@ -74,7 +45,6 @@ const RewardInfo = () => {
   // const stockBalance =
   //   shopItem?.reward?.qtyMax - shopItem?.reward?.qtyUsed;
   // const isOutOfStock = stockBalance <= 0 ? true : false;
-
   return (
     <div>
       <div
@@ -86,7 +56,7 @@ const RewardInfo = () => {
           <img className='d-block ml-4 cursor-pointer' onClick={() => navigate(-1)} src={backArrow} alt="" />
           <img
             className='fit-contain'
-            src={location?.state?.reward.imageUrl}
+            src={location?.state?.reward?.imageUrl}
             alt=""
             style={{ width: '200px' }}
           />
@@ -205,47 +175,6 @@ const RewardInfo = () => {
           </div>
         </div>
       </div>
-      {/* <div className="add-to-cart-container">
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginTop: '20px',
-          }}
-        >
-          <div className="ml-3">
-            <span style={{ fontSize: '48px', fontWeight: '700' }}>
-              {location?.state?.points}
-            </span>
-            <span
-              style={{
-                fontWeight: 'none',
-                marginLeft: '5px',
-                fontSize: '24px',
-              }}
-            >
-              pts
-            </span>
-          </div>
-          <div className="mr-2">
-            <Button
-              style={{
-                backgroundColor: '#30E700',
-                border: 'none',
-                borderRadius: '5px',
-                fontWeight: '500',
-              }}
-              className="fontSize-16 text-center"
-              disabled
-            >
-              Out Of Stock
-            </Button>
-          </div>
-        </div>
-      </div> */}
-      {/* // )} */}
-
       {showMsg && (
         <div
           style={{

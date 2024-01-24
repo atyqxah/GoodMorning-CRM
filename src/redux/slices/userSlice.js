@@ -26,6 +26,7 @@ const userSlice = createSlice({
     },
     logoutUser: (state, action) => {
       localStorage.removeItem("token");
+      localStorage.removeItem("user-token");
       return {
         ...state,
         isAuthenticated: false,

@@ -5,7 +5,7 @@ import { saveReceipts } from '../redux/slices/userSlice'
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Frame 2608361.png'
 import { useNavigate } from "react-router-dom";
-import { message, Tabs } from "antd";
+import { message, Tabs, Select } from "antd";
 import BottomBar from '../components/BottomBar';
 
 const { TabPane } = Tabs;
@@ -15,7 +15,9 @@ const Submissions = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { receipts } = useSelector((state) => state.user);
-  const [pointHistory, setPointHistory] = useState([])
+  const [pointHistory, setPointHistory] = useState([]);
+  const [filteredPointHistory, setFilteredPointHistory] = useState([]);
+  const [filteredReceipts, setFilteredReceipts] = useState([]);
   const campaignId = process.env.REACT_APP_CAMPAIGN_ID;
   const [activeTab, setActiveTab] = useState("mySubmission");
 
@@ -23,10 +25,9 @@ const Submissions = () => {
     const checkSubmissionDetails = async () => {
       try {
         const res = await axiosClient.get(`/submissions?campaignId=${campaignId}`);
-        console.log(res.data.getFinalSubmissionInfo)
         dispatch(saveReceipts(res.data.getFinalSubmissionInfo));
       } catch (e) {
-        message.error(e.response.data.message);
+        message.error(e.message);
       }
     };
     checkSubmissionDetails();
@@ -35,15 +36,24 @@ const Submissions = () => {
       try {
         const res = await axiosClient.get('/points/get');
         if (res) {
-          console.log(res.data.data)
           setPointHistory(res.data.data);
         }
       } catch (e) {
-        message.error(e.response.data.message);
+        message.error(e.message);
       }
     };
     checkPointsHistory();
   }, []);
+
+  useEffect(() => {
+    const filterEarned = pointHistory.length && pointHistory.filter((e) => e.operation === 'CREDIT')
+    setFilteredPointHistory(filterEarned)
+    console.log(filteredPointHistory)
+  }, [pointHistory])
+
+  useEffect(() => {
+    setFilteredReceipts(receipts)
+  }, [receipts])
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -73,25 +83,112 @@ const Submissions = () => {
 
   const handleTabChange = (key) => {
     setActiveTab(key);
+    console.log(activeTab)
   };
+
+  const renderSelect = () => {
+    if (activeTab === 'mySubmission') {
+      return (
+        <Select
+          defaultValue="All"
+          style={{
+            fontWeight: 600,
+            width: '130px',
+            top: '23%',
+            right: '5%',
+            position: 'absolute'
+          }}
+          onChange={onSubmissionChange}
+          options={[
+            {
+              value: 'all',
+              label: 'All',
+            },
+            {
+              value: 'processing',
+              label: 'Processing',
+            },
+            {
+              value: 'rejected',
+              label: 'Rejected',
+            },
+            {
+              value: 'approved',
+              label: 'Approved',
+            },
+          ]} />
+      )
+    } else if (activeTab === 'pointHistory') {
+      return (
+        <Select
+          defaultValue="Points Earned"
+          style={{
+            fontWeight: 600,
+            width: '130px',
+            top: '23%',
+            right: '5%',
+            position: 'absolute'
+          }}
+          onChange={onPointsChange}
+          options={[
+            {
+              value: 'earned',
+              label: 'Points Earned',
+            },
+            {
+              value: 'spent',
+              label: 'Points Spent',
+            },
+
+          ]} />
+      )
+    }
+  }
+
+  const onPointsChange = (value) => {
+    if (value === 'spent') {
+      const filterSpent = pointHistory.filter((e) => e.operation === 'DEBIT')
+      setFilteredPointHistory(filterSpent)
+    } else if (value === 'earned') {
+      const filterEarned = pointHistory.filter((e) => e.operation === 'CREDIT')
+      setFilteredPointHistory(filterEarned)
+    }
+  }
+  const onSubmissionChange = (value) => {
+    if (value === 'all') {
+      setFilteredReceipts(receipts)
+    } else if (value === 'rejected') {
+      const filterEarned = receipts.filter((e) => e.getSubmissionInfo.status === 'REJECTED')
+      setFilteredReceipts(filterEarned)
+    } else if (value === 'processing') {
+      const filterEarned = receipts.filter((e) => e.getSubmissionInfo.status === 'PENDING')
+      setFilteredReceipts(filterEarned)
+    } else if (value === 'approved') {
+      const filterEarned = receipts.filter((e) => e.getSubmissionInfo.status === 'COMPLETED')
+      setFilteredReceipts(filterEarned)
+    }
+  }
 
   return (
     <div id="submissions-page">
-      <div id="help-page" className="px-3">
-        <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
+      <div id="help-page">
+        <div className="px-3 d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
           <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
           <h2 className="bauhaus">History</h2>
-          <img src={cart} className="fit-contain" alt="" />
+          <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        </div>
+        <div className="my-3">
+          {renderSelect()}
         </div>
 
         <Tabs activeKey={activeTab} onChange={handleTabChange} tabBarStyle={{ width: '100%' }}>
-          <TabPane tab="My Submission" key="mySubmission">
-            <div className="sales-container">
-              {receipts.map((receipt) => (
+          <TabPane tab="My Submissions" key="mySubmission">
+            <div className="sales-container px-3 mt-5">
+              {filteredReceipts.length && filteredReceipts.map((receipt) => (
                 <div key={receipt.getSubmissionInfo.id} className="box-style-3 d-flex">
                   <div className="receipt-info p-3">
-                    <img src={receipt.imageUrl} alt="Receipt" style={{ width: '100px' }} />
-                    <div className="date">{new Date(receipt.getSubmissionInfo.createdAt).toLocaleDateString()}</div>
+                    <img src={receipt.imageUrl} alt="Receipt" style={{ width: '80px', borderRadius: '6px' }} />
+                    <p className="date">{new Date(receipt.getSubmissionInfo.createdAt).toLocaleDateString()}</p>
                   </div>
                   <div className="text-info p-3 text-center" style={{ width: '50%' }}>
                     <p className="invoice-number">{receipt.getSubmissionInfo.receipts[0].invoiceNo}</p>
@@ -104,25 +201,26 @@ const Submissions = () => {
               ))}
             </div>
           </TabPane>
-          <TabPane tab="Point History" key="pointHistory">
-            {pointHistory.map((transaction) => (
-              <div key={transaction.id} className="sales-container">
+          <TabPane tab="Points History" key="pointHistory">
+
+            {filteredPointHistory.length && filteredPointHistory.map((transaction) => (
+              <div key={transaction.id} className="mt-5 sales-container px-3">
                 <div className="box-style-3 d-flex">
                   <div className="receipt-info p-3">
                     <div className="invoice-number">
                       {new Date(transaction.updatedAt).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'short',
                         day: 'numeric',
-                      })}
+                        month: 'short',
+                        year: 'numeric',
+                      }).toUpperCase()}
                     </div>
                     <p className="invoice-number" style={{ marginTop: '10px' }}>
                       {transaction.description}
                     </p>
                   </div>
                   <div className="text-info p-3 text-center">
-                    <p className="invoice-number">Points {transaction.operation === 'CREDIT' ? 'Earned' : 'Spent'}</p>
-                    <div className="amount">{transaction.value} Pts</div>
+                    <p className="invoice-number font-weight-bold">Points {transaction.operation === 'CREDIT' ? 'Earned' : 'Spent'}</p>
+                    <h2 className="amount">{transaction.value} pts</h2>
                   </div>
                 </div>
               </div>

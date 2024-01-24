@@ -64,7 +64,7 @@ const UpdateAddress = () => {
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Delivery Details</h2>
-        <img src={cart} className="fit-contain" alt="" />
+        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <p className="align-left mt-2">Enter your address for delivery.</p>
       <Form

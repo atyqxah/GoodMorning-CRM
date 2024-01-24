@@ -1,5 +1,5 @@
 import { Button, Form, Input, DatePicker, Carousel, Modal, message } from "antd";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useState } from "react";
 import trash from '../assets/icons/camera (1) 1.png';
 import info from '../assets/icons/Frame 2608150.png';
@@ -19,13 +19,15 @@ const Upload = () => {
   const [imageUrl, setImageUrl] = useState(null);
   const [imageFile, setImageFile] = useState(null);
   const [date, setDate] = useState(null);
-  const [disabled, setDisabled] = useState(true);
   const [sample, setSample] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [isValid, setIsValid] = useState(null)
   const [error, setError] = useState('')
   const uploadref = useRef();
-  const campaignId = process.env.REACT_APP_CAMPAIGN_ID;
+  const doublePointsCampaignId =
+    'd79ffd4f-cde4-427d-b454-9a8426c2eab9';
+  const unlimitedCampaignId = process.env.REACT_APP_CAMPAIGN_ID;
 
   const handleDisplayImage = (e) => {
     let render = new FileReader();
@@ -43,34 +45,32 @@ const Upload = () => {
     setDate(dateString);
   };
 
+  useEffect(() => {
+    const fetchCampaigns = async () => {
+      try {
+        const res = await axiosClient.get(
+          `/campaigns/${doublePointsCampaignId}/validity`
+        );
+        if (res) {
+          console.log(res.data.data)
+          setIsValid(res.data.data.isValid)
+        }
+      } catch (error) {
+        message.error(error.message);
+      }
+    }
+    fetchCampaigns()
+  }, [])
+
+
   const uploadReceipt = async (values) => {
     const data = new FormData();
     data.append("image", imageFile);
 
-    // let entryData = {
-    //   campaignId: campaignId,
-    //   type: "RECEIPT",
-    //   selectedRewardIds: _rewardId ? [_rewardId] : [],
-    //   data: {
-    //     ...(receiptAmount && {
-    //       campaignInput: {
-    //         receiptAmount: receiptAmount,
-    //       },
-    //     }),
-    //     // // for resubmit entry
-    //     // ...(prevCamEntry &&
-    //     //   isResubmit && {
-    //     //   prevCampaignEntryId: prevCamEntry.id,
-    //     // }),
-    //   },
-    // };
-
-    // console.log(data)
-
     // Upload image
     try {
       const uploadImageResponse = await axiosClient.post(
-        `/campaigns/${campaignId}/upload-image`,
+        `/campaigns/${isValid ? doublePointsCampaignId : unlimitedCampaignId}/upload-image`,
         data,
         {
           headers: { "Content-Type": "multipart/form-data" },
@@ -82,7 +82,7 @@ const Upload = () => {
       ) {
         // Update entry data with image data
         let entryData = {
-          campaignId,
+          campaignId: isValid ? doublePointsCampaignId : unlimitedCampaignId,
           type: "RECEIPT",
           selectedRewardIds: [],
           data: {
@@ -111,8 +111,7 @@ const Upload = () => {
         throw new Error("Error on uploading image.");
       }
     } catch (error) {
-      console.error(error)
-      // message.error(error.response.data.error)
+      message.error(error.message)
     }
   }
 
@@ -121,7 +120,7 @@ const Upload = () => {
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h className="bauhaus">Upload Receipt</h>
-        <img src={cart} className="fit-contain" alt="" />
+        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <div className="upload-receipt-input-file-box">
         {imageUrl ? (

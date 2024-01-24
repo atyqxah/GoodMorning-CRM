@@ -1,119 +1,27 @@
-import { Button, Modal, Rate, message } from 'antd';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
-  redirect,
   useNavigate,
-  useParams,
   useLocation
 } from 'react-router-dom';
 import BottomBar from '../components/BottomBar';
 import backArrow from '../assets/icons/Combined Shape(1).png'
 import clipboard from '../assets/icons/copy.png';
-
-// import SubHeader from '../../components/SubHeader';
-// import Whatsapp from '../../components/Whatsapp';
-// import axiosClient from '../../utils/axiosClient';
-// import delivery from '../../images/Haleon/delivery.svg';
-// import star from '../../images/Haleon/star.png';
+import successIcon from '../assets/icons/Frame 22442.png';
 
 const RedeemDetails = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { id } = useParams();
-
-  const [showMsg, setShowMsg] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  const [type, setType] = useState('Product');
-  const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [copyModal, setCopyModal] = useState(false)
   const [shopItem, setShopItem] = useState(null)
-
-  // const getShopItem = (_id) => {
-  //   axiosClient
-  //     .get('/shop-items/' + _id)
-  //     .then((res) => {
-  //       if (res?.data?.data) {
-  //         setShopItem(res.data.data);
-  //       }
-  //     })
-  //     .catch((err) => {
-  //       console.error('getShopItem: ', err);
-  //       redirect('/pointshop');
-  //     });
-  // };
-
-  // useEffect(() => {
-  //   if (id) {
-  //     getShopItem(id);
-  //   } else {
-  //     navigate('/pointshop');
-  //   }
-
-  //   // dispatch(checkUserSession({ token: localtoken }));
-  // }, [id]);
-
-
-  // const handleAddToCart = () => {
-  //   // Prevent multiple clicks while the action is processing
-  //   if (isAddingToCart) {
-  //     return;
-  //   }
-
-  //   const params = {
-  //     shopItemId: shopItem.id,
-  //     qty: 1,
-  //   };
-
-  //   axiosClient
-  //     .post('/carts', params)
-  //     .then((res) => {
-  //       setShowMsg(true);
-  //       setTimeout(() => {
-  //         setShowMsg(false);
-
-  //         setTimeout(() => {
-  //           navigate('/cartInfo');
-  //         }, 500);
-  //       }, 1000);
-  //     })
-  //     .catch((err) => {
-  //       console.error('handleAddToCart: ', err);
-  //       message.error(err?.message || 'Error occur on add to cart.');
-  //     }).finally(() => setIsAddingToCart(false))
-
-  // };
-
-  // const handleToggleType = (newType) => {
-  //   setType(newType);
-  // };
-
-  // // obtain the average rating for each physical item
-  // const calculateAverageRating = () => {
-  //   if (shopItem && shopItem?.itemReview?.length > 0) {
-  //     const totalRating = shopItem.itemReview.reduce(
-  //       (acc, item) => acc + item.rating,
-  //       0
-  //     );
-
-  //     return totalRating / shopItem.itemReview.length;
-  //   }
-
-  //   return 0;
-  // };
-
-  // const stockBalance =
-  //   shopItem?.reward?.qtyMax - shopItem?.reward?.qtyUsed;
-  // const isOutOfStock = stockBalance <= 0 ? true : false;
 
   return (
     <div>
-      <div
-      // className="mt-3"
-      >
+      <div>
         <div style={{ paddingTop: '80px' }}>
           <img className='d-block ml-4 cursor-pointer' onClick={() => navigate(-1)} src={backArrow} alt="" />
           <img
             className='fit-contain'
-            src={location?.state?.image}
+            src={location?.state?.rewardInstance?.reward?.imageUrl}
             alt=""
             style={{ width: '200px' }}
           />
@@ -132,7 +40,7 @@ const RedeemDetails = () => {
           // className="mt-2"
           style={{ fontSize: '24px' }}
         >
-          RM{location?.state?.value} {location?.state?.type}
+          {location?.state?.rewardInstance?.reward?.name}
         </h1>
 
         <div className="mt-1">
@@ -160,45 +68,21 @@ const RedeemDetails = () => {
                 }}
                 onClick={() => {
                   if (location?.state?.type !== "sPay") {
-                    navigator.clipboard.writeText(location?.state?.code);
-                    // setCopyModal(true)
-                    // setTimeout(() => {
-                    //   setCopyModal(false);
-                    // }, 3000);
+                    navigator.clipboard.writeText(location?.state?.rewardInstance?.reward?.shortCode);
+                    setCopyModal(true)
+                    setTimeout(() => {
+                      setCopyModal(false);
+                    }, 3000);
                   }
                 }}
               >
-                {location?.state?.type === "sPay" ?
-                  location?.state?.sPayFullName &&
-                    location?.state?.sPayIC &&
-                    location?.state?.sPayMobileNo &&
-                    location?.state?.sPayUsername ? <p
-                      // onClick={() => {
-                      //   navigate('/credits', { state: { amount: location?.state?.amount, reward: location?.state?.type, brand: location.statlocation?.state?.brand } })
-                      // }}
-                      style={{ marginRight: "5px", fontSize: "14px" }}
-                    >
-                    View Reward
-                  </p> : <p
-                    onClick={() => {
-
-                      // if (location?.state?.type === "sPay") setSpay(true);
-                    }}
-                    style={{ marginRight: "5px", fontSize: "14px" }}
-                  >
-                    Redeem Now
-                  </p>
-                  : (
-                    <>
-                      <p style={{ marginRight: "5px", color: '#feeae0' }}>{location?.state?.code}</p>
-                      <img
-                        src={clipboard}
-                        className="fit-contain"
-                        style={{ width: "16px" }}
-                        alt=""
-                      />
-                    </>
-                  )}
+                <p style={{ marginRight: "5px", color: '#feeae0' }}>{location?.state?.rewardInstance?.reward?.shortCode}</p>
+                <img
+                  src={clipboard}
+                  className="fit-contain"
+                  style={{ width: "16px" }}
+                  alt=""
+                />
               </div>
             </div>
           </div>
@@ -252,8 +136,12 @@ const RedeemDetails = () => {
               </li>
             </ul>
           </div>
-          {/* )} */}
         </div>
+        {copyModal ?
+          <div className="copied">
+            <img src={successIcon} style={{ width: '30%' }} className="d-block m-auto mb-1" alt="" />
+            <p className="align-center t-white font-weight-bold">Copied to clipboard</p>
+          </div> : null}
       </div>
       <BottomBar />
     </div>

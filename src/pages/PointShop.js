@@ -18,13 +18,13 @@ const PointShop = () => {
   const [tab, setTab] = useState(location.state ? location.state : 'point');
   const [error, setError] = useState('')
   const [copyModal, setCopyModal] = useState(false);
-
-  const [searchByName, setSetSearchByName] = useState(null);
-  const [filterBy, setFilterBy] = useState();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [shopItems, setShopItems] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [userTotalUnitsBalance, setUserTotalUnitsBalance] = useState(0)
+  const [userCart, setUserCart] = useState([])
+  const [totalPoint, setTotalPoint] = useState(0)
+  const [voucher, setVoucher] = useState([])
+  const [cartsSummaryErrors, setCartsSummaryErrors] = useState(null)
 
   useEffect(() => {
     const check = async () => {
@@ -48,8 +48,8 @@ const PointShop = () => {
         const res = await axiosClient.get('/order/get');
         if (res) {
           // setProduct(res.data.checkProduct);
-          // setVoucher(res.data.checkVoucher);
-          console.log(res.data)
+          setVoucher(res.data.checkVoucher);
+          // console.log(res.data.checkVoucher)
         }
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -58,6 +58,42 @@ const PointShop = () => {
     };
     fetchDataForCurrentMonth()
   }, [])
+
+  useEffect(() => {
+    getShopItemsWithQueries(selectedCategory);
+  }, [selectedCategory]);
+
+  useEffect(() => {
+    const fetchuserCartSummary = () => {
+      axiosClient
+        .get('/carts/summary')
+        .then((result) => {
+          if (result?.data?.data) {
+            Array.isArray(result.data.data.cartItems) &&
+              setUserCart(result.data.data.cartItems);
+
+            setTotalPoint(result.data.data.totalPoints || 0);
+
+            Array.isArray(result.data.data.cartsSummaryErrors) &&
+              setCartsSummaryErrors(result.data.data.cartsSummaryErrors);
+
+          } else {
+            console.error('result: ', result);
+          }
+        })
+        .catch((err) => {
+          console.error('fetchuserCartSummary: ', err);
+          message.error(err?.message || 'Error occur on fetching carts');
+        });
+    };
+    fetchuserCartSummary()
+  }, [])
+  // console.log(userCart)
+  // console.log(totalPoint)
+
+  const handleOnSelectCategory = (_cate) => {
+    setSelectedCategory(_cate);
+  };
 
   const getShopItemsWithQueries = (
     _selectedCategory
@@ -72,7 +108,6 @@ const PointShop = () => {
         category: _selectedCategory,
       }),
     };
-    console.log(query)
 
     const stringQuery = objectToURLSearchParamsString(query);
 
@@ -85,25 +120,13 @@ const PointShop = () => {
           if (data?.shopItems) { setShopItems(data?.shopItems) };
           if (data?.categories) { setCategories(data?.categories) };
 
-          data.userTotalUnitsBalance &&
-            setUserTotalUnitsBalance(Number(data.userTotalUnitsBalance));
         }
       })
       .catch((err) => {
         console.error('getShopItemsWithQueries: ', err);
       });
   };
-
-  useEffect(() => {
-    getShopItemsWithQueries(selectedCategory);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedCategory]);
-
-
-  const handleOnSelectCategory = (_cate) => {
-    setSelectedCategory(_cate);
-  };
-
+  console.log(voucher)
   return (
     <div id="pointShop-page">
       <div className='px-4 align-left t-orange'>
@@ -130,17 +153,12 @@ const PointShop = () => {
                         : ''}`
                     }
                     style={{ maxWidth: '90px' }}
-                    // style={{ flex: 1, minWidth: '100px' }}
                     onClick={() => handleOnSelectCategory(category)}
                   >
                     {category}
                   </li>
                 );
               })}
-              {/* <li className='pb-3 t-lgrey'>All</li>
-              <li className='pb-3 t-lgrey'>E-Wallet</li>
-              <li className='pb-3 t-lgrey'>Product</li>
-              <li className='pb-3 t-lgrey'>Refill Pack</li> */}
             </ul>
           </div>
           <div style={{ flexGrow: '1' }} className='px-2'>
@@ -177,89 +195,65 @@ const PointShop = () => {
         </div>
         :
         <div className='submission-rewards px-3 pt-2' style={{ background: '#fff3ed', height: '100vh' }}>
-          {/* {voucher && voucher.length
+          {voucher && voucher.length
             ? voucher.map((e, i) => {
               return (
-                // <div key={i} className="reward-card">
-                //   <div onClick={() => navigate('/redeem/details', { state: e })} className="d-flex justify-content-between">
-                //     <img
-                //       style={{ width: "64px" }}
-                //       className="fit-contain"
-                //       src={e.image}
-                //       alt=""
-                //     />
-                //     <div style={{ width: "60%" }} className="mr-0 ml-1">
-                //       <h3 className="montserrat font-weight-bold align-left">
-                //         RM{e.value} {e.type}
-                //       </h3>
-                //       <p
-                //         className="t-blk align-left xs-t"
-                //       >
-                //         {e.type} eWallet Reload PIN valued at RM{e.value}.
-                //       </p>
-                //     </div>
-                //   </div>
-                //   <div className="d-flex justify-content-between mt-1">
-                //     <div>
-                //       <p className="xs-t mt-2 t-grey">exp. March 23</p>
-                //     </div>
-                //     <div
-                //       style={{ margin: "auto 0", width: '40%' }}
-                //     >
-                //       <div
-                //         className="px-1 py-1 center-content cursor-pointer t-white"
-                //         style={{
-                //           backgroundColor: "#fe5000",
-                //           borderRadius: "8px",
-                //         }}
-                //         onClick={() => {
-                //           if (e.type !== "sPay") {
-                //             navigator.clipboard.writeText(e.code);
-                //             setCopyModal(true)
-                //             setTimeout(() => {
-                //               setCopyModal(false);
-                //             }, 3000);
-                //           }
-                //         }}
-                //       >
-                //         {e.type === "sPay" ?
-                //           e.sPayFullName &&
-                //             e.sPayIC &&
-                //             e.sPayMobileNo &&
-                //             e.sPayUsername ? <p
-                //               // onClick={() => {
-                //               //   navigate('/credits', { state: { amount: e.amount, reward: e.type, brand: location.state.brand } })
-                //               // }}
-                //               style={{ marginRight: "5px", fontSize: "14px" }}
-                //             >
-                //             View Reward
-                //           </p> : <p
-                //             onClick={() => {
-
-                //               if (e.type === "sPay") setSpay(true);
-                //             }}
-                //             style={{ marginRight: "5px", fontSize: "14px" }}
-                //           >
-                //             Redeem Now
-                //           </p>
-                //           : (
-                //             <>
-                //               <p style={{ marginRight: "5px", color: '#feeae0' }}>{e.code}</p>
-                //               <img
-                //                 src={clipboard}
-                //                 className="fit-contain"
-                //                 style={{ width: "16px" }}
-                //                 alt=""
-                //               />
-                //             </>
-                //           )}
-                //       </div>
-                //     </div>
-                //   </div>
-                // </div>
+                <div key={i} className="reward-card">
+                  <div onClick={() => navigate('/redeem/details', { state: e })} className="d-flex justify-content-between">
+                    <img
+                      style={{ width: "64px" }}
+                      className="fit-contain"
+                      src={e?.rewardInstance?.reward?.imageUrl}
+                      alt=""
+                    />
+                    <div style={{ width: "60%" }} className="mr-0 ml-1">
+                      <h4 className="montserrat font-weight-bold align-left">
+                        {e?.rewardInstance?.reward?.name}
+                      </h4>
+                      <p
+                        className="t-blk align-left xs-t"
+                      >
+                        Touch 'n Go eWallet Reload PIN valued at RM{e?.rewardInstance?.reward?.name.split(' ')[1]}.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="d-flex justify-content-between mt-1">
+                    <div>
+                      <p className="xs-t mt-2 t-grey">exp. March 23</p>
+                    </div>
+                    <div
+                      style={{ margin: "auto 0", width: '40%' }}
+                    >
+                      <div
+                        className="px-1 py-1 center-content cursor-pointer t-white"
+                        style={{
+                          backgroundColor: "#fe5000",
+                          borderRadius: "8px",
+                        }}
+                        onClick={() => {
+                          if (e.type !== "sPay") {
+                            navigator.clipboard.writeText(e?.rewardInstance?.reward?.shortCode);
+                            setCopyModal(true)
+                            setTimeout(() => {
+                              setCopyModal(false);
+                            }, 3000);
+                          }
+                        }}
+                      >
+                        <p style={{ marginRight: "5px", color: '#feeae0' }}>{e?.rewardInstance?.reward?.shortCode}</p>
+                        <img
+                          src={clipboard}
+                          className="fit-contain"
+                          style={{ width: "16px" }}
+                          alt=""
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
               );
             })
-            : null} */}
+            : null}
         </div>
       }
       {copyModal ?
@@ -270,11 +264,11 @@ const PointShop = () => {
       {tab === 'point' ?
         <div className="total-points-display">
           <div>
-            <p className='align-left'>0 Items</p>
-            <h1 className='bauhaus align-left'>PTS 0</h1>
+            <p className='align-left'>{userCart.length} Items</p>
+            <h1 className='bauhaus align-left'>PTS {totalPoint}</h1>
           </div>
           <div className='d-flex' style={{ alignItems: 'start' }}>
-            <Button style={{ borderRadius: "25px", width: '100%', fontWeight: 'bold', height: '45px', fontSize: '18px' }} className='mt-1 d-block px-3 landing-btn'>View Cart</Button>
+            <Button onClick={() => navigate('/cart')} style={{ borderRadius: "25px", width: '100%', fontWeight: 'bold', height: '45px', fontSize: '18px' }} className='mt-1 d-block px-3 landing-btn'>View Cart</Button>
           </div>
         </div> : null}
       <BottomBar />

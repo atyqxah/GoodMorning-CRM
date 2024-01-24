@@ -6,17 +6,25 @@ import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Frame 2608361.png'
 import ConstructionModal from "../components/ConstructionModal";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { logoutUser } from "../redux/slices/userSlice";
 
 const Profile = () => {
   const navigate = useNavigate();
   const [construction, setConstruction] = useState(false)
+  const dispatch = useDispatch()
+
+  const logout = () => {
+    dispatch(logoutUser)
+    navigate('/login')
+  }
 
   return (
     <div id="profile-page" className="px-3" style={{ paddingBottom: '120px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Profile</h2>
-        <img src={cart} className="fit-contain" alt="" />
+        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <TierCard />
       <BottomBar />
@@ -76,7 +84,7 @@ const Profile = () => {
         <p style={{ fontWeight: '600' }}>Preferences</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
-      <Button className="landing-btn">Logout</Button>
+      <Button className="landing-btn" onClick={logout}>Logout</Button>
       <ConstructionModal construction={construction} setConstruction={setConstruction} />
     </div>
   )

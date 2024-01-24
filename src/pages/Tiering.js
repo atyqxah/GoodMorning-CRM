@@ -54,7 +54,7 @@ const Tiering = () => {
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Tiering</h2>
-        <img src={cart} className="fit-contain" alt="" />
+        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <Carousel
         className='pb-4'

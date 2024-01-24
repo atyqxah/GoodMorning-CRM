@@ -77,7 +77,7 @@ const ProfileDetails = () => {
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img onClick={() => navigate(-1)} src={backArrow} className="fit-contain" alt="" />
         <h2 className="bauhaus">Profile</h2>
-        <img src={cart} className="fit-contain" alt="" />
+        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <Form
         form={form}

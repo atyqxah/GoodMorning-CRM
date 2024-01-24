@@ -12,19 +12,42 @@ import loyaltyImg from '../assets/Layer_1(4).png'
 import BottomBar from '../components/BottomBar';
 import { useEffect, useState } from 'react';
 import ConstructionModal from '../components/ConstructionModal';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import axiosClient from '../utils/axiosClient';
 import { useDispatch, useSelector } from 'react-redux';
-import { saveUser } from '../redux/slices/userSlice';
+import { saveReceipts, saveUser } from '../redux/slices/userSlice';
 import { objectToURLSearchParamsString } from '../utils/axiosHelper';
+import { startOfMonth } from 'date-fns';
 
 const Home = () => {
+  const location = useLocation()
   const { user } = useSelector((state) => state.user)
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [construction, setConstruction] = useState(false);
-  const [shopItems, setShopItems] = useState([])
-
+  const [receipts, setReceipts] = useState([]);
+  const [shopItems, setShopItems] = useState([]);
+  const currDate = new Date();
+  const currMonth = currDate.getMonth();
+  const allMonths = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+  const getCurrMonth = allMonths[currMonth];
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [month, setMonth] = useState(currDate.getMonth());
+  const campaignId = process.env.REACT_APP_CAMPAIGN_ID;
+  // console.log(month)
   const handleChange = (value) => {
 
   }
@@ -36,68 +59,94 @@ const Home = () => {
 
         if (res) {
           dispatch(saveUser(res.data.data.personalInfo))
-          console.log(res.data)
+          // console.log(res.data)
         }
 
       } catch (error) {
-        console.log(error)
-        message.error(error.response.data.error);
+        message.error(error.message);
       }
     };
     check()
   }, [])
 
-  const getShopItemsWithQueries = () => {
-    const query = {
-      // DEFAULT:
-      rewardTypes: ['VOUCHER', 'PRODUCT'], //only show purchase able rewards
-
-      // CUSTOM FILTER:
-      // ...(_selectedCategory &&
-      //   _selectedCategory !== 'All' && {
-      //   category: _selectedCategory,
-      // }),
-    };
-    console.log(query)
-
-    const stringQuery = objectToURLSearchParamsString(query);
-
-    axiosClient
-      .get('/shop-items?' + stringQuery)
-      .then((res) => res.data)
-      .then(({ data }) => {
-        if (data) {
-          console.log(data)
-          if (data?.shopItems) {
-            let slicedItems = data?.shopItems.slice(3)
-            setShopItems(data?.shopItems)
-          };
-          // if (data?.categories) { setCategories(data?.categories) };
-        }
-      })
-      .catch((err) => {
-        console.error('getShopItemsWithQueries: ', err);
-      });
-  };
-
   useEffect(() => {
+    const getShopItemsWithQueries = () => {
+      const query = {
+        // DEFAULT:
+        rewardTypes: ['VOUCHER', 'PRODUCT'], //only show purchase able rewards
+      };
+      // console.log(query)
+
+      const stringQuery = objectToURLSearchParamsString(query);
+
+      axiosClient
+        .get('/shop-items?' + stringQuery)
+        .then((res) => res.data)
+        .then(({ data }) => {
+          if (data) {
+            // console.log(data)
+            if (data?.shopItems) {
+              setShopItems(data?.shopItems)
+            };
+            // if (data?.categories) { setCategories(data?.categories) };
+          }
+        })
+        .catch((err) => {
+          console.error('getShopItemsWithQueries: ', err);
+        });
+    };
+
     getShopItemsWithQueries();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    const fetchUserUploadReceiptCampaignEntries = async (_campaignId) => {
+      const query = {
+        campaignId: _campaignId,
+        isActive: true, // isActive:false are previous rejected resubmissions
+        createdAt: startOfMonth(new Date()),
+        page: 1,
+        perPage: 3,
+      };
 
-  // useEffect(() => {
-  //   const checkPointHistory = async () => {
-  //     try {
-  //       const res = await axiosClient.get('/campaigns/point-history');
-  //       console.log(res.data)
-  //       dispatch(savePoints(res.data.data))
-  //     } catch (e) {
+      const stringQuery = objectToURLSearchParamsString(query);
 
-  //     }
-  //   };
-  //   checkPointHistory();
-  // }, []);
+      const res = await axiosClient.get('/campaign-entries?' + stringQuery);
+
+      if (Array.isArray(res.data.data)) {
+        let approvedReceiptData = res.data.data.filter((e) => e.receipts[0].status === 'APPROVED');
+        setReceipts(approvedReceiptData);
+      } else {
+        console.error(
+          'fetchUserUploadReceiptCampaignEntries: Invalid response data'
+        );
+      }
+    };
+    fetchUserUploadReceiptCampaignEntries()
+  }, [])
+
+  const handleAddToCart = (id) => {
+    // Prevent multiple clicks while the action is processing
+    if (isAddingToCart) {
+      return;
+    }
+
+    const params = {
+      shopItemId: id,
+      qty: 1,
+    };
+
+    axiosClient
+      .post('/carts', params)
+      .then((res) => {
+        navigate('/cart');
+      })
+      .catch((err) => {
+        console.error('handleAddToCart: ', err);
+        message.error(err?.message || 'Error occur on add to cart.');
+      }).finally(() => setIsAddingToCart(false))
+
+  };
 
   return (
     <div id='home-page' style={{ overflowY: 'scroll' }} >
@@ -118,15 +167,21 @@ const Home = () => {
                 <Slider tooltip={{ open: false }}
                   value={
                     user?.tier?.name === 'Classic'
-                      ? (user?.totalUnitsBalance / 0) * 100
+                      ? (user?.totalUnitsEarnedLastCycle / 501) * 100
                       : user?.tier?.name === 'Silver'
-                        ? (user?.totalUnitsBalance / 501) * 100
-                        : user?.tier?.name === 'Gold'
-                          ? (user?.totalUnitsBalance / 1201) * 100
-                          : 0 / 100
+                        ? (user?.totalUnitsEarnedLastCycle / 1201) * 100
+                        : 100
                   }
                   disabled={true} />
-                <p style={{ marginTop: '-5px', fontWeight: "600" }} className="t-lgrey xs-t align-right">250 more to SILVER</p>
+                <p style={{ marginTop: '-5px', fontWeight: "600" }} className="t-lgrey xs-t align-right">
+                  {user?.totalUnitsEarnedLastCycle >= 1201 ? '' : user?.tier?.name === 'Classic' ? 501 - user?.totalUnitsEarnedLastCycle : 1201 - user?.totalUnitsEarnedLastCycle}
+                  {user?.totalUnitsEarnedLastCycle >= 1201
+                    ? 'GOLD'
+                    : ` more to ${user?.tier?.name === 'Classic'
+                      ? 'SILVER'
+                      : ` more to ${user?.tier?.name === 'Silver' ? 'GOLD' : ''}`
+                    }`}
+                </p>
               </div>
             </div>
             <div className="d-flex mt-1">
@@ -154,10 +209,9 @@ const Home = () => {
           <div className="mt-1 d-flex">
             <h2 style={{ fontSize: '20px', fontWeight: '600' }}>My Submissions</h2>
             <Select
-              defaultValue="January"
+              defaultValue={getCurrMonth}
               style={{
                 marginLeft: 'auto',
-                // fontSize: '14px',
                 fontWeight: 600,
                 width: 90,
               }}
@@ -214,26 +268,15 @@ const Home = () => {
               ]}
             />
           </div>
-          <div className="pb-1 d-flex mt-1 xs-t" style={{ alignItems: 'center', justifyContent: 'center' }}>
+          <div className="pb-1 d-flex mt-1 xs-t" style={{ alignItems: 'center', justifyContent: 'left' }}>
             <span className="small-t no-wrap">Get 2X Points for First 3 Purchases of the Month</span>
-            {/* <span className='small-t no-wrap'>Redeem RM5 </span>
-            <img className='fit-contain align-center' src={tngLogoMini} alt="" />
-            <span className='no-wrap small-t'>eWallet Credit for every Purchase*</span> */}
           </div>
-          <div className="d-flex">
-            <div className="approved-progress"></div>
-            <div className="approved-progress"></div>
-            <div className="approved-progress"></div>
-            {/* <h1 className='t-orange'{receipts}></h1> */}
+          <div className="pb-2 d-flex" style={{ alignItems: 'center' }}>
+            <div className={`approved-bar ${receipts.length === 1 ? 'highlight-bar' : ''}`}></div>
+            <div className={`approved-bar ${receipts.length === 2 ? 'highlight-bar' : ''}`}></div>
+            <div className={`approved-bar ${receipts.length === 3 ? 'highlight-bar' : ''}`}></div>
+            <h4 className="ml-2 t-orange">{receipts.length}/3</h4>
           </div>
-          {/* <div className="d-flex justify-content-between">
-            <div className="status-container"><img style={{ width: '16px' }} src={checkIcon} alt="" /><span className='ml-1' style={{ fontWeight: '600' }}>Approved</span></div>
-            <div className="status-container"><img style={{ width: '16px' }} src={processIcon} alt="" /><span className='ml-1' style={{ fontWeight: '600' }}>Pending</span></div>
-            <div className="status-container"><img style={{ width: '16px' }} src={plusIcon} alt="" /><span className='ml-1' style={{ fontWeight: '600' }}>Upload New</span></div>
-          </div>
-          <p className='xs-t t-lgrey'>*Upon spending RM50 in single receipt</p>
-          <p className='xs-t t-lgrey'>*Maximum three (3) redemptions per month</p>
-          <p className='xs-t t-lgrey t-underline mb-1'>*Terms & Conditions apply</p> */}
         </div>
         <div className="d-flex px-2">
           <h2 style={{ fontSize: '20px', fontWeight: '600' }} className='mt-1'>Popular Rewards</h2>
@@ -262,55 +305,10 @@ const Home = () => {
                     </p>
                     <div className="d-flex justify-content-between">
                       <span className='align-left xs-t'>{e.reward.rewardValue} pts</span>
-                      <div className="plus-btn"><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
+                      <div className="plus-btn" onClick={() => { setIsAddingToCart(true); handleAddToCart(e.id) }}><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
                     </div>
                   </div>
                 </div>
-                // <div className="mr-1 mt-1">
-                //   <div className="reward">
-                //     <div className="img-container">
-                //       <img
-                //         style={{
-                //           objectFit: "contain",
-                //           borderRadius: "10px",
-                //           width: "90%",
-                //         }}
-                //         src={cookwareImg}
-                //         alt=""
-                //       />
-                //     </div>
-                //     <p className="align-left font-weight-bold small-t">Cookware</p>
-                //     <p className="align-left font-weight-boldish t-grey mb-1" style={{ marginTop: '5px', fontSize: '10px' }}>
-                //       5-piece Cookware Set
-                //     </p>
-                //     <div className="d-flex justify-content-between">
-                //       <span className='align-left xs-t'>50 pts</span>
-                //       <div className="plus-btn"><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
-                //     </div>            </div>
-                // </div>
-                // <div className="mr-1 mt-1">
-                //   <div className="reward">
-                //     <div className="img-container">
-                //       <img
-                //         style={{
-                //           objectFit: "contain",
-                //           borderRadius: "10px",
-                //           width: "90%",
-                //         }}
-                //         src={pediasureImg}
-                //         alt=""
-                //       />
-                //     </div>
-                //     <p className="align-left font-weight-bold small-t">GSure</p>
-                //     <p className="align-left font-weight-boldish t-grey mb-1" style={{ marginTop: '5px', fontSize: '10px' }}>
-                //       7 Satchets (60g)
-                //     </p>
-                //     <div className="d-flex justify-content-between">
-                //       <span className='align-left xs-t'>50 pts</span>
-                //       <div className="plus-btn"><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
-                //     </div>
-                //   </div>
-                // </div>
               )
             }) : null}
           <br />

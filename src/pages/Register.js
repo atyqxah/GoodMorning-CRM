@@ -118,7 +118,7 @@ const Register = () => {
           </Button>
         </Form.Item>
       </Form>
-      <p>Already have an account? <span className='t-orange'>Login Here</span></p>
+      <p>Already have an account? <span className='t-orange' onClick={() => navigate('/login')}>Login Here</span></p>
       <SuccessModal success={success} setSuccess={setSuccess} message={'Your account has been successfully registered.'} />
       <UnsuccessModal unsuccess={unsuccess} setUnsuccess={setUnsuccess} />
     </div>

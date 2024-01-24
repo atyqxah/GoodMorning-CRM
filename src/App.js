@@ -57,10 +57,6 @@ function App() {
             <Route path="/cart" element={<Cart />} />
             <Route path="/success" element={<Success />} />
             <Route path="/huatlonglong" element={<HuatLong />} />
-            {/*<Route path="/letsPlay" element={<LetsPlay />} />
-            <Route path="/miniGame" element={<MiniGame />} />
-            <Route path="/upload" element={<Upload />} />
-            <Route path="/rewards/submissions" element={<Rewards />} /> */}
             <Route path="*" element={<Navigate to="/landing" />} />
           </Routes>
         </Suspense>
