@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Carousel } from 'antd';
+import React, { useEffect, useState } from 'react';
+import { Carousel, message } from 'antd';
 import HuatHeader from '../assets/Group 4.png';
 import WhiteArrow from '../assets/icons/Combined Shape(2).png'
 import HuatLine from '../assets/HuatLine.png';
@@ -12,21 +12,53 @@ import HuatBtn from '../assets/HuatBtn.png';
 import PrizesBtn from '../assets/PrizesBtn.png';
 import HowToWinBtn from '../assets/HowToWinBtn.png';
 import { useNavigate } from 'react-router-dom';
+import { saveReceipts } from '../redux/slices/userSlice';
+import { useDispatch, useSelector } from 'react-redux';
+import axiosClient from '../utils/axiosClient';
 
 const HuatLongLong = () => {
+    const { receipts } = useSelector((state) => state.user);
+    const dispatch = useDispatch()
     const [activeTab, setActiveTab] = useState('prize');
     const [slide, setSlide] = useState(1)
     const navigate = useNavigate();
+    const [luckyDrawEntry, setLuckyDrawEntry] = useState(0)
+    const campaignId = process.env.REACT_APP_CAMPAIGN_ID;
+    const doublePointsCampaignId =
+        'd79ffd4f-cde4-427d-b454-9a8426c2eab9';
 
-    console.log(slide)
+    useEffect(() => {
+        const checkSubmissionDetails = async () => {
+            try {
+                const res = await axiosClient.get(`/submissions?campaignId=${campaignId}`);
+                dispatch(saveReceipts(res.data.getFinalSubmissionInfo));
+                const doubleRes = await axiosClient.get(`/submissions?campaignId=${doublePointsCampaignId}`);
+                dispatch(saveReceipts(doubleRes.data.getFinalSubmissionInfo))
+            } catch (e) {
+                message.error(e.message);
+            }
+        };
+        checkSubmissionDetails();
+    }, []);
+
+    useEffect(() => {
+        if (receipts && receipts.length) {
+            const luckyDraw = receipts.filter((e) => e.getSubmissionInfo.receipts[0].status === 'APPROVED' && parseInt(e.getSubmissionInfo.receipts[0].amount >= 80))
+            setLuckyDrawEntry(luckyDraw.length)
+        }
+    }, [receipts])
+
+    console.log(receipts)
 
     return (
         <div className='pb-4 pos-rel' style={{ background: 'radial-gradient(58.86% 76.52% at 50% 50%, #D1382E 44%, #CF352D 45%, #C12027 64%, #B81424 82%, #B61023 100%)' }}>
             <img src={HuatHeader} className='full-width' />
             <img onClick={() => navigate(-1)} src={WhiteArrow} className='pos-abs' style={{ left: '5%', top: '4%', width: '16px' }} />
             <img src={HuatLine} className='full-width' style={{ marginTop: '-11px' }} />
-            <img src={YourLucky} style={{ width: '90%' }} />
-
+            <div className='pos-rel'>
+                <img src={YourLucky} style={{ width: '90%' }} />
+                <h1 className='t-white pos-abs' style={{ right: '25%', top: '40%' }}>{luckyDrawEntry > 0 ? `+${luckyDrawEntry}` : luckyDrawEntry}</h1>
+            </div>
 
             {activeTab === 'prize' ? <div className="scrollBackground">
                 <div className="buttonContainer">
