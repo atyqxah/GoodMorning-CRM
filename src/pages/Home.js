@@ -103,8 +103,6 @@ const Home = () => {
         campaignId: _campaignId,
         isActive: true, // isActive:false are previous rejected resubmissions
         createdAt: startOfMonth(new Date()),
-        page: 1,
-        perPage: 3,
       };
 
       const stringQuery = objectToURLSearchParamsString(query);
@@ -112,6 +110,7 @@ const Home = () => {
       const res = await axiosClient.get('/campaign-entries?' + stringQuery);
 
       if (Array.isArray(res.data.data)) {
+        console.log(res.data.data)
         let approvedReceiptData = res.data.data.filter((e) => e.receipts[0].status === 'APPROVED');
         setReceipts(approvedReceiptData);
       } else {
@@ -143,8 +142,9 @@ const Home = () => {
         console.error('handleAddToCart: ', err);
         message.error(err?.message || 'Error occur on add to cart.');
       }).finally(() => setIsAddingToCart(false))
-
   };
+
+  console.log(receipts)
 
   return (
     <div id='home-page' style={{ overflowY: 'scroll' }} >

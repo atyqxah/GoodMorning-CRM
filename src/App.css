@@ -281,8 +281,9 @@ background-color: #fff3ed;
   transform: translateY(-1%);
   background: #fff3ed;
   /* background-color: #fff3ed; */
-  height: 80vh;
+  height: fit-content;
   display: flex;
+  padding-bottom: 50px;
 }
 
 .point-rewards > div > ul {

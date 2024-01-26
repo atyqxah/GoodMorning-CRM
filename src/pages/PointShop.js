@@ -130,7 +130,7 @@ const PointShop = () => {
   };
   console.log(voucher)
   return (
-    <div id="pointShop-page">
+    <div id="pointShop-page" style={{ paddingBottom: '150px' }}>
       <div className="d-flex justify-content-between mt-1 px-3" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
