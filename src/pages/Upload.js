@@ -22,8 +22,10 @@ const Upload = () => {
   const [sample, setSample] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [isValid, setIsValid] = useState(null)
-  const [error, setError] = useState('')
+  const [isValid, setIsValid] = useState(null);
+  const [error, setError] = useState('');
+  const [campaignId, setCampaignId] = useState(null)
+  const [rewards, setRewards] = useState([])
   const uploadref = useRef();
   const doublePointsCampaignId =
     'd79ffd4f-cde4-427d-b454-9a8426c2eab9';
@@ -52,10 +54,16 @@ const Upload = () => {
           `/campaigns/${doublePointsCampaignId}/validity`
         );
         if (res) {
-          console.log(res.data.data)
+          const campaignRes = res.data.data.campaign
+          console.log('double points validity', res.data.data)
           setIsValid(res.data.data.isValid)
+          setCampaignId(campaignRes.id)
+          if (campaignRes.rewardId && campaignRes.rewardOptionIds) {
+            setRewards([campaignRes.rewardId, campaignRes.rewardOptionIds[0]])
+          }
         }
       } catch (error) {
+        console.log(error.message)
         message.error(error.message);
       }
     }
@@ -69,8 +77,9 @@ const Upload = () => {
 
     // Upload image
     try {
+      setLoading(true)
       const uploadImageResponse = await axiosClient.post(
-        `/campaigns/${isValid ? doublePointsCampaignId : unlimitedCampaignId}/upload-image`,
+        `/campaigns/${campaignId}/upload-image`,
         data,
         {
           headers: { "Content-Type": "multipart/form-data" },
@@ -82,9 +91,11 @@ const Upload = () => {
       ) {
         // Update entry data with image data
         let entryData = {
-          campaignId: isValid ? doublePointsCampaignId : unlimitedCampaignId,
+          campaignId,
           type: "RECEIPT",
-          selectedRewardIds: isValid ? ['27f9cbf9-3648-411a-970c-a4d4bf0fd9aa', '0b9e9cdc-4945-441b-8e9d-ecfcbfb7f9e8'] : [''],
+          selectedRewardIds: rewards,
+          // key: 'accept-version',
+          // value: 2,
           data: {
             imageData: {
               url: uploadImageResponse.data.data.url,
@@ -99,29 +110,35 @@ const Upload = () => {
         };
         // Create entry
         const entryResponse = await axiosClient.post(
-          `/campaigns/entries`,
-          entryData
+          `v2/campaigns/entries`,
+          entryData,
+          // {
+          //   headers: { 'accept-version': '2.0.0' },
+          // }
         );
         if (entryResponse.data.id) {
+          setLoading(false)
           console.log(entryResponse.data)
           // Set upload success
           setSuccess(true);
         }
       } else {
+        setLoading(false)
         throw new Error("Error on uploading image.");
       }
     } catch (error) {
+      setLoading(false)
       message.error(error.message)
     }
   }
 
   return (
-    <div id="upload-page" className="px-3">
+    <div id="upload-page" className="px-3" style={{ paddingBottom: '70px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
-        <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h className="bauhaus">Upload Receipt</h>
+        < img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
+        <h3 className="bauhaus">Upload Receipt</h3>
         <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
-      </div>
+      </div >
       <div className="upload-receipt-input-file-box">
         {imageUrl ? (
           <>
@@ -281,7 +298,7 @@ const Upload = () => {
             <div className="mt-5">
               <h2 className="align-center">Receipt Sample</h2>
               <p className="align-center">Sample of physical receipt:</p>
-              <img className="mt-2" src={physicalSample} alt="" />
+              <img className="mt-2 full-width" src={physicalSample} alt="" />
             </div>
             <div className="mt-5">
               <h2 className="align-center">Receipt Sample</h2>

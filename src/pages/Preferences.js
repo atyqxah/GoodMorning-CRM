@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { Checkbox, message } from "antd";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
+import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
+
 
 const Preferences = () => {
   const dispatch = useDispatch();
@@ -75,7 +77,7 @@ const Preferences = () => {
         <h2 className="bauhaus">Preferences</h2>
         <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
-      <p className="mt-2 align-justify">I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, partner offers and other information. Contact GoodMorning Global for any questions. For further reading, please read “<span className="t-orange">Privacy Policy</span>”.</p>
+      <p className="mt-2 align-justify">I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, partner offers and other information. Contact GoodMorning Global for any questions. For further reading, please read “<span className="t-orange"> <a href={pdpa} className="no-underline t-orange" target="_blank" rel="noreferrer">Privacy Policy</a></span>”.</p>
       <div className="d-flex justify-content-between my-3">
         <Checkbox
           onChange={() => { setDirectMail(!directMail); onChange() }}

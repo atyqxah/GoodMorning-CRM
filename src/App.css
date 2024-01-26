@@ -24,6 +24,11 @@
   justify-content: center;
 }
 
+#landing-page {
+  height: 100vh;
+  overflow-y: hidden;
+}
+
 #pointShop-page {
   overflow-y: hidden;
 }
@@ -56,7 +61,7 @@
 }
 
 .content-container {
-  padding: 40% 10px;
+  padding: 30% 10px;
   position: relative;
 }
 
@@ -655,12 +660,54 @@ background-color: #fff3ed;
   background-color: black !important;
  }
 
-/* .ant-tabs-tab-btn {
-  color: black !important;
-} */
+ .placeholder{
+  color: #7e7e7e;
+  position: relative;
+  top: -35px;
+  left: -27%;
+ }
+
+ .placeholder-date{
+  color: #7e7e7e;
+  position: relative;
+  top: -35px;
+  left: -23%;
+ }
+
+ .ant-form-item-control-input-content {
+  height: 45px;
+ }
+ 
+.placeholder:after, .placeholder-date::after{
+  content: '*';
+  color: red
+}
+
+.storeId-input:focus + .placeholder { 
+  display: none;
+}
 
 @media screen and (max-height: 780px) {
   .details-card {
     transform: translateY(-0%);
   }
+}
+
+@media screen and (max-width: 400px) {
+.help-btn.inactive {
+  font-size: 14px;
+  background: #fff3ed;
+  color: #feb695;
+  border-radius: 16px;
+  padding: 5px 8px;
+}
+
+.help-btn.active {
+  font-size: 14px;
+  background: #fe5000;
+  color: white;
+  border-radius: 16px;
+  padding: 5px 8px;
+
+}
 }

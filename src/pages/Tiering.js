@@ -84,8 +84,10 @@ const Tiering = () => {
             <div className="d-flex mt-1">
               <div>
                 <p className="small-t align-left">{user?.name}</p>
-                <img src={personIcon} className='fit-contain' style={{ width: '12px' }} alt="" />
-                <span className='bauhaus' style={{ display: 'inline', fontSize: '20px', alignSelf: 'center' }}>{user?.referralCode}</span>
+                <div className='d-flex'>
+                  <img src={personIcon} className='mr-1 fit-contain' style={{ width: '12px' }} alt="" />
+                  <span className='bauhaus' style={{ display: 'inline', fontSize: '20px', alignSelf: 'center' }}>{user?.referralCode}</span>
+                </div>
               </div>
               <div className="line"></div>
               <div>
@@ -150,8 +152,10 @@ const Tiering = () => {
             <div className="d-flex mt-1">
               <div>
                 <p className="small-t align-left">{user?.name}</p>
-                <img src={personIcon} className='fit-contain' style={{ width: '12px' }} alt="" />
-                <span className='bauhaus' style={{ display: 'inline', fontSize: '20px', alignSelf: 'center' }}>{user?.referralCode}</span>
+                <div className='d-flex'>
+                  <img src={personIcon} className='mr-1 fit-contain' style={{ width: '12px' }} alt="" />
+                  <span className='bauhaus' style={{ display: 'inline', fontSize: '20px', alignSelf: 'center' }}>{user?.referralCode}</span>
+                </div>
               </div>
               <div className="line"></div>
               <div>
@@ -218,14 +222,16 @@ const Tiering = () => {
                           ? (user?.totalUnitsBalance / 1201) * 100
                           : 0 / 100
                   } disabled={true} />
-                <p style={{ marginTop: '-5px' }} className="font-weight-bold xs-t align-right">{user?.totalUnitsBalance}/{tier === 'classic' ? 500 : tier === 'silver' ? 1200 : 1201}</p>
+                <p style={{ marginTop: '-5px' }} className="font-weight-bold xs-t align-right">1201</p>
               </div>
             </div>
             <div className="d-flex mt-1">
               <div>
                 <p className="small-t align-left">{user?.name}</p>
-                <img src={personIcon} className='fit-contain' style={{ width: '12px' }} alt="" />
-                <span className='bauhaus' style={{ display: 'inline', fontSize: '20px', alignSelf: 'center' }}>{user?.referralCode}</span>
+                <div className='d-flex'>
+                  <img src={personIcon} className='mr-1 fit-contain' style={{ width: '12px' }} alt="" />
+                  <span className='bauhaus' style={{ display: 'inline', fontSize: '20px', alignSelf: 'center' }}>{user?.referralCode}</span>
+                </div>
               </div>
               <div className="line"></div>
               <div>
@@ -254,7 +260,7 @@ const Tiering = () => {
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
             <img src={birthdayIcon} style={{ width: '18%' }} className='fit-contain' alt="" />
             <div className='ml-2'>
-              <h3 style={{ fontSize: '20px' }}>50 Points</h3>
+              <h3 style={{ fontSize: '20px' }}>100 Points</h3>
               <p>Birthday Rewards</p>
             </div>
           </div>

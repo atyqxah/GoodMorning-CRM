@@ -9,6 +9,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import axiosClient from '../utils/axiosClient';
 import { saveUser } from '../redux/slices/userSlice';
 import { objectToURLSearchParamsString } from '../utils/axiosHelper';
+import backArrow from '../assets/icons/Combined Shape(1).png';
+import cart from '../assets/icons/Frame 2608361.png';
 
 const PointShop = () => {
   const dispatch = useDispatch();
@@ -129,6 +131,10 @@ const PointShop = () => {
   console.log(voucher)
   return (
     <div id="pointShop-page">
+      <div className="d-flex justify-content-between mt-1 px-3" style={{ alignItems: 'center' }}>
+        <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
+        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+      </div>
       <div className='px-4 align-left t-orange'>
         <h3 className="mt-5 bauhaus">My Points</h3>
         <img style={{ width: '56px' }} className='mt-1 fit-contain' src={coin} alt="" />
@@ -142,7 +148,7 @@ const PointShop = () => {
         <div className="point-rewards pt-2">
           <div style={{ height: '100vh', width: '25%' }}>
             <ul className='full-width'>
-              {['All', ...categories, 'Product', 'Refill Pack'].map((category, index) => {
+              {['All', 'E-Wallet', 'Product'].map((category, index) => {
                 return (
                   <li
                     key={index}

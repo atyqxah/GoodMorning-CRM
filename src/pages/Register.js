@@ -1,11 +1,14 @@
 import { Form, Input, Button, Checkbox, DatePicker } from 'antd';
 import registerImg from '../assets/Group 1(1).png'
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import SuccessModal from '../components/SuccessModal';
 import UnsuccessModal from '../components/UnsuccessfulModal';
 import checkInputFormat from '../utils/misc/validation';
 import axiosClient from '../utils/axiosClient';
 import { useLocation, useNavigate } from 'react-router-dom';
+import tnc from '../assets/GoodMorning CRM_ Terms & Conditions _ V2_24012024 (Approved).pdf';
+import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
+
 
 const Register = () => {
   const location = useLocation()
@@ -15,6 +18,9 @@ const Register = () => {
   const [success, setSuccess] = useState(false);
   const [unsuccess, setUnsuccess] = useState(false);
   const [error, setError] = useState('');
+  const [inputFilled, setInputFilled] = useState(false);
+  const [dateFilled, setDateFilled] = useState(false);
+  const [date, setDate] = useState('')
 
   const validator = async (rule, value) => {
     const { result, message } = checkInputFormat({ [rule.field]: value });
@@ -28,10 +34,12 @@ const Register = () => {
 
   const handleSubmit = async (values) => {
     setLoading(true);
-
+    console.log(values)
     try {
+      const dateFormat = new Date(date)
       const register = {
         name: values.name,
+        dob: dateFormat,
         phone: location.state?.phone,
         email: values.email,
         companyId: process.env.REACT_APP_COMPANY_ID,
@@ -41,14 +49,22 @@ const Register = () => {
       const res = await axiosClient.post('/auth/register', register);
       if (res) {
         localStorage.setItem('user-token', res.data.token);
-        navigate('/home');
+        setSuccess(true)
       }
     } catch (err) {
+      setUnsuccess(true)
       setLoading(false);
       console.log(err);
       setError(err.response.data.message);
     }
   };
+
+  const onChangeDate = (date, dateString) => {
+    console.log(date)
+    setDate(dateString);
+  };
+
+  console.log(date)
 
   return (
     <div id='register-page' className='px-2'>
@@ -66,23 +82,25 @@ const Register = () => {
             }
           ]}
           className='mt-2 mb-2'>
-          <Input
-            className='py-1'
-            placeholder='Full Name'
-            style={{ width: '100%', border: '2px solid grey' }}
-          />
+          <Input onChange={() => setInputFilled(true)} placeholder='Full Name' type="text" style={{ border: '2px solid grey' }} className='py-1' required />
+          {!inputFilled ? <span className="placeholder"></span>
+            : null}
         </Form.Item>
         <Form.Item
           name='dob'
           rules={[
-            { validator },
             {
               required: true,
               message: 'Date of birth is required'
             }
           ]}
           className='mt-1 mb-2'>
-          <DatePicker placeholder='Date of Birth' suffixIcon={null} />
+          <DatePicker
+            onChange={onChangeDate}
+            placeholder='Date of Birth'
+          />
+          {/* {!dateFilled ? <span className="placeholder-date"></span> */}
+          {/* : null} */}
         </Form.Item>
         <Form.Item
           name='email'
@@ -100,8 +118,8 @@ const Register = () => {
           <Checkbox
             required
           />
-          <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">I agree to the Good Morning Global’s <a href='' className="t-orange t-underline" target="_blank" rel="noreferrer">Terms and Conditions</a>
-            {" "}and the <a href='' className="t-orange t-underline" target="_blank" rel="noreferrer">Privacy Policy</a>.
+          <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">I agree to the Good Morning Global’s <a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">Terms and Conditions</a>
+            {" "}and the <a href={pdpa} className="t-orange t-underline" target="_blank" rel="noreferrer">Privacy Policy</a>.
 
           </p>
         </div>

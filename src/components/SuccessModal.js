@@ -18,7 +18,12 @@ const SuccessModal = ({ success, setSuccess, message }) => {
           <img src={successImg} className="pos-abs d-block" style={{ top: '-32%', left: '40%' }} alt="" />
           <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">Success!</h2>
           <p>{message}</p>
-          <Button onClick={() => { setSuccess(false); navigate('/home') }} className='landing-btn'>
+          <Button onClick={() => {
+            setSuccess(false);
+            setTimeout(() => {
+              navigate('/home')
+            }, 3000);
+          }} className='landing-btn'>
             Done
           </Button>
         </div>

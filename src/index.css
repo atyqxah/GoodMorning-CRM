@@ -449,6 +449,10 @@ body {
   text-decoration: underline;
 }
 
+.no-underline {
+  text-decoration: none;
+}
+
 .pos-abs {
   position: absolute;
 }

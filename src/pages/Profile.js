@@ -3,7 +3,7 @@ import { Button } from "antd";
 import BottomBar from "../components/BottomBar";
 import TierCard from "../components/TierCard";
 import backArrow from '../assets/icons/Combined Shape(1).png';
-import cart from '../assets/icons/Frame 2608361.png'
+import cart from '../assets/icons/Frame 2608361.png';
 import ConstructionModal from "../components/ConstructionModal";
 import { useState } from "react";
 import { useDispatch } from "react-redux";

@@ -19,12 +19,16 @@ const Submissions = () => {
   const [filteredReceipts, setFilteredReceipts] = useState([]);
   const campaignId = process.env.REACT_APP_CAMPAIGN_ID;
   const [activeTab, setActiveTab] = useState("mySubmission");
+  const doublePointsCampaignId =
+    'd79ffd4f-cde4-427d-b454-9a8426c2eab9';
 
   useEffect(() => {
     const checkSubmissionDetails = async () => {
       try {
         const res = await axiosClient.get(`/submissions?campaignId=${campaignId}`);
         dispatch(saveReceipts(res.data.getFinalSubmissionInfo));
+        const doubleRes = await axiosClient.get(`/submissions?campaignId=${doublePointsCampaignId}`);
+        dispatch(saveReceipts(doubleRes.data.getFinalSubmissionInfo))
       } catch (e) {
         message.error(e.message);
       }
@@ -43,6 +47,8 @@ const Submissions = () => {
     };
     checkPointsHistory();
   }, []);
+
+  console.log(receipts)
 
   useEffect(() => {
     const filterEarned = pointHistory.length && pointHistory.filter((e) => e.operation === 'CREDIT')
@@ -93,7 +99,7 @@ const Submissions = () => {
           style={{
             fontWeight: 600,
             width: '130px',
-            top: '23%',
+            top: '16%',
             right: '5%',
             position: 'absolute'
           }}
@@ -124,7 +130,7 @@ const Submissions = () => {
           style={{
             fontWeight: 600,
             width: '130px',
-            top: '23%',
+            top: '8%',
             right: '5%',
             position: 'absolute'
           }}
@@ -170,8 +176,8 @@ const Submissions = () => {
   }
 
   return (
-    <div id="submissions-page">
-      <div id="help-page">
+    <div id="submissions-page" style={{ paddingBottom: '100px' }}>
+      <div id="help-page" className="pos-rel">
         <div className="px-3 d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
           <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
           <h2 className="bauhaus">History</h2>

@@ -73,10 +73,10 @@ const ProfileDetails = () => {
   };
 
   return (
-    <div className="mx-5">
+    <div className="mx-4">
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img onClick={() => navigate(-1)} src={backArrow} className="fit-contain" alt="" />
-        <h2 className="bauhaus">Profile</h2>
+        <h3 className="bauhaus">Personal Details</h3>
         <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <Form
@@ -112,18 +112,6 @@ const ProfileDetails = () => {
           >
             <Input
               className='receipt-input' type="email" placeholder="Email" />
-          </Form.Item>
-          <Form.Item
-            name="phone"
-            label={
-              <label className="form-item-label">Mobile Number</label>
-            }
-          >
-            <Input
-              className='receipt-input'
-              placeholder="Enter your phone number"
-            // onChange={isNumber}
-            />
           </Form.Item>
           <Form.Item
             name="dob"

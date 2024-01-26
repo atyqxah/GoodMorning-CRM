@@ -64,7 +64,8 @@ const RewardInfo = () => {
       </div>
 
       <div className="px-2 pt-2 mt-2" style={{
-        paddingBottom: '50px', boxShadow: ' 0px 0px 4px 0px rgba(0, 0, 0, 0.25)',
+        paddingBottom: '150px',
+        boxShadow: ' 0px 0px 4px 0px rgba(0, 0, 0, 0.25)',
       }}>
         <h1
           className="mt-2 align-left"

@@ -16,20 +16,20 @@ axiosClient.interceptors.request.use(
         config.data.companyId = process.env.REACT_APP_COMPANY_ID;
       }
 
-    let token = localStorage.getItem('user-token');
+      let token = localStorage.getItem('user-token');
 
-    // RETRIVE RESPECTIVE TOKENS FOR EACH USER TYPE
-    if (config.url?.split('/')[1] === 'dsr') {
-      token = localStorage.getItem('dsr-token');
-    } else if (config.url?.split('/')[1] === 'retailer') {
-      token = localStorage.getItem('retailer-token');
-    }
+      // RETRIVE RESPECTIVE TOKENS FOR EACH USER TYPE
+      if (config.url?.split('/')[1] === 'dsr') {
+        token = localStorage.getItem('dsr-token');
+      } else if (config.url?.split('/')[1] === 'retailer') {
+        token = localStorage.getItem('retailer-token');
+      }
 
-    if (token) {
-      config.headers['Authorization'] = `Bearer ${token}`;
-    }
+      if (token) {
+        config.headers['Authorization'] = `Bearer ${token}`;
+      }
 
-    return config;
+      return config;
     }
   },
   (error) => {
