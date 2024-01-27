@@ -2,9 +2,10 @@ import closeBtn from '../assets/icons/Frame 2608321.png'
 import { message, Checkbox } from 'antd';
 import React, { useState } from 'react';
 import axiosClient from '../utils/axiosClient';
-
+import { useLocation } from 'react-router-dom';
 
 const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKey, forceRenderKey }) => {
+  const location = useLocation()
 
   const updateCart = (_params) => {
     setIsLoading(true);
@@ -106,7 +107,7 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
             <Checkbox
               onChange={(e) => {
                 console.log(_cartItem.isSelected)
-                setForceRenderKey(forceRenderKey + 1);
+                // setForceRenderKey(forceRenderKey + 1);
                 updateCart({
                   cartId: _cartItem.id,
                   isSelected: !_cartItem.isSelected,

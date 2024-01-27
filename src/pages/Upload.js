@@ -110,11 +110,11 @@ const Upload = () => {
         };
         // Create entry
         const entryResponse = await axiosClient.post(
-          `v2/campaigns/entries`,
+          `campaigns/entries`,
           entryData,
-          // {
-          //   headers: { 'accept-version': '2.0.0' },
-          // }
+          {
+            headers: { 'accept-version': '~2' },
+          }
         );
         if (entryResponse.data.id) {
           setLoading(false)
@@ -197,6 +197,8 @@ const Upload = () => {
           required
         />
       </div>
+      {isValid ? <p className="no-wrap align-center small-t mb-1">NOTE: This submission is entitled to 2X Points</p>
+        : null}
       <Form onFinish={uploadReceipt}>
         <h3 className="align-left">Receipt Amount</h3>
         <Form.Item

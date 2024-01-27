@@ -219,10 +219,6 @@ const HelpCenter = () => {
           >
             <p>
               Fulfillment of item will be delivered via GoodMorning warehouse. Participants can redeem Touch 'n Go eWallet Reload PINs via GoodMorning’s microsite.
-
-              If the receipt includes other items (not GoodMorning products)?
-              Only fill in the total amount of GoodMorning products.
-
             </p>
           </Panel>
           <Panel

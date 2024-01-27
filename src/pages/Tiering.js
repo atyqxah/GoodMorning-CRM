@@ -92,7 +92,7 @@ const Tiering = () => {
               <div className="line"></div>
               <div>
                 <p className="align-left t-grey">Points</p>
-                <h1 className='mr-1 bauhaus'>{user?.totalUnitsBalance}</h1>
+                <h1 className='mr-1 bauhaus'>100</h1>
               </div>
             </div>
           </div>
@@ -146,7 +146,7 @@ const Tiering = () => {
                           ? (user?.totalUnitsBalance / 1201) * 100
                           : 0 / 100
                   } disabled={true} />
-                <p style={{ marginTop: '-5px' }} className="font-weight-bold xs-t align-right">{user?.totalUnitsBalance}/{tier === 'classic' ? 500 : tier === 'silver' ? 1200 : 1201}</p>
+                <p style={{ marginTop: '-5px' }} className="font-weight-bold xs-t align-right">{user?.totalUnitsBalance}/1200</p>
               </div>
             </div>
             <div className="d-flex mt-1">
@@ -160,7 +160,7 @@ const Tiering = () => {
               <div className="line"></div>
               <div>
                 <p className="align-left t-grey">Points</p>
-                <h1 className='mr-1 bauhaus'>{user?.totalUnitsBalance}</h1>
+                <h1 className='mr-1 bauhaus'>501</h1>
               </div>
             </div>
           </div>
@@ -236,7 +236,7 @@ const Tiering = () => {
               <div className="line"></div>
               <div>
                 <p className="align-left t-grey">Points</p>
-                <h1 className='mr-1 bauhaus'>{user?.totalUnitsBalance}</h1>
+                <h1 className='mr-1 bauhaus'>1201</h1>
               </div>
             </div>
           </div>

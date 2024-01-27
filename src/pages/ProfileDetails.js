@@ -51,7 +51,6 @@ const ProfileDetails = () => {
         dob: userData.dob ? userData.dob.split("-").reverse().join("-") : 'DD/MM/YYYY',
         // console.log(dob)
       })
-      console.log(userData.dob)
     }
 
   }, [userData]);

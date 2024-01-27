@@ -58,7 +58,7 @@ const AddressPage = () => {
         <h2 className="bauhaus">Delivery Details</h2>
         <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
-      <div className="ml-3 mr-3 mt-2">
+      <div className="mx-1 mt-2">
         {addr.map((ele, index) => {
           if (deletedAddresses.includes(ele.id)) {
             return null;
@@ -66,45 +66,44 @@ const AddressPage = () => {
 
           return (
             <div className="mt-2" key={index}>
-              <div
-                style={{
+              {/* <div */}
+              {/* style={{
                   borderRadius: '15px',
                   height: '130px',
                   position: 'relative',
-                }}
-              >
-                <div style={{ justifyContent: 'left' }}>
-                  <div className="address-card">
-                    <div className='align-left'>
-                      <div className="d-flex justify-content-between">
-                        <p style={{ fontSize: '18px' }} className="font-weight-bold">{ele?.name || 'N/A'}</p>
+                }} */}
+              {/* > */}
+              <div style={{ justifyContent: 'left' }}>
+                <div className="address-card">
+                  <div className='align-left'>
+                    <div className="d-flex justify-content-between">
+                      <p style={{ fontSize: '18px' }} className="font-weight-bold">{ele?.name || 'N/A'}</p>
+                      <div
+                        style={{ textAlign: 'right' }}
+                        onClick={() => setIsDelete(true)}
+                      >
                         <div
-                          style={{ textAlign: 'right' }}
-                          onClick={() => setIsDelete(true)}
+                          className="delete-address-btn"
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                          }}
                         >
-                          <div
-                            className="delete-address-btn"
-                            style={{
-                              display: 'flex',
-                              justifyContent: 'center',
-                              alignItems: 'center',
-                            }}
-                          >
-                            <DeleteOutlined />
-                          </div>
+                          <DeleteOutlined />
                         </div>
                       </div>
-                      <p
-                        className="full-width"
-                        style={{ color: '#64656A' }}
-                      >
-                        {ele.line1} {ele.line2},<br />
-                        {ele.postcode}, {ele.city}
-                      </p>
-                      <p className="fontSize-16" style={{ color: '#64656A' }}>
-                        {ele.phone}
-                      </p>
                     </div>
+                    <p
+                      className="full-width"
+                      style={{ color: '#64656A' }}
+                    >
+                      {ele.line1} {ele.line2},<br />
+                      {ele.postcode}, {ele.city}
+                    </p>
+                    <p className="fontSize-16" style={{ color: '#64656A' }}>
+                      {ele.phone}
+                    </p>
                     <div
                       style={{ textAlign: 'right' }}
                       onClick={() => navigate('/update/address', { state: ele })}
@@ -122,8 +121,9 @@ const AddressPage = () => {
                     </div>
                   </div>
                 </div>
-
               </div>
+
+              {/* </div> */}
               <Modal
                 open={isDelete}
                 centered

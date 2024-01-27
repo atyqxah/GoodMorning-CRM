@@ -49,7 +49,7 @@ const Cart = () => {
         });
     };
     fetchuserCartSummary()
-  }, [])
+  }, [forceRenderKey])
 
   const productCarts = userCart.filter(
     (_cart) => _cart?.shopItem?.reward?.type === 'PRODUCT'

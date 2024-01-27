@@ -1,13 +1,14 @@
 import { Navigate, useNavigate } from "react-router-dom";
-import { Button } from "antd";
+import { Button, message } from "antd";
 import BottomBar from "../components/BottomBar";
 import TierCard from "../components/TierCard";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Frame 2608361.png';
 import ConstructionModal from "../components/ConstructionModal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { logoutUser } from "../redux/slices/userSlice";
+import { logoutUser, saveUser } from "../redux/slices/userSlice";
+import axiosClient from "../utils/axiosClient";
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -18,6 +19,34 @@ const Profile = () => {
     dispatch(logoutUser)
     navigate('/login')
   }
+
+  useEffect(() => {
+    const check = async () => {
+      try {
+        // const sendData = {
+        //   phone: 0 + values.number,
+        //   // companyId: process.env.REACT_APP_COMPANY_ID,
+        //   // language: "en",
+        // };
+        const res = await axiosClient.get('/users/details');
+
+        if (res) {
+          dispatch(saveUser(res.data.data.personalInfo))
+          console.log(res.data)
+        }
+
+      } catch (error) {
+        // console.log(error)
+        // setErrorModal(true);
+        // setLoading(false);
+        // setExist(true);
+        message.error(error.message)
+        // setError(error.response.data.error);
+      }
+    };
+    check()
+  }, [])
+
 
   return (
     <div id="profile-page" className="px-3" style={{ paddingBottom: '120px' }}>

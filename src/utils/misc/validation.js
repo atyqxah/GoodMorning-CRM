@@ -4,7 +4,7 @@
  * @param {*} callback { result, field, message }
  */
 const checkInputFormat = (data) => {
-  const { name, number, email, nric, sPayFullName, sPayMobileNo, boostNumber } = data;
+  const { name, number, email, nric, sPayFullName, sPayMobileNo, boostNumber, phone } = data;
   let field = null;
   let message = null;
   let result = true;
@@ -33,7 +33,7 @@ const checkInputFormat = (data) => {
       result = false;
     }
   }
-  if (number) {
+  if (number || phone) {
     const numberRegex = /^(1)[0-46-9]([0-9]){7,8}$/;
     if (!numberRegex.test(number)) {
       field = "number";

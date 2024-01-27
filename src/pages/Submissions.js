@@ -48,8 +48,6 @@ const Submissions = () => {
     checkPointsHistory();
   }, []);
 
-  console.log(receipts)
-
   useEffect(() => {
     const filterEarned = pointHistory.length && pointHistory.filter((e) => e.operation === 'CREDIT')
     setFilteredPointHistory(filterEarned)
@@ -99,7 +97,7 @@ const Submissions = () => {
           style={{
             fontWeight: 600,
             width: '130px',
-            top: '16%',
+            top: `${filteredReceipts && filteredReceipts.length > 2 ? '0%' : '3%'}`,
             right: '5%',
             position: 'absolute'
           }}
@@ -130,7 +128,7 @@ const Submissions = () => {
           style={{
             fontWeight: 600,
             width: '130px',
-            top: '8%',
+            top: '100%',
             right: '5%',
             position: 'absolute'
           }}
@@ -183,14 +181,12 @@ const Submissions = () => {
           <h2 className="bauhaus">History</h2>
           <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
         </div>
-        <div className="my-3">
-          {renderSelect()}
-        </div>
 
         <Tabs activeKey={activeTab} onChange={handleTabChange} tabBarStyle={{ width: '100%' }}>
           <TabPane tab="My Submissions" key="mySubmission">
+            {renderSelect()}
             <div className="sales-container px-3 mt-5">
-              {filteredReceipts.length && filteredReceipts.map((receipt) => (
+              {filteredReceipts && filteredReceipts.length ? filteredReceipts.map((receipt) => (
                 <div key={receipt.getSubmissionInfo.id} className="box-style-3 d-flex">
                   <div className="receipt-info p-3">
                     <img src={receipt.imageUrl} alt="Receipt" style={{ width: '80px', borderRadius: '6px' }} />
@@ -204,7 +200,7 @@ const Submissions = () => {
                     </div>
                   </div>
                 </div>
-              ))}
+              )) : null}
             </div>
           </TabPane>
           <TabPane tab="Points History" key="pointHistory">

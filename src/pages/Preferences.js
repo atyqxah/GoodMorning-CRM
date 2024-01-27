@@ -5,136 +5,145 @@ import axiosClient from "../utils/axiosClient";
 import { useNavigate } from "react-router-dom";
 import { Checkbox, message } from "antd";
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
-
+import { saveUser } from "../redux/slices/userSlice";
 
 const Preferences = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [directMail, setDirectMail] = useState(false);
-  const [email, setEmail] = useState(false);
-  const [generalEmail, setGeneralEmail] = useState(false);
-  const [sms, setSms] = useState(false);
-  const [phoneCall, setPhoneCall] = useState(false);
-  const [call, setCall] = useState(false);
-  const [configs, setConfigs] = useState({})
+  const { user } = useSelector((state) => state.user)
+  console.log(user)
+  const [configs, setConfigs] = useState(user?.configNoti)
+  const [directMail, setDirectMail] = useState();
+  const [email, setEmail] = useState();
+  const [generalEmail, setGeneralEmail] = useState();
+  const [sms, setSms] = useState();
+  const [phoneCall, setPhoneCall] = useState();
+  const [call, setCall] = useState();
 
   useEffect(() => {
-    const check = async () => {
+    if (user) {
+      setConfigs(user.configNoti)
+      setDirectMail(user.configNoti.membership.directMail)
+      setEmail(user.configNoti.membership.email)
+      setSms(user.configNoti.membership.sms)
+      setPhoneCall(user.configNoti.membership.phoneCall)
+      setCall(user.configNoti.membership.call)
+      setGeneralEmail(user.configNoti.general.email)
+    }
+  }, [user])
+
+  useEffect(() => {
+    const onChange = async () => {
       try {
-        const res = await axiosClient.get('/users/details');
+        //       general:{
+        //     email: true
+        //     },
+        //     membership: {
+        //         email: true,
+        //             directMail:true
+        //      }
+        // }
+        // console.log(email)
+        const res = await axiosClient.post('/profile/update', {
+          configNoti: {
+            general: {
+              email: generalEmail
+            },
+            membership: {
+              email,
+              directMail,
+              sms,
+              phoneCall,
+              call
+            }
+          }
+        });
 
         if (res) {
-          console.log(res.data.data.personalInfo.configNoti)
-          setConfigs(res.data.data.personalInfo.configNoti)
-          // dispatch(saveUser(res.data.data.personalInfo))
-          // console.log(res.data)
+          console.log(res.data.updatedUser)
+          dispatch(saveUser(res.data.updatedUser))
+          // setLoading(true)
+          // setSuccess(true);
         }
 
-      } catch (error) {
-        console.log(error)
-        message.error(error.message);
+      } catch (err) {
+        message.error(err.message)
       }
     };
-    check()
-  }, [])
-
-  // useEffect(() => {
-  const onChange = async () => {
-    try {
-      //       general:{
-      //     email: true
-      //     },
-      //     membership: {
-      //         email: true,
-      //             directMail:true
-      //      }
-      // }
-      const res = await axiosClient.post('/profile/update', {
-        configNoti: {
-          general: { email: generalEmail },
-          membership: { email, directMail, sms, phoneCall, call }
-        }
-      });
-      if (res) {
-        console.log(res.data)
-        // setLoading(true)
-        // setSuccess(true);
-      }
-
-    } catch (err) {
-      message.error(err.message)
-    }
-  };
-  // onChange();
-  // }, [directMail, email, sms, generalEmail, phoneCall, call])
+    onChange();
+  }, [directMail, email, generalEmail, sms, phoneCall, call]);
 
   return (
     <div id="preferences-page" className="px-3">
-      <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
-        <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 className="bauhaus">Preferences</h2>
-        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
-      </div>
-      <p className="mt-2 align-justify">I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, partner offers and other information. Contact GoodMorning Global for any questions. For further reading, please read “<span className="t-orange"> <a href={pdpa} className="no-underline t-orange" target="_blank" rel="noreferrer">Privacy Policy</a></span>”.</p>
-      <div className="d-flex justify-content-between my-3">
-        <Checkbox
-          onChange={() => { setDirectMail(!directMail); onChange() }}
-          checked={configs?.membership?.directMail ? configs?.membership?.directMail : directMail}
-          className="pref-check"
-        />
-        <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-          Direct Mail
-        </p>
-        <Checkbox
-          onChange={() => { setEmail(!email); onChange() }}
-          checked={configs?.membership?.email ? configs?.membership?.email : email}
-          className="pref-check"
-        />
-        <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-          Email
-        </p>
-        <Checkbox
-          onChange={() => { setSms(!sms); onChange() }}
-          checked={configs?.membership?.sms ? configs?.membership?.sms : sms}
-          className="pref-check"
-        />
-        <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-          SMS
-        </p>
-      </div>
-      <div style={{ width: '65%' }} className="d-flex my-3 justify-content-between">
-        <Checkbox
-          onChange={() => { setPhoneCall(!phoneCall); onChange() }}
-          checked={configs?.membership?.phoneCall ? configs?.membership?.phoneCall : phoneCall}
-          className="pref-check"
-        />
-        <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-          Phone Call
-        </p>
-        <Checkbox
-          onChange={() => { setCall(!call); onChange() }}
-          checked={configs?.membership?.call ? configs?.membership?.call : call}
-          className="pref-check"
-        />
-        <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-          Call
-        </p>
-      </div>
-      <p className="align-justify">
-        I would like to receive communication on product updates, promotions & loyalty program from GoodMorning Global. You can unsubscribe at any time by updating this page.
-      </p>
-      <div className="d-flex my-3">
-        <Checkbox
-          onChange={() => { setGeneralEmail(!generalEmail); onChange() }}
-          checked={configs?.general?.generalEmail ? configs?.general?.generalEmail : generalEmail}
-          className="pref-check"
-        />
-        <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-          Email
-        </p>
-      </div>
+      {user ?
+        <>
+          <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
+            <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
+            <h2 className="bauhaus">Preferences</h2>
+            <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+          </div>
+          <p className="mt-2 align-justify">I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, partner offers and other information. Contact GoodMorning Global for any questions. For further reading, please read “<span className="t-orange"> <a href={pdpa} className="no-underline t-orange" target="_blank" rel="noreferrer">Privacy Policy</a></span>”.</p>
+          <div className="d-flex justify-content-between my-3">
+            <Checkbox
+              onChange={() => { setDirectMail(prevMail => !prevMail) }}
+              checked={directMail}
+              className="pref-check"
+            />
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+              Direct Mail
+            </p>
+            <Checkbox
+              onChange={() => { setEmail(prevMail => !prevMail) }}
+              checked={email}
+              className="pref-check"
+            />
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+              Email
+            </p>
+            <Checkbox
+              onChange={() => { setSms(prevMail => !prevMail) }}
+              checked={sms}
+              className="pref-check"
+            />
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+              SMS
+            </p>
+          </div>
+          <div style={{ width: '65%' }} className="d-flex my-3 justify-content-between">
+            <Checkbox
+              onChange={() => { setPhoneCall(prevMail => !prevMail) }}
+              checked={phoneCall}
+              className="pref-check"
+            />
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+              Phone Call
+            </p>
+            <Checkbox
+              onChange={() => { setCall(prevMail => !prevMail) }}
+              checked={call}
+              className="pref-check"
+            />
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+              Call
+            </p>
+          </div>
+          <p className="align-justify">
+            I would like to receive communication on product updates, promotions & loyalty program from GoodMorning Global. You can unsubscribe at any time by updating this page.
+          </p>
+          <div className="d-flex my-3">
+            <Checkbox
+              onChange={() => { setGeneralEmail(prevMail => !prevMail); }}
+              checked={generalEmail}
+              className="pref-check"
+            />
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+              Email
+            </p>
+          </div>
+        </>
+        : null}
       <BottomBar page={'profile'} />
     </div>
   )

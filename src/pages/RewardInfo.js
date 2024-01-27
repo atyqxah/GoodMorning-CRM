@@ -1,4 +1,4 @@
-import { Button, message } from 'antd';
+import { Button, Rate, message } from 'antd';
 import React, { useState } from 'react';
 import {
   useNavigate,
@@ -7,14 +7,18 @@ import {
 import BottomBar from '../components/BottomBar';
 import backArrow from '../assets/icons/Combined Shape(1).png'
 import axiosClient from '../utils/axiosClient';
+import pickupAvailable from '../assets/Screenshot 2024-01-27 232447.png';
 
 const RewardInfo = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [showMsg, setShowMsg] = useState(false);
-  const [type, setType] = useState('Product');
+  // const [type, setType] = useState('Product');
   const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const product = location.state.reward.category[0] === 'Product'
 
+
+  console.log(location.state)
   const handleAddToCart = () => {
     // Prevent multiple clicks while the action is processing
     if (isAddingToCart) {
@@ -64,22 +68,22 @@ const RewardInfo = () => {
       </div>
 
       <div className="px-2 pt-2 mt-2" style={{
-        paddingBottom: '150px',
+        paddingBottom: '200px',
         boxShadow: ' 0px 0px 4px 0px rgba(0, 0, 0, 0.25)',
       }}>
         <h1
           className="mt-2 align-left"
           style={{ fontSize: '24px' }}
         >
-          {location?.state?.name}
+          {product ? `GoodMorning® ${location.state.name}` : location?.state?.name}
         </h1>
-
+        <img src={pickupAvailable} className='fit-contain half-width align-left d-block my-1' alt="" />
         <div className="mt-1">
           <div style={{ justifyContent: 'space-between', display: 'flex' }}>
             <div>
               <p
                 style={{
-                  color: type === 'Product' ? 'black' : '#777',
+                  color: product ? 'black' : '#777',
                   fontWeight: '600',
                 }}
                 className="fontSize-16"
@@ -88,15 +92,17 @@ const RewardInfo = () => {
                 Product Information
               </p>
             </div>
-            <p
-              style={{ fontWeight: '500' }}
-              className="montserrat t-lgrey"
-            // onClick={() => handleToggleType('TNC')}
-            >
-              T&C
-            </p>
+            {product ? null :
+              <p
+                style={{ fontWeight: '500' }}
+                className="montserrat t-lgrey"
+              // onClick={() => handleToggleType('TNC')}
+              >
+                T&C
+              </p>
+            }
           </div>
-          {type === 'Product' && (
+          {product ? <div className='mt-1'><p className='align-left t-grey'>Plant-Based Complete Nutrition Beverage, 18 Multi-grains, 28 Vitamins and Minerals, Protein + CaHMB, High Dietary Fibre, Omega 3 & 6, Lutein, Prebiotics FOS, Low GI, Gluten Free, Lactose Free, Cholesterol Free, No 1 Multi-Grain Beverage Brand in Malaysia</p></div> : (
             <div>
               <ol
                 className='t-grey'
@@ -155,25 +161,26 @@ const RewardInfo = () => {
               pts
             </span>
           </div>
-          <div className="mr-2 mt-1">
-            <Button
-              loading={isAddingToCart}
-              style={{
-                height: '40px',
-                backgroundColor: 'white',
-                border: 'none',
-                borderRadius: '5px',
-                fontWeight: '500',
-              }}
-              className="align-center t-orange"
-              onClick={() => {
-                setIsAddingToCart(true);
-                handleAddToCart();
-              }}
-            >
-              Add To Cart
-            </Button>
-          </div>
+          {location.state.reward.category[0] === 'Product' ? null :
+            <div className="mr-2 mt-1">
+              <Button
+                loading={isAddingToCart}
+                style={{
+                  height: '40px',
+                  backgroundColor: 'white',
+                  border: 'none',
+                  borderRadius: '5px',
+                  fontWeight: '500',
+                }}
+                className="align-center t-orange"
+                onClick={() => {
+                  setIsAddingToCart(true);
+                  handleAddToCart();
+                }}
+              >
+                Add To Cart
+              </Button>
+            </div>}
         </div>
       </div>
       {showMsg && (

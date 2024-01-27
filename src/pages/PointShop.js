@@ -146,7 +146,7 @@ const PointShop = () => {
       </div>
       {tab === 'point' ?
         <div className="point-rewards pt-2">
-          <div style={{ height: '100vh', width: '25%' }}>
+          <div style={{ width: '25%' }}>
             <ul className='full-width'>
               {['All', 'E-Wallet', 'Product'].map((category, index) => {
                 return (
@@ -167,7 +167,7 @@ const PointShop = () => {
               })}
             </ul>
           </div>
-          <div style={{ flexGrow: '1' }} className='px-2'>
+          <div style={{ flexGrow: '1', height: '65vh', overflowY: 'scroll' }} className='px-2'>
             {shopItems && shopItems.length
               ? shopItems.map((e, i) => {
                 return (
