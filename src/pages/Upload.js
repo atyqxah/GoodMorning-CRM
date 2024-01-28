@@ -110,11 +110,11 @@ const Upload = () => {
         };
         // Create entry
         const entryResponse = await axiosClient.post(
-          `v2/campaigns/entries`,
+          `/campaigns/entries`,
           entryData,
-          // {
-          //   headers: { 'accept-version': '2.0.0' },
-          // }
+          {
+            headers: { 'accept-version': '~2' },
+          }
         );
         if (entryResponse.data.id) {
           setLoading(false)
