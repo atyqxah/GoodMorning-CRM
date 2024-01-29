@@ -17,6 +17,11 @@ const { Panel } = Collapse;
 const HelpCenter = () => {
   const navigate = useNavigate()
   const [tab, setTab] = useState('faq');
+  const localtoken = localStorage.getItem('user-token');
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
 
   return (
     <div id="help-page" className="px-3" style={{ paddingBottom: '200px' }}>

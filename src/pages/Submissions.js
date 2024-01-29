@@ -21,6 +21,11 @@ const Submissions = () => {
   const [activeTab, setActiveTab] = useState("mySubmission");
   const doublePointsCampaignId =
     'd79ffd4f-cde4-427d-b454-9a8426c2eab9';
+  const localtoken = localStorage.getItem('user-token');
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
 
   useEffect(() => {
     const checkSubmissionDetails = async () => {
@@ -54,6 +59,8 @@ const Submissions = () => {
     };
     checkPointsHistory();
   }, []);
+
+  console.log(pointHistory)
 
   useEffect(() => {
     const filterEarned = pointHistory.length && pointHistory.filter((e) => e.operation === 'CREDIT')
@@ -134,8 +141,7 @@ const Submissions = () => {
           style={{
             fontWeight: 600,
             width: '130px',
-            top: '100%',
-            right: '5%',
+            top: `${pointHistory && pointHistory.length > 2 ? '0%' : '3%'}`, right: '5%',
             position: 'absolute'
           }}
           onChange={onPointsChange}
@@ -195,12 +201,12 @@ const Submissions = () => {
               {filteredReceipts && filteredReceipts.length ? filteredReceipts.map((receipt) => (
                 <div key={receipt.getSubmissionInfo.id} className="box-style-3 d-flex">
                   <div className="receipt-info p-3">
-                    <img src={receipt.imageUrl} alt="Receipt" style={{ width: '80px', borderRadius: '6px' }} />
-                    <p className="date">{new Date(receipt.getSubmissionInfo.createdAt).toLocaleDateString()}</p>
+                    <img src={receipt.imageUrl} alt="Receipt" style={{ width: '80px', borderRadius: '6px', maxHeight: '75px' }} />
+                    <p className="date">{new Date(receipt.getSubmissionInfo.createdAt).toLocaleDateString('en-GB')}</p>
                   </div>
                   <div className="text-info p-3 text-center" style={{ width: '50%' }}>
                     <p className="invoice-number">{receipt.getSubmissionInfo.receipts[0].invoiceNo}</p>
-                    <div className="amount">RM {receipt.getSubmissionInfo.receipts[0].amount}</div>
+                    <div className="amount">RM {parseFloat(receipt.getSubmissionInfo.receipts[0].amount).toFixed(2)}</div>
                     <div className={`attendance-status-${getStatusColor(receipt.getSubmissionInfo.status)}`}>
                       {getStatusText(receipt.getSubmissionInfo.status)}
                     </div>
@@ -210,21 +216,21 @@ const Submissions = () => {
             </div>
           </TabPane>
           <TabPane tab="Points History" key="pointHistory">
-
+            {renderSelect()}
             {filteredPointHistory.length && filteredPointHistory.map((transaction) => (
               <div key={transaction.id} className="mt-5 sales-container px-3">
                 <div className="box-style-3 d-flex">
                   <div className="receipt-info p-3">
-                    <div className="invoice-number">
-                      {new Date(transaction.updatedAt).toLocaleDateString('en-US', {
+                    <div className="invoice-number font-weight-bold">
+                      {new Date(transaction.updatedAt).toLocaleDateString('en-GB', {
                         day: 'numeric',
                         month: 'short',
                         year: 'numeric',
                       }).toUpperCase()}
                     </div>
-                    <p className="invoice-number" style={{ marginTop: '10px' }}>
+                    {/* <p className="invoice-number" style={{ marginTop: '10px' }}>
                       {transaction.description}
-                    </p>
+                    </p> */}
                   </div>
                   <div className="text-info p-3 text-center">
                     <p className="invoice-number font-weight-bold">Points {transaction.operation === 'CREDIT' ? 'Earned' : 'Spent'}</p>

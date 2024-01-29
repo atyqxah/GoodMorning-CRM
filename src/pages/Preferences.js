@@ -21,6 +21,11 @@ const Preferences = () => {
   const [sms, setSms] = useState();
   const [phoneCall, setPhoneCall] = useState();
   const [call, setCall] = useState();
+  const localtoken = localStorage.getItem('user-token');
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
 
   useEffect(() => {
     if (user) {

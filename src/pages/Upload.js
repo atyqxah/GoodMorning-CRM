@@ -30,6 +30,12 @@ const Upload = () => {
   const doublePointsCampaignId =
     'd79ffd4f-cde4-427d-b454-9a8426c2eab9';
   const unlimitedCampaignId = process.env.REACT_APP_CAMPAIGN_ID;
+  const localtoken = localStorage.getItem('user-token');
+
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
 
   const handleDisplayImage = (e) => {
     let render = new FileReader();

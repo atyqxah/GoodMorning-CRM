@@ -33,9 +33,17 @@ const checkInputFormat = (data) => {
       result = false;
     }
   }
-  if (number || phone) {
-    const numberRegex = /^(1)[0-46-9]([0-9]){7,8}$/;
+  if (number) {
+    const numberRegex = /^(01)[0-46-9]([0-9]){7,8}$/;
     if (!numberRegex.test(number)) {
+      field = "number";
+      message = "You have entered an invalid phone number";
+      result = false;
+    }
+  }
+  if (phone) {
+    const numberRegex = /^(1)[0-46-9]([0-9]){7,8}$/;
+    if (!numberRegex.test(phone)) {
       field = "number";
       message = "You have entered an invalid phone number";
       result = false;

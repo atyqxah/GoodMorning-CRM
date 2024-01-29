@@ -2,9 +2,16 @@ import { useNavigate } from 'react-router-dom';
 import successImg from '../assets/Group 1(2).png'
 import { Button } from 'antd';
 import BottomBar from '../components/BottomBar';
+import { useEffect } from 'react';
 
 const RedeemSuccess = () => {
   const navigate = useNavigate();
+  const localtoken = localStorage.getItem('user-token');
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
+
 
   return (
     <div id="redeem-success-page" className="center-content">

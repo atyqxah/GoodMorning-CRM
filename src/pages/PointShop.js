@@ -27,6 +27,12 @@ const PointShop = () => {
   const [totalPoint, setTotalPoint] = useState(0)
   const [voucher, setVoucher] = useState([])
   const [cartsSummaryErrors, setCartsSummaryErrors] = useState(null)
+  const localtoken = localStorage.getItem('user-token');
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
+
 
   useEffect(() => {
     const check = async () => {
@@ -148,7 +154,7 @@ const PointShop = () => {
         <div className="point-rewards pt-2">
           <div style={{ width: '25%' }}>
             <ul className='full-width'>
-              {['All', 'E-Wallet', 'Product'].map((category, index) => {
+              {['All', ...categories.slice(0, categories.findIndex(([s]) => s === "SHOP_ITEM"))].map((category, index) => {
                 return (
                   <li
                     key={index}

@@ -16,6 +16,11 @@ const AddressPage = () => {
   const [addr, setAddr] = useState([]);
   const [error, setError] = useState(false);
   const [isDelete, setIsDelete] = useState(false);
+  const localtoken = localStorage.getItem('user-token');
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
 
   useEffect(() => {
     const checkUserAddr = async () => {

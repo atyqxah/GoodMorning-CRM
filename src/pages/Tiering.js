@@ -25,7 +25,14 @@ const Tiering = () => {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.user);
   const [error, setError] = useState('');
-  const [tier, setTier] = useState('classic')
+  const [tier, setTier] = useState('classic');
+  const localtoken = localStorage.getItem('user-token');
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
+
+
 
   useEffect(() => {
     const check = async () => {
@@ -92,7 +99,7 @@ const Tiering = () => {
               <div className="line"></div>
               <div>
                 <p className="align-left t-grey">Points</p>
-                <h1 className='mr-1 bauhaus'>100</h1>
+                <h1 className='mr-1 bauhaus'>{user?.totalUnitsBalance}</h1>
               </div>
             </div>
           </div>
@@ -160,7 +167,7 @@ const Tiering = () => {
               <div className="line"></div>
               <div>
                 <p className="align-left t-grey">Points</p>
-                <h1 className='mr-1 bauhaus'>501</h1>
+                <h1 className='mr-1 bauhaus'>{user?.totalUnitsBalance}</h1>
               </div>
             </div>
           </div>
@@ -236,7 +243,7 @@ const Tiering = () => {
               <div className="line"></div>
               <div>
                 <p className="align-left t-grey">Points</p>
-                <h1 className='mr-1 bauhaus'>1201</h1>
+                <h1 className='mr-1 bauhaus'>{user?.totalUnitsBalance}</h1>
               </div>
             </div>
           </div>

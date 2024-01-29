@@ -36,6 +36,7 @@ const TierCard = () => {
     };
     check()
   }, [])
+  console.log(user)
 
   return (
     <div className="details-card px-1 py-2 mt-3" style={{ transform: 'translateY(0%)' }}>
@@ -44,9 +45,12 @@ const TierCard = () => {
           <img src={gmLogo} className='fit-contain' alt="" />
         </div>
         <div className='ml-2 full-width'>
-          <h3 style={{ fontSize: '24px' }} className="bauhaus align-left">VSilver</h3>
+          <h3 style={{ fontSize: '24px' }} className="bauhaus align-left">V{user?.tier?.name}</h3>
           <Slider tooltip={{ open: false }} value={user?.totalUnitsBalance} disabled={true} />
-          <p style={{ marginTop: '-5px' }} className="font-weight-bold xs-t align-right">{user?.totalUnitsBalance}/1000</p>
+          <p style={{ marginTop: '-5px' }} className="font-weight-bold xs-t align-right">{user?.totalUnitsBalance}{user?.tier?.name === 'Classic' ? '/501'
+            : user?.tier?.name === 'Silver'
+              ? '/1201' : '1201'
+          }</p>
         </div>
       </div>
       <div className="d-flex mt-1">

@@ -43,7 +43,7 @@ const AddAddress = () => {
   };
 
   return (
-    <div className="px-3">
+    <div className="px-3" style={{ paddingBottom: '80px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Delivery Details</h2>
@@ -98,7 +98,7 @@ const AddAddress = () => {
             ) : null} */}
 
             <Form.Item
-              name="phone"
+              name="number"
               label={
                 <label className="form-item-label">
                   Mobile Number

@@ -17,6 +17,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import axiosClient from '../utils/axiosClient';
 
 const HuatLongLong = () => {
+    const localtoken = localStorage.getItem('user-token')
     const { receipts } = useSelector((state) => state.user);
     const dispatch = useDispatch()
     const [activeTab, setActiveTab] = useState('prize');
@@ -28,13 +29,24 @@ const HuatLongLong = () => {
         'd79ffd4f-cde4-427d-b454-9a8426c2eab9';
 
     useEffect(() => {
+        if (!localtoken) navigate('/landing')
+    }, [])
+
+    useEffect(() => {
         const checkSubmissionDetails = async () => {
             try {
                 const res = await axiosClient.get(`/submissions?campaignId=${campaignId}`);
-                dispatch(saveReceipts(res.data.getFinalSubmissionInfo));
+                let normalReceipts = res.data.getFinalSubmissionInfo;
                 const doubleRes = await axiosClient.get(`/submissions?campaignId=${doublePointsCampaignId}`);
-                dispatch(saveReceipts(doubleRes.data.getFinalSubmissionInfo))
+                if (doubleRes && doubleRes.data.getFinalSubmissionInfo.length) {
+
+                    for (let i = 0; i < doubleRes.data.getFinalSubmissionInfo.length; i++) {
+                        normalReceipts.push(doubleRes.data.getFinalSubmissionInfo[i])
+                    }
+                }
+                dispatch(saveReceipts(normalReceipts))
             } catch (e) {
+                console.error(e)
                 message.error(e.message);
             }
         };
@@ -43,7 +55,8 @@ const HuatLongLong = () => {
 
     useEffect(() => {
         if (receipts && receipts.length) {
-            const luckyDraw = receipts.filter((e) => e.getSubmissionInfo.receipts[0].status === 'APPROVED' && parseInt(e.getSubmissionInfo.receipts[0].amount >= 80))
+            console.log(receipts)
+            const luckyDraw = receipts.filter((e) => e.getSubmissionInfo.receipts[0].status === 'APPROVED' && parseInt(e.getSubmissionInfo.receipts[0].amount) >= 80)
             setLuckyDrawEntry(luckyDraw.length)
         }
     }, [receipts])
@@ -57,7 +70,7 @@ const HuatLongLong = () => {
             <img src={HuatLine} className='full-width' style={{ marginTop: '-11px' }} />
             <div className='pos-rel'>
                 <img src={YourLucky} style={{ width: '90%' }} />
-                <h1 className='t-white pos-abs' style={{ right: '25%', top: '40%' }}>{luckyDrawEntry > 0 ? `+${luckyDrawEntry}` : luckyDrawEntry}</h1>
+                <h1 className='t-white pos-abs' style={{ right: luckyDrawEntry > 0 ? '23%' : '25%', top: '40%' }}>{luckyDrawEntry > 0 ? `+${luckyDrawEntry}` : luckyDrawEntry}</h1>
             </div>
 
             {activeTab === 'prize' ? <div className="scrollBackground">

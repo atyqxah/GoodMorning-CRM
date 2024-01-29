@@ -16,8 +16,11 @@ const Cart = () => {
   const [selectedCarts, setSelectedCarts] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [forceRenderKey, setForceRenderKey] = useState(0);
+  const localtoken = localStorage.getItem('user-token');
 
-  console.log(userCart)
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
 
   useEffect(() => {
     const fetchuserCartSummary = () => {

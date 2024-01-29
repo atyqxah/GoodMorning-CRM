@@ -1,5 +1,5 @@
 import { Button, Modal, message } from 'antd';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   useNavigate,
   useLocation
@@ -16,6 +16,12 @@ const RewardInfo = () => {
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [tncPopup, setTncPopup] = useState(false)
   const product = location.state.reward.category[0] === 'Product'
+  const localtoken = localStorage.getItem('user-token');
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
+
 
   const handleAddToCart = () => {
     // Prevent multiple clicks while the action is processing

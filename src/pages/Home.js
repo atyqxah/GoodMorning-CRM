@@ -18,8 +18,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { saveUser } from '../redux/slices/userSlice';
 import { objectToURLSearchParamsString } from '../utils/axiosHelper';
 import { startOfMonth } from 'date-fns';
+import cardGold from '../assets/icons/Layer_1(7).png';
+import cardClassic from '../assets/icons/Layer_1(5).png';
 
 const Home = () => {
+  const localtoken = localStorage.getItem('user-token')
   const { user } = useSelector((state) => state.user)
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -49,6 +52,10 @@ const Home = () => {
   const handleChange = (value) => {
 
   }
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
 
   useEffect(() => {
     const check = async () => {
@@ -110,7 +117,6 @@ const Home = () => {
       const res = await axiosClient.get('/campaign-entries?' + stringQuery);
 
       if (Array.isArray(res.data.data)) {
-        console.log(res.data.data)
         let approvedReceiptData = res.data.data.filter((e) => e.receipts[0].status === 'APPROVED');
         setReceipts(approvedReceiptData);
       } else {
@@ -119,7 +125,7 @@ const Home = () => {
         );
       }
     };
-    fetchUserUploadReceiptCampaignEntries()
+    fetchUserUploadReceiptCampaignEntries('d79ffd4f-cde4-427d-b454-9a8426c2eab9')
   }, [])
 
   const handleAddToCart = (id) => {
@@ -144,7 +150,7 @@ const Home = () => {
       }).finally(() => setIsAddingToCart(false))
   };
 
-  console.log(receipts)
+  console.log(user)
 
   return (
     <div id='home-page' style={{ overflowY: 'scroll' }} >
@@ -158,7 +164,7 @@ const Home = () => {
           <div className="details-card px-1 py-2">
             <div className="d-flex">
               <div>
-                <img src={gmLogo} className='fit-contain' alt="" />
+                <img src={user?.tier?.name === 'Classic' ? cardClassic : user?.tier?.name === 'Silver' ? gmLogo : cardGold} className='fit-contain' alt="" />
               </div>
               <div className='ml-2 full-width'>
                 <h3 style={{ fontSize: '24px' }} className="bauhaus align-left">{user?.name}</h3>
@@ -213,6 +219,7 @@ const Home = () => {
                 fontWeight: 600,
                 width: 90,
               }}
+              virtual={false}
               onChange={handleChange}
               options={[
                 {

@@ -15,6 +15,11 @@ const UpdateAddress = () => {
   const [loading, setLoading] = useState(false);
   const [disabled, setDisabled] = useState(false)
   const [success, setSuccess] = useState(false);
+  const localtoken = localStorage.getItem('user-token');
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
 
   useEffect(() => {
     if (location.state) {
@@ -115,7 +120,7 @@ const UpdateAddress = () => {
             ) : null} */}
 
             <Form.Item
-              name="phone"
+              name="number"
               label={
                 <label className="form-item-label">
                   Mobile Number

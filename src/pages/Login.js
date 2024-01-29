@@ -27,7 +27,7 @@ const Login = () => {
     setLoading(true);
     try {
       const sendData = {
-        phone: 0 + values.number,
+        phone: 0 + values.phone,
         type: 'NO_OTP'
         // companyId: process.env.REACT_APP_COMPANY_ID,
         // language: "en",
@@ -66,7 +66,7 @@ const Login = () => {
       <p className='small-t align-left mt-3'>To log in, please provide your phone number:</p>
       <Form onFinish={handleSubmit}>
         <Form.Item
-          name='number'
+          name='phone'
           rules={[
             { validator },
             {

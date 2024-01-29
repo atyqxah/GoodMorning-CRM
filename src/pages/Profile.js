@@ -14,6 +14,12 @@ const Profile = () => {
   const navigate = useNavigate();
   const [construction, setConstruction] = useState(false)
   const dispatch = useDispatch()
+  const localtoken = localStorage.getItem('user-token');
+
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
 
   const logout = () => {
     dispatch(logoutUser)

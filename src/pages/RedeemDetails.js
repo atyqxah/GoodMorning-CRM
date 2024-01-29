@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   useNavigate,
   useLocation
@@ -13,6 +13,11 @@ const RedeemDetails = () => {
   const location = useLocation();
   const [copyModal, setCopyModal] = useState(false)
   const [shopItem, setShopItem] = useState(null)
+  const localtoken = localStorage.getItem('user-token');
+
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
 
   return (
     <div>
