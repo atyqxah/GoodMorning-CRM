@@ -64,7 +64,7 @@ const Upload = () => {
         }
       } catch (error) {
         console.log(error.message)
-        message.error(error.message);
+        // message.error(error.message);
       }
     }
     fetchCampaigns()
@@ -79,8 +79,7 @@ const Upload = () => {
     try {
       setLoading(true)
       const uploadImageResponse = await axiosClient.post(
-        `/campaigns/${campaignId}/upload-image`,
-        data,
+        `/campaigns/${isValid ? doublePointsCampaignId : unlimitedCampaignId}/upload-image`, data,
         {
           headers: { "Content-Type": "multipart/form-data" },
         }
@@ -91,8 +90,7 @@ const Upload = () => {
       ) {
         // Update entry data with image data
         let entryData = {
-          campaignId,
-          type: "RECEIPT",
+          campaignId: isValid ? doublePointsCampaignId : unlimitedCampaignId, type: "RECEIPT",
           selectedRewardIds: rewards,
           // key: 'accept-version',
           // value: 2,

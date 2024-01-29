@@ -1,4 +1,4 @@
-import { Button, Rate, message } from 'antd';
+import { Button, Modal, message } from 'antd';
 import React, { useState } from 'react';
 import {
   useNavigate,
@@ -13,12 +13,10 @@ const RewardInfo = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [showMsg, setShowMsg] = useState(false);
-  // const [type, setType] = useState('Product');
   const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [tncPopup, setTncPopup] = useState(false)
   const product = location.state.reward.category[0] === 'Product'
 
-
-  console.log(location.state)
   const handleAddToCart = () => {
     // Prevent multiple clicks while the action is processing
     if (isAddingToCart) {
@@ -42,13 +40,6 @@ const RewardInfo = () => {
 
   };
 
-  // const handleToggleType = (newType) => {
-  //   setType(newType);
-  // };
-
-  // const stockBalance =
-  //   shopItem?.reward?.qtyMax - shopItem?.reward?.qtyUsed;
-  // const isOutOfStock = stockBalance <= 0 ? true : false;
   return (
     <div>
       <div
@@ -77,7 +68,8 @@ const RewardInfo = () => {
         >
           {product ? `GoodMorning® ${location.state.name}` : location?.state?.name}
         </h1>
-        <img src={pickupAvailable} className='fit-contain half-width align-left d-block my-1' alt="" />
+        {product ? <img src={pickupAvailable} className='fit-contain half-width align-left d-block my-1' alt="" />
+          : null}
         <div className="mt-1">
           <div style={{ justifyContent: 'space-between', display: 'flex' }}>
             <div>
@@ -96,7 +88,7 @@ const RewardInfo = () => {
               <p
                 style={{ fontWeight: '500' }}
                 className="montserrat t-lgrey"
-              // onClick={() => handleToggleType('TNC')}
+                onClick={() => setTncPopup(true)}
               >
                 T&C
               </p>
@@ -202,6 +194,39 @@ const RewardInfo = () => {
           Added to cart successfully!
         </div>
       )}
+      <Modal
+        open={tncPopup}
+        cancelButtonProps={{ style: { display: 'none' } }}
+        okButtonProps={{ style: { display: 'none' } }}
+        onCancel={() => setTncPopup(false)}
+      >
+        <div>
+          <h4 className='t-grey mt-1 align-left'>Terms and Conditions</h4>
+          <ul
+            className='t-grey px-2 small-t'
+            style={{
+              color: '#424242',
+              textAlign: 'justify',
+              textJustify: 'auto',
+              fontWeight: '400',
+              marginBottom: '60px',
+            }}
+          >
+            <li className="my-1">
+              Only ONE (1) Reload PIN Reward can be used per reload.
+            </li>
+            <li className="my-1">To utilize the Reload Pin, log in on the microsite. At ‘Rewards’, tap on the ‘View Now’ button under your rewards. Then, tap on the copy icon next to the Voucher Code of the respective rewards and follow the steps provided.</li>
+            <li className="my-1">
+              Used Reload Pin Reward are non-reversible. Once used, the amount is not exchangeable nor refundable for credits, cash or such replacement in part or in full.
+            </li>
+            <li className="my-1">
+              TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign.
+            </li>
+            <li className="my-1">
+              Reload Pin will be expired on <span className="t-red">31 May 2023.</span>
+            </li>
+          </ul>
+        </div>      </Modal>
       <BottomBar page={'pointShop'} />
     </div>
   );

@@ -26,10 +26,17 @@ const Submissions = () => {
     const checkSubmissionDetails = async () => {
       try {
         const res = await axiosClient.get(`/submissions?campaignId=${campaignId}`);
-        dispatch(saveReceipts(res.data.getFinalSubmissionInfo));
+        let normalReceipts = res.data.getFinalSubmissionInfo;
         const doubleRes = await axiosClient.get(`/submissions?campaignId=${doublePointsCampaignId}`);
-        dispatch(saveReceipts(doubleRes.data.getFinalSubmissionInfo))
+        if (doubleRes && doubleRes.data.getFinalSubmissionInfo.length) {
+
+          for (let i = 0; i < doubleRes.data.getFinalSubmissionInfo.length; i++) {
+            normalReceipts.push(doubleRes.data.getFinalSubmissionInfo[i])
+          }
+        }
+        dispatch(saveReceipts(normalReceipts))
       } catch (e) {
+        console.error(e)
         message.error(e.message);
       }
     };
@@ -51,7 +58,6 @@ const Submissions = () => {
   useEffect(() => {
     const filterEarned = pointHistory.length && pointHistory.filter((e) => e.operation === 'CREDIT')
     setFilteredPointHistory(filterEarned)
-    console.log(filteredPointHistory)
   }, [pointHistory])
 
   useEffect(() => {
@@ -86,7 +92,7 @@ const Submissions = () => {
 
   const handleTabChange = (key) => {
     setActiveTab(key);
-    console.log(activeTab)
+    // console.log(activeTab)
   };
 
   const renderSelect = () => {
