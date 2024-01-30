@@ -64,7 +64,7 @@ const Upload = () => {
           console.log('double points validity', res.data.data)
           setIsValid(res.data.data.isValid)
           setCampaignId(campaignRes.id)
-          if (campaignRes.rewardId && campaignRes.rewardOptionIds) {
+          if (campaignRes.rewardId && campaignRes.rewardOptionIds && isValid) {
             setRewards([campaignRes.rewardId, campaignRes.rewardOptionIds[0]])
           }
         }
@@ -133,6 +133,7 @@ const Upload = () => {
     } catch (error) {
       setLoading(false)
       message.error(error.message)
+      console.error(error)
     }
   }
 

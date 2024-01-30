@@ -1,0 +1,176 @@
+import { Button, Modal, Spin, message } from "antd";
+import verifyImg from '../assets/Group 1(1).png'
+import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import OtpInput from "react-otp-input";
+import axiosClient from "../utils/axiosClient";
+import { useDispatch } from "react-redux";
+import { saveToken } from "../redux/slices/userSlice";
+import successImg from '../assets/icons/Group 38257.png'
+import SuccessModal from "../components/SuccessModal";
+import failImg from '../assets/icons/Group 38257(1).png'
+
+const containerStyle = {
+  textAlign: "center",
+  margin: "auto",
+  justifyContent: "center",
+  marginBottom: "5%",
+};
+
+const Verify = () => {
+  const location = useLocation();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [timer, setTimer] = useState(60);
+  const [otp, setOtp] = useState("");
+  const [resendModal, setResendModal] = useState(false);
+  const [color, setColor] = useState('#9c9c9c');
+  const [success, setSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [fail, setFail] = useState(false)
+
+  const inputStyle = {
+    border: "none",
+    borderBottom: "2px solid", // Change the color as desired
+    borderRadius: 0,
+    width: "2.5rem",
+    height: "3rem",
+    textAlign: "center",
+    backgroundColor: "transparent",
+    boxShadow: "none",
+    outline: "none",
+    color: "black",
+    background: "transparent",
+    fontSize: "20px",
+    fontWeight: "bold",
+    borderBottom: `4px solid ${color}`,
+  };
+
+  useEffect(() => {
+    if (timer > 0) {
+      setTimeout(() => {
+        setTimer(timer - 1)
+      }, 1000);
+    }
+  }, [timer])
+
+  const verifyUser = async () => {
+    setLoading(true)
+    try {
+      const data = {
+        phone: location.state?.phone,
+        // identity: location.state?.identity,
+        otp,
+      }
+      const IDENTITY = location.state?.identity;
+      const res = await axiosClient.post("/auth/verify-token", {
+        token: otp,
+        tokenAction: IDENTITY,
+        tokenType: "PHONE",
+        recipient: location.state?.phone,
+        degenerate: IDENTITY === "REGISTER" ? false : true,
+      });
+      // const res = await axiosClient.post('/auth/login-otp', data);
+      if (res) {
+        setLoading(false)
+        setSuccess(true)
+        if (IDENTITY === 'REGISTER') {
+          navigate('/register', { state: { ...data, identity: location.state?.identity } })
+        } else {
+          // navigate('/home')
+          dispatch(saveToken(res.data.token))
+        }
+      }
+    } catch (error) {
+      setLoading(false)
+      setFail(true)
+      message.error(error.message)
+    }
+  }
+
+  const resendOtp = async () => {
+    if (timer !== 0) {
+      return;
+    }
+    setOtp("");
+
+    try {
+      const IDENTITY = location.state?.identity;
+
+      const res = await axiosClient.post("/auth/token", {
+        recipient: location?.state.phone,
+        tokenAction: IDENTITY,
+        tokenType: "PHONE",
+      });
+
+      if (res) {
+        setResendModal(true)
+        setTimer(60);
+      }
+    } catch (error) {
+      message.error(error?.response.data.message || "Error");
+    }
+  };
+
+  return (
+    <div className="px-2">
+      <h3 className='bauhaus mt-5'>OTP Verification</h3>
+      <img src={verifyImg} className='mt-5 half-width fit-contain' alt="" />
+      <p className='px-3 small-t align-left mt-3'>Please enter the verification code that was sent to <span className="font-weight-bold">{location.state?.phone}</span>.</p>
+      <div className="login-input-container mt-5">
+        <OtpInput
+          value={otp}
+          numInputs={4}
+          onChange={(e) => {
+            setOtp(e);
+            setColor("#fe5000");
+          }}
+          isInputNum={true}
+          separator={<span> &nbsp;&nbsp;&nbsp;&nbsp; </span>}
+          containerStyle={containerStyle}
+          inputStyle={inputStyle}
+        />
+      </div>
+      <p className="t-red mt-5" onClick={resendOtp} style={{ marginBottom: '-20px' }}>{timer === 0 ? "Resend Code" : `Resend Code in ${timer}`}</p>
+      {loading ? <Spin /> : <Button htmlType="submit" onClick={verifyUser} className='landing-btn' disabled={otp.length !== 4}>Verify</Button>}
+      <Modal
+        open={resendModal}
+        okButtonProps={{ style: { display: 'none' } }}
+        cancelButtonProps={{ style: { display: 'none' } }}
+        closable={false}
+        centered
+      >
+        <div className="align-center pos-rel pt-2">
+          <img src={successImg} className="pos-abs d-block" style={{ top: '-32%', left: '40%' }} alt="" />
+          <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">Success!</h2>
+          <p>New one-time PIN sent.</p>
+          <p>Please check your phone for the code.</p>
+          <Button onClick={() => {
+            setResendModal(false);
+          }} className='landing-btn'>
+            Done
+          </Button>
+        </div>
+      </Modal>
+      <Modal
+        open={fail}
+        okButtonProps={{ style: { display: 'none' } }}
+        cancelButtonProps={{ style: { display: 'none' } }}
+        closable={false}
+        centered
+      >
+        <div className="align-center pos-rel pt-2">
+          <img src={failImg} className="pos-abs d-block" style={{ top: '-32%', left: '40%' }} alt="" />
+          <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">Unsuccessful</h2>
+          <p>It seems like the one-time PIN you entered is incorrect. Please try again with the correct code.</p>
+          <Button onClick={() => setFail(false)} className='landing-btn'>
+            Done
+          </Button>
+        </div>
+      </Modal>
+      <SuccessModal success={success} setSuccess={setSuccess} message='Your number has been verified!' />
+    </div>
+  )
+}
+
+export default Verify;

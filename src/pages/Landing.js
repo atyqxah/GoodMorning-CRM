@@ -18,39 +18,47 @@ const Landing = () => {
         {slide === 1 ?
           <>
             <img src={slide1} alt="" />
-            <div className="right-triangle" onClick={() => {
+            {/* <div className="right-triangle" onClick={() => {
               setSlide(slide + 1)
-            }}></div>
+            }}></div> */}
             <p className="bauhaus" style={{ fontSize: '34px' }}>Welcome</p>
             <p className="mt-2 small-t">You’re about to embark on the journey to earn points and redeem exciting rewards!​</p>
           </> : null}
         {slide === 2 ?
           <>
-            <div className="left-triangle" onClick={() => {
+            {/* <div className="left-triangle" onClick={() => {
               if (slide > 1) {
                 setSlide(slide - 1)
               }
-            }}></div>
+            }}></div> */}
             <img style={{ width: '72%', marginTop: '10%' }} src={slide2} alt="" />
-            <div className="right-triangle" onClick={() => {
+            {/* <div className="right-triangle" onClick={() => {
               if (slide < 3) {
                 setSlide(slide + 1)
               }
-            }}></div>            <p className="bauhaus" style={{ fontSize: '34px' }}>Upload Receipt</p>
+            }}>
+            </div>*/}
+            <p className="bauhaus" style={{ fontSize: '34px' }}>Upload Receipt</p>
             <p className="mt-2 small-t">Upload receipt by purchasing any Good Morning products​</p>
           </> : null}
         {slide === 3 ?
           <>
-            <div className="left-triangle" onClick={() => {
+            {/* <div className="left-triangle" onClick={() => {
               if (slide >= 1) {
                 setSlide(slide - 1)
               }
-            }}></div>
+            }}></div> */}
             <img style={{ width: '72%', marginTop: '10%' }} src={slide3} alt="" />
             <p className="bauhaus" style={{ fontSize: '34px' }}>Collect Points</p>
             <p className="mt-2 small-t">Collect more points to unlock the tier and redeem exciting rewards!​</p>
           </> : null}
-        <Button className="landing-btn" disabled={slide !== 3} onClick={() => navigate('/login')}>Get Started</Button>
+        <Button className="landing-btn"
+          onClick={() => {
+            if (slide < 3) setSlide(slide + 1);
+            else navigate('/login')
+          }}>
+          {slide < 3 ? 'Next' : 'Get Started'}
+        </Button>
       </div>
       <img src={bottomBlob} style={{ position: 'fixed', bottom: '0', left: '0' }} alt="" />
     </div >

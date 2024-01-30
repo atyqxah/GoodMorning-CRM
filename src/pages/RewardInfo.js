@@ -15,7 +15,7 @@ const RewardInfo = () => {
   const [showMsg, setShowMsg] = useState(false);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [tncPopup, setTncPopup] = useState(false)
-  const product = location.state.reward.category[0] === 'Product'
+  const product = location.state.reward.category[0] === 'Product' || location.state.reward.category[0] === 'Refill Pack'
   const localtoken = localStorage.getItem('user-token');
 
   useEffect(() => {
@@ -159,7 +159,21 @@ const RewardInfo = () => {
               pts
             </span>
           </div>
-          {location.state.reward.category[0] === 'Product' ? null :
+          {product ? <div className="mr-2 mt-1">
+            <Button
+              disabled={true}
+              style={{
+                height: '40px',
+                backgroundColor: 'white',
+                border: 'none',
+                borderRadius: '5px',
+                fontWeight: '600',
+              }}
+              className="align-center cart-btn"
+            >
+              Coming Soon
+            </Button>
+          </div> :
             <div className="mr-2 mt-1">
               <Button
                 loading={isAddingToCart}

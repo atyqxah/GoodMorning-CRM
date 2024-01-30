@@ -1,4 +1,4 @@
-import { Button, Form, Input } from "antd";
+import { Button, DatePicker, Form, Input } from "antd";
 import axiosClient from "../utils/axiosClient";
 import { useEffect, useState } from "react";
 import checkInputFormat from "../utils/misc/validation";
@@ -7,14 +7,18 @@ import SuccessModal from "../components/SuccessModal";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Frame 2608361.png'
 import { useNavigate } from "react-router-dom";
-
+import dayjs from 'dayjs';
+import moment from "moment/moment";
+const dateFormat = 'DD/MM/YYYY';
 const ProfileDetails = () => {
   const navigate = useNavigate();
   const [form] = Form.useForm();
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
   const [userData, setUserData] = useState(null);
-  const [error, setError] = useState('')
+  const [error, setError] = useState('');
+  const initialDate = userData?.dob ? moment(userData.dob) : null;
+  const [date, setDate] = useState(initialDate)
   const localtoken = localStorage.getItem('user-token');
 
   useEffect(() => {
@@ -49,21 +53,26 @@ const ProfileDetails = () => {
 
   useEffect(() => {
     if (userData) {
+      if (userData.dob) setDate(userData.dob.split("T")[0].split('-').reverse().join('/'))
       form.setFieldsValue({
         name: userData?.name,
         email: userData?.email,
         phone: userData?.phone,
-        dob: userData.dob ? userData.dob.split("-").reverse().join("-") : 'DD/MM/YYYY',
+        // dob: userData.dob ? moment(userData.dob) : 'DD/MM/YYYY',
         // console.log(dob)
       })
     }
 
   }, [userData]);
 
+  const onChangeDate = (date, dateString) => {
+    setDate(dateString);
+  };
+
   const onFinish = async (values) => {
     setLoading(true)
     try {
-      const res = await axiosClient.post('/profile/update', { values: { ...values } });
+      const res = await axiosClient.post('/profile/update', { values: { ...values, dob: date } });
       if (res) {
         setLoading(true)
         setSuccess(true);
@@ -84,6 +93,7 @@ const ProfileDetails = () => {
         <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <Form
+        // initialValues={{dob: date}}
         form={form}
         layout="vertical"
         name="register"
@@ -123,9 +133,11 @@ const ProfileDetails = () => {
           // validateStatus={errorDob ? 'error' : null}
           // help={errorDob}
           >
-            <Input
+            <DatePicker
               className='receipt-input'
-              type="date"
+              format={dateFormat}
+              onChange={onChangeDate}
+            // format="YYYY-MM-DD HH:mm:ss"
             // onBlur={(e) => {
             //   const dobValue = e.target.value;
             //   if (!isDateValid(dobValue)) {
@@ -149,7 +161,7 @@ const ProfileDetails = () => {
       </Form >
       <SuccessModal success={success} setSuccess={setSuccess} message={'Your details have been successfully updated.'} />
       <BottomBar page={'profile'} />
-    </div>
+    </div >
   )
 }
 

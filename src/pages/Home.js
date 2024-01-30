@@ -27,6 +27,7 @@ const Home = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [construction, setConstruction] = useState(false);
+  const [allApproved, setAllApproved] = useState([])
   const [receipts, setReceipts] = useState([]);
   const [shopItems, setShopItems] = useState([]);
   const currDate = new Date();
@@ -47,10 +48,15 @@ const Home = () => {
   ];
   const getCurrMonth = allMonths[currMonth];
   const [isAddingToCart, setIsAddingToCart] = useState(false);
-  const [month, setMonth] = useState(currDate.getMonth());
-  // console.log(month)
-  const handleChange = (value) => {
 
+  const handleChange = (value) => {
+    const monthApproved = allApproved && allApproved.length && allApproved.filter((e) => {
+      const date = new Date(e.approvedAt);
+      // console.log(date.getMonth());
+      return date.getMonth() === value
+    });
+    console.log(allApproved)
+    setReceipts(monthApproved)
   }
 
   useEffect(() => {
@@ -118,7 +124,12 @@ const Home = () => {
 
       if (Array.isArray(res.data.data)) {
         let approvedReceiptData = res.data.data.filter((e) => e.receipts[0].status === 'APPROVED');
-        setReceipts(approvedReceiptData);
+        setAllApproved(approvedReceiptData);
+        const defaultApproved = res.data.data.filter((e) => {
+          const date = new Date(e.approvedAt);
+          return date.getMonth() === currMonth && e.receipts[0].status === 'APPROVED'
+        })
+        setReceipts(defaultApproved)
       } else {
         console.error(
           'fetchUserUploadReceiptCampaignEntries: Invalid response data'
@@ -150,8 +161,6 @@ const Home = () => {
       }).finally(() => setIsAddingToCart(false))
   };
 
-  console.log(user)
-
   return (
     <div id='home-page' style={{ overflowY: 'scroll' }} >
       <div className='d-flex justify-content-between px-2' style={{ height: "6vh", alignItems: 'center' }}>
@@ -181,9 +190,9 @@ const Home = () => {
                   {user?.totalUnitsEarnedLastCycle >= 1201 ? '' : user?.tier?.name === 'Classic' ? 501 - user?.totalUnitsEarnedLastCycle : 1201 - user?.totalUnitsEarnedLastCycle}
                   {user?.totalUnitsEarnedLastCycle >= 1201
                     ? 'GOLD'
-                    : ` more to ${user?.tier?.name === 'Classic'
-                      ? 'SILVER'
-                      : ` more to ${user?.tier?.name === 'Silver' ? 'GOLD' : ''}`
+                    : `${user?.tier?.name === 'Classic'
+                      ? ' more to SILVER'
+                      : `${user?.tier?.name === 'Silver' ? ' more to GOLD' : ''}`
                     }`}
                 </p>
               </div>
@@ -223,51 +232,51 @@ const Home = () => {
               onChange={handleChange}
               options={[
                 {
-                  value: 'jan',
+                  value: 0,
                   label: 'January',
                 },
                 {
-                  value: 'feb',
+                  value: 1,
                   label: 'February',
                 },
                 {
-                  value: 'mar',
+                  value: 2,
                   label: 'March',
                 },
                 {
-                  value: 'apr',
+                  value: 3,
                   label: 'April',
                 },
                 {
-                  value: 'may',
+                  value: 4,
                   label: 'May',
                 },
                 {
-                  value: 'jun',
+                  value: 5,
                   label: 'June',
                 },
                 {
-                  value: 'jul',
+                  value: 6,
                   label: 'July',
                 },
                 {
-                  value: 'aug',
+                  value: 7,
                   label: 'August',
                 },
                 {
-                  value: 'sep',
+                  value: 8,
                   label: 'September',
                 },
                 {
-                  value: 'oct',
+                  value: 9,
                   label: 'October',
                 },
                 {
-                  value: 'nov',
+                  value: 10,
                   label: 'November',
                 },
                 {
-                  value: 'dec',
+                  value: 11,
                   label: 'December',
                 },
               ]}
@@ -280,7 +289,7 @@ const Home = () => {
             <div className={`approved-bar ${receipts.length >= 1 ? 'highlight-bar' : ''}`}></div>
             <div className={`approved-bar ${receipts.length >= 2 ? 'highlight-bar' : ''}`}></div>
             <div className={`approved-bar ${receipts.length >= 3 ? 'highlight-bar' : ''}`}></div>
-            <h4 className="ml-2 t-orange">{receipts.length}/3</h4>
+            <h4 className="ml-2 t-orange">{receipts.length ? receipts.length : 0}/3</h4>
           </div>
         </div>
         <div className="d-flex px-2">
@@ -310,7 +319,7 @@ const Home = () => {
                     </p>
                     <div className="d-flex justify-content-between">
                       <span className='align-left xs-t'>{e.reward.rewardValue} pts</span>
-                      <div className="plus-btn" onClick={() => { setIsAddingToCart(true); handleAddToCart(e.id) }}><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
+                      <div className="plus-btn" onClick={() => { navigate('/reward/info', { state: e }) }}><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
                     </div>
                   </div>
                 </div>

@@ -20,6 +20,7 @@ const SuccessModal = ({ success, setSuccess, message }) => {
           <p>{message}</p>
           <Button onClick={() => {
             setSuccess(false);
+            navigate('/home')
             setTimeout(() => {
               navigate('/home')
             }, 3000);

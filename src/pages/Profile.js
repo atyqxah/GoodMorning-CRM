@@ -6,12 +6,13 @@ import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Frame 2608361.png';
 import ConstructionModal from "../components/ConstructionModal";
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { logoutUser, saveUser } from "../redux/slices/userSlice";
 import axiosClient from "../utils/axiosClient";
 
 const Profile = () => {
   const navigate = useNavigate();
+  const { user } = useSelector((state) => state.user)
   const [construction, setConstruction] = useState(false)
   const dispatch = useDispatch()
   const localtoken = localStorage.getItem('user-token');
@@ -63,7 +64,7 @@ const Profile = () => {
       </div>
       <TierCard />
       <BottomBar page={'profile'} />
-      <div onClick={() => navigate('/profile/details')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
+      <div onClick={() => navigate('/profile/details', { state: { dob: user?.dob } })} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>

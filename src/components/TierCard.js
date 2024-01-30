@@ -5,6 +5,8 @@ import { Slider } from "antd";
 import axiosClient from '../utils/axiosClient';
 import { saveUser } from '../redux/slices/userSlice';
 import { useEffect, useState } from 'react';
+import cardGold from '../assets/icons/Layer_1(7).png';
+import cardClassic from '../assets/icons/Layer_1(5).png';
 
 const TierCard = () => {
   const dispatch = useDispatch()
@@ -14,11 +16,6 @@ const TierCard = () => {
   useEffect(() => {
     const check = async () => {
       try {
-        // const sendData = {
-        //   phone: 0 + values.number,
-        //   // companyId: process.env.REACT_APP_COMPANY_ID,
-        //   // language: "en",
-        // };
         const res = await axiosClient.get('/users/details');
 
         if (res) {
@@ -28,25 +25,27 @@ const TierCard = () => {
 
       } catch (error) {
         console.log(error)
-        // setErrorModal(true);
-        // setLoading(false);
-        // setExist(true);
         setError(error.response.data.error);
       }
     };
     check()
   }, [])
-  console.log(user)
 
   return (
     <div className="details-card px-1 py-2 mt-3" style={{ transform: 'translateY(0%)' }}>
       <div className="d-flex">
         <div>
-          <img src={gmLogo} className='fit-contain' alt="" />
+          <img src={user?.tier?.name === 'Classic' ? cardClassic : user?.tier?.name === 'Silver' ? gmLogo : cardGold} className='fit-contain' alt="" />
         </div>
         <div className='ml-2 full-width'>
           <h3 style={{ fontSize: '24px' }} className="bauhaus align-left">V{user?.tier?.name}</h3>
-          <Slider tooltip={{ open: false }} value={user?.totalUnitsBalance} disabled={true} />
+          <Slider tooltip={{ open: false }} value={
+            user?.tier?.name === 'Classic'
+              ? (user?.totalUnitsEarnedLastCycle / 501) * 100
+              : user?.tier?.name === 'Silver'
+                ? (user?.totalUnitsEarnedLastCycle / 1201) * 100
+                : 100
+          } disabled={true} />
           <p style={{ marginTop: '-5px' }} className="font-weight-bold xs-t align-right">{user?.totalUnitsBalance}{user?.tier?.name === 'Classic' ? '/501'
             : user?.tier?.name === 'Silver'
               ? '/1201' : '1201'

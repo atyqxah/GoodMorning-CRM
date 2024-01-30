@@ -78,12 +78,10 @@ const Tiering = () => {
                 <Slider tooltip={{ open: false }}
                   value={
                     user?.tier?.name === 'Classic'
-                      ? (user?.totalUnitsBalance / 0) * 100
+                      ? (user?.totalUnitsEarnedLastCycle / 501) * 100
                       : user?.tier?.name === 'Silver'
-                        ? (user?.totalUnitsBalance / 501) * 100
-                        : user?.tier?.name === 'Gold'
-                          ? (user?.totalUnitsBalance / 1201) * 100
-                          : 0 / 100
+                        ? (user?.totalUnitsEarnedLastCycle / 1201) * 100
+                        : 100
                   } disabled={true} />
                 <p style={{ marginTop: '-5px' }} className="font-weight-bold xs-t align-right">{user?.totalUnitsBalance}/{tier === 'classic' ? 500 : tier === 'silver' ? 1200 : 1201}</p>
               </div>
@@ -146,12 +144,10 @@ const Tiering = () => {
                 <Slider tooltip={{ open: false }}
                   value={
                     user?.tier?.name === 'Classic'
-                      ? (user?.totalUnitsBalance / 0) * 100
+                      ? (user?.totalUnitsEarnedLastCycle / 501) * 100
                       : user?.tier?.name === 'Silver'
-                        ? (user?.totalUnitsBalance / 501) * 100
-                        : user?.tier?.name === 'Gold'
-                          ? (user?.totalUnitsBalance / 1201) * 100
-                          : 0 / 100
+                        ? (user?.totalUnitsEarnedLastCycle / 1201) * 100
+                        : 100
                   } disabled={true} />
                 <p style={{ marginTop: '-5px' }} className="font-weight-bold xs-t align-right">{user?.totalUnitsBalance}/1200</p>
               </div>
@@ -222,12 +218,10 @@ const Tiering = () => {
                 <Slider tooltip={{ open: false }}
                   value={
                     user?.tier?.name === 'Classic'
-                      ? (user?.totalUnitsBalance / 0) * 100
+                      ? (user?.totalUnitsEarnedLastCycle / 501) * 100
                       : user?.tier?.name === 'Silver'
-                        ? (user?.totalUnitsBalance / 501) * 100
-                        : user?.tier?.name === 'Gold'
-                          ? (user?.totalUnitsBalance / 1201) * 100
-                          : 0 / 100
+                        ? (user?.totalUnitsEarnedLastCycle / 1201) * 100
+                        : 100
                   } disabled={true} />
                 <p style={{ marginTop: '-5px' }} className="font-weight-bold xs-t align-right">1201</p>
               </div>

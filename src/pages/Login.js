@@ -28,7 +28,7 @@ const Login = () => {
     try {
       const sendData = {
         phone: 0 + values.phone,
-        type: 'NO_OTP'
+        type: 'PHONE'
         // companyId: process.env.REACT_APP_COMPANY_ID,
         // language: "en",
       };
@@ -38,17 +38,13 @@ const Login = () => {
 
       if (res) {
         const data = {
-          phone: 0 + values.number,
+          phone: 0 + values.phone,
           identity: res.data?.identity,
           // storeId,
         };
-        if (res.data.identity === 'REGISTER') {
-          navigate('/register', { state: data })
-        } else {
-          console.log(res.data)
-          localStorage.setItem('user-token', res.data.token);
-          navigate('/home')
-        }
+        console.log(res.data)
+        localStorage.setItem('user-token', res.data.token);
+        navigate('/verify', { state: data })
       }
 
     } catch (error) {

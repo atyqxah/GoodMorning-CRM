@@ -43,10 +43,11 @@ const Register = () => {
         phone: location.state?.phone,
         email: values.email,
         companyId: process.env.REACT_APP_COMPANY_ID,
+        otp: location.state?.otp
         // storeId: storeId ? storeId : null,
       };
 
-      const res = await axiosClient.post('/auth/register', register);
+      const res = await axiosClient.post('/auth/register-otp', register);
       if (res) {
         localStorage.setItem('user-token', res.data.token);
         setSuccess(true)
@@ -63,8 +64,6 @@ const Register = () => {
     console.log(date)
     setDate(dateString);
   };
-
-  console.log(date)
 
   return (
     <div id='register-page' className='px-2'>
