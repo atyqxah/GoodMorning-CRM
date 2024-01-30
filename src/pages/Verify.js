@@ -116,7 +116,7 @@ const Verify = () => {
     <div className="px-2">
       <h3 className='bauhaus mt-5'>OTP Verification</h3>
       <img src={verifyImg} className='mt-5 half-width fit-contain' alt="" />
-      <p className='px-3 small-t align-left mt-3'>Please enter the verification code that was sent to <span className="font-weight-bold">{location.state?.phone}</span>.</p>
+      <p className='px-3 small-t align-center mt-3'>Please enter the verification code that was sent to <span className="font-weight-bold">{location.state?.phone}</span>.</p>
       <div className="login-input-container mt-5">
         <OtpInput
           value={otp}

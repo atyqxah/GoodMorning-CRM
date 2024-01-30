@@ -46,7 +46,6 @@ const Submissions = () => {
       }
     };
     checkSubmissionDetails();
-
     const checkPointsHistory = async () => {
       try {
         const res = await axiosClient.get('/points/get');
@@ -77,7 +76,7 @@ const Submissions = () => {
         return 'approved-color';
       case 'PENDING':
         return 'processing-color';
-      case 'REJECTED':
+      case 'CANCELLED':
         return 'rejected-color';
       default:
         return '';
@@ -90,7 +89,7 @@ const Submissions = () => {
         return 'Approved';
       case 'PENDING':
         return 'Processing';
-      case 'REJECTED':
+      case 'CANCELLED':
         return 'Rejected';
       default:
         return '';
@@ -174,7 +173,7 @@ const Submissions = () => {
     if (value === 'all') {
       setFilteredReceipts(receipts)
     } else if (value === 'rejected') {
-      const filterEarned = receipts.filter((e) => e.getSubmissionInfo.status === 'REJECTED')
+      const filterEarned = receipts.filter((e) => e.getSubmissionInfo.status === 'CANCELLED')
       setFilteredReceipts(filterEarned)
     } else if (value === 'processing') {
       const filterEarned = receipts.filter((e) => e.getSubmissionInfo.status === 'PENDING')
@@ -184,6 +183,8 @@ const Submissions = () => {
       setFilteredReceipts(filterEarned)
     }
   }
+
+  console.log(filteredReceipts)
 
   return (
     <div id="submissions-page" style={{ paddingBottom: '100px' }}>

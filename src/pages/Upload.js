@@ -76,7 +76,6 @@ const Upload = () => {
     fetchCampaigns()
   }, [])
 
-
   const uploadReceipt = async (values) => {
     const data = new FormData();
     data.append("image", imageFile);
@@ -97,7 +96,7 @@ const Upload = () => {
         // Update entry data with image data
         let entryData = {
           campaignId: isValid ? doublePointsCampaignId : unlimitedCampaignId, type: "RECEIPT",
-          selectedRewardIds: rewards,
+          selectedRewardIds: isValid ? ['27f9cbf9-3648-411a-970c-a4d4bf0fd9aa', '0b9e9cdc-4945-441b-8e9d-ecfcbfb7f9e8'] : [],
           // key: 'accept-version',
           // value: 2,
           data: {
@@ -112,6 +111,7 @@ const Upload = () => {
             }
           },
         };
+        console.log(entryData)
         // Create entry
         const entryResponse = await axiosClient.post(
           `campaigns/entries`,
