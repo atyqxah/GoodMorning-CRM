@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
 import { saveUser } from "../redux/slices/userSlice";
+import helpline from '../assets/icons/Group 38240.png';
 
 const Preferences = () => {
   const dispatch = useDispatch();
@@ -20,6 +21,7 @@ const Preferences = () => {
   const [sms, setSms] = useState();
   const [phoneCall, setPhoneCall] = useState();
   const [call, setCall] = useState();
+  const [userCart, setUserCart] = useState([])
   const localtoken = localStorage.getItem('user-token');
 
   useEffect(() => {
@@ -79,6 +81,26 @@ const Preferences = () => {
     onChange();
   }, [directMail, email, generalEmail, sms, phoneCall, call]);
 
+  useEffect(() => {
+    const fetchuserCartSummary = () => {
+      axiosClient
+        .get('/carts/summary')
+        .then((result) => {
+          if (result?.data?.data) {
+            Array.isArray(result.data.data.cartItems) &&
+              setUserCart(result.data.data.cartItems)
+          } else {
+            console.error('result: ', result);
+          }
+        })
+        .catch((err) => {
+          console.error('fetchuserCartSummary: ', err);
+          message.error(err?.message || 'Error occur on fetching carts');
+        });
+    };
+    fetchuserCartSummary()
+  }, [])
+
   return (
     <div id="preferences-page" className="px-3">
       {user ?
@@ -86,7 +108,19 @@ const Preferences = () => {
           <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
             <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
             <h2 className="bauhaus">Preferences</h2>
-            <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+            <div className="pos-rel">
+              <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+              {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
+            </div>
+          </div>
+          <div className="fixed-whatsapp" style={{ top: '35%' }}>
+            <a href="https://wa.me/+60132687861" target="_blank">
+              <img
+                src={helpline}
+                alt="whatsapp"
+                style={{ objectFit: "contain", height: "4rem" }}
+              />
+            </a>
           </div>
           <p className="mt-2 align-justify">I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, partner offers and other information. Contact GoodMorning Global for any questions. For further reading, please read “<span className="t-orange"> <a href={pdpa} className="no-underline t-orange" target="_blank" rel="noreferrer">Privacy Policy</a></span>”.</p>
           <div className="d-flex justify-content-between my-3">

@@ -8,6 +8,7 @@ import axiosClient from '../utils/axiosClient';
 import { useLocation, useNavigate } from 'react-router-dom';
 import tnc from '../assets/GoodMorning CRM_ Terms & Conditions _ V2_24012024 (Approved).pdf';
 import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
+import helpline from '../assets/icons/Group 38240.png';
 
 
 const Register = () => {
@@ -70,6 +71,15 @@ const Register = () => {
       <h3 className='bauhaus mt-5'>Registration</h3>
       <img src={registerImg} className='mt-5 half-width fit-contain' alt="" />
       <p className='mt-3 '>Please complete the form to proceed</p>
+      <div className="fixed-whatsapp" style={{ top: '35%' }}>
+        <a href="https://wa.me/+60132687861" target="_blank">
+          <img
+            src={helpline}
+            alt="whatsapp"
+            style={{ objectFit: "contain", height: "4rem" }}
+          />
+        </a>
+      </div>
       <Form onFinish={handleSubmit}>
         <Form.Item
           name='name'

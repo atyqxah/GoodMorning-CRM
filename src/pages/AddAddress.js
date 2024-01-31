@@ -1,5 +1,5 @@
-import { Button, Form, Input } from "antd"
-import { useState } from "react";
+import { Button, Form, Input, message } from "antd"
+import { useEffect, useState } from "react";
 import checkInputFormat from "../utils/misc/validation";
 import BottomBar from "../components/BottomBar";
 import backArrow from '../assets/icons/Combined Shape(1).png';
@@ -7,6 +7,7 @@ import cart from '../assets/icons/Vector.png'
 import axiosClient from "../utils/axiosClient";
 import { useNavigate } from "react-router-dom";
 import SuccessModal from '../components/SuccessModal'
+import helpline from '../assets/icons/Group 38240.png';
 
 const AddAddress = () => {
   const navigate = useNavigate()
@@ -14,6 +15,7 @@ const AddAddress = () => {
   const [loading, setLoading] = useState(false);
   const [disabled, setDisabled] = useState(false)
   const [success, setSuccess] = useState(false);
+  const [userCart, setUserCart] = useState([])
 
   const onFinish = async (values) => {
     if (!values) {
@@ -42,12 +44,44 @@ const AddAddress = () => {
     }
   };
 
+  useEffect(() => {
+    const fetchuserCartSummary = () => {
+      axiosClient
+        .get('/carts/summary')
+        .then((result) => {
+          if (result?.data?.data) {
+            Array.isArray(result.data.data.cartItems) &&
+              setUserCart(result.data.data.cartItems)
+          } else {
+            console.error('result: ', result);
+          }
+        })
+        .catch((err) => {
+          console.error('fetchuserCartSummary: ', err);
+          message.error(err?.message || 'Error occur on fetching carts');
+        });
+    };
+    fetchuserCartSummary()
+  }, [])
+
   return (
     <div className="px-3" style={{ paddingBottom: '80px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Delivery Details</h2>
-        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <div className="pos-rel">
+          <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+          {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
+        </div>
+      </div>
+      <div className="fixed-whatsapp" style={{ top: '35%' }}>
+        <a href="https://wa.me/+60132687861" target="_blank">
+          <img
+            src={helpline}
+            alt="whatsapp"
+            style={{ objectFit: "contain", height: "4rem" }}
+          />
+        </a>
       </div>
       <p className="align-left mt-2">Enter your address for delivery.</p>
       <Form

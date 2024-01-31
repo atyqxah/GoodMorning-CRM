@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import gmLogoSilver from '../assets/icons/Layer_1(1).png';
 import personIcon from '../assets/icons/kk.png';
-import { Carousel, Slider } from "antd";
+import { Carousel, Slider, message } from "antd";
 import axiosClient from '../utils/axiosClient';
 import { saveUser } from '../redux/slices/userSlice';
 import { useEffect, useState } from 'react';
@@ -19,6 +19,7 @@ import expiryIcon from '../assets/icons/referral (1) 1.png';
 import birthdayIcon from '../assets/icons/noto_birthday-cake.png';
 import discountIcon from '../assets/icons/referral (1) 1(1).png';
 import referralIcon from '../assets/icons/Group 38248(1).png';
+import helpline from '../assets/icons/Group 38240.png';
 
 const Tiering = () => {
   const navigate = useNavigate();
@@ -27,6 +28,7 @@ const Tiering = () => {
   const [error, setError] = useState('');
   const [tier, setTier] = useState('classic');
   const localtoken = localStorage.getItem('user-token');
+  const [userCart, setUserCart] = useState([])
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -56,12 +58,44 @@ const Tiering = () => {
     check()
   }, [])
 
+  useEffect(() => {
+    const fetchuserCartSummary = () => {
+      axiosClient
+        .get('/carts/summary')
+        .then((result) => {
+          if (result?.data?.data) {
+            Array.isArray(result.data.data.cartItems) &&
+              setUserCart(result.data.data.cartItems)
+          } else {
+            console.error('result: ', result);
+          }
+        })
+        .catch((err) => {
+          console.error('fetchuserCartSummary: ', err);
+          message.error(err?.message || 'Error occur on fetching carts');
+        });
+    };
+    fetchuserCartSummary()
+  }, [])
+
   return (
     <div id="tiering-page" className='px-3' style={{ paddingBottom: '100px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Tiering</h2>
-        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <div className="pos-rel">
+          <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+          {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
+        </div>
+      </div>
+      <div className="fixed-whatsapp" style={{ top: '35%' }}>
+        <a href="https://wa.me/+60132687861" target="_blank">
+          <img
+            src={helpline}
+            alt="whatsapp"
+            style={{ objectFit: "contain", height: "4rem" }}
+          />
+        </a>
       </div>
       <Carousel
         className='pb-4'

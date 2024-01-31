@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { logoutUser, saveUser } from "../redux/slices/userSlice";
 import axiosClient from "../utils/axiosClient";
+import helpline from '../assets/icons/Group 38240.png';
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -16,7 +17,7 @@ const Profile = () => {
   const [construction, setConstruction] = useState(false)
   const dispatch = useDispatch()
   const localtoken = localStorage.getItem('user-token');
-
+  const [userCart, setUserCart] = useState([])
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -54,15 +55,46 @@ const Profile = () => {
     check()
   }, [])
 
+  useEffect(() => {
+    const fetchuserCartSummary = () => {
+      axiosClient
+        .get('/carts/summary')
+        .then((result) => {
+          if (result?.data?.data) {
+            Array.isArray(result.data.data.cartItems) &&
+              setUserCart(result.data.data.cartItems)
+          } else {
+            console.error('result: ', result);
+          }
+        })
+        .catch((err) => {
+          console.error('fetchuserCartSummary: ', err);
+          message.error(err?.message || 'Error occur on fetching carts');
+        });
+    };
+    fetchuserCartSummary()
+  }, [])
 
   return (
     <div id="profile-page" className="px-3" style={{ paddingBottom: '120px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Profile</h2>
-        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <div className="pos-rel">
+          <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+          {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
+        </div>
       </div>
       <TierCard />
+      <div className="fixed-whatsapp" style={{ top: '35%' }}>
+        <a href="https://wa.me/+60132687861" target="_blank">
+          <img
+            src={helpline}
+            alt="whatsapp"
+            style={{ objectFit: "contain", height: "4rem" }}
+          />
+        </a>
+      </div>
       <BottomBar page={'profile'} />
       <div onClick={() => navigate('/profile/details', { state: { dob: user?.dob } })} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',

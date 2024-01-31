@@ -3,14 +3,15 @@ import BottomBar from "../components/BottomBar";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
-import { Collapse } from "antd";
+import { Collapse, message } from "antd";
 import prizesTable from '../assets/Screenshot 2024-01-26 155036.png'
 import prizesAnnouncement from '../assets/Screenshot 2024-01-26 155257.png'
 import skuTable from '../assets/Screenshot 2024-01-26 160117.png'
 import tierTable from '../assets/Screenshot 2024-01-26 155742.png'
 import tnc from '../assets/GoodMorning CRM_ Terms & Conditions _ V2_24012024 (Approved).pdf';
 import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
-
+import helpline from '../assets/icons/Group 38240.png';
+import axiosClient from "../utils/axiosClient";
 
 const { Panel } = Collapse;
 
@@ -18,9 +19,30 @@ const HelpCenter = () => {
   const navigate = useNavigate()
   const [tab, setTab] = useState('faq');
   const localtoken = localStorage.getItem('user-token');
+  const [userCart, setUserCart] = useState([])
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
+  }, [])
+
+  useEffect(() => {
+    const fetchuserCartSummary = () => {
+      axiosClient
+        .get('/carts/summary')
+        .then((result) => {
+          if (result?.data?.data) {
+            Array.isArray(result.data.data.cartItems) &&
+              setUserCart(result.data.data.cartItems)
+          } else {
+            console.error('result: ', result);
+          }
+        })
+        .catch((err) => {
+          console.error('fetchuserCartSummary: ', err);
+          message.error(err?.message || 'Error occur on fetching carts');
+        });
+    };
+    fetchuserCartSummary()
   }, [])
 
   return (
@@ -28,7 +50,19 @@ const HelpCenter = () => {
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Help</h2>
-        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <div className="pos-rel">
+          <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+          {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
+        </div>
+      </div>
+      <div className="fixed-whatsapp" style={{ top: '35%' }}>
+        <a href="https://wa.me/+60132687861" target="_blank">
+          <img
+            src={helpline}
+            alt="whatsapp"
+            style={{ objectFit: "contain", height: "4rem" }}
+          />
+        </a>
       </div>
       <div className="mt-2 d-flex justify-content-between">
         <div onClick={() => setTab('faq')} className={`help-btn ${tab === 'faq' ? 'active' : 'inactive'}`}>FAQ</div>

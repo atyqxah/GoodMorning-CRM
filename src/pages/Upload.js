@@ -12,6 +12,7 @@ import axiosClient from "../utils/axiosClient";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
+import helpline from '../assets/icons/Group 38240.png';
 
 const Upload = () => {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ const Upload = () => {
     'd79ffd4f-cde4-427d-b454-9a8426c2eab9';
   const unlimitedCampaignId = process.env.REACT_APP_CAMPAIGN_ID;
   const localtoken = localStorage.getItem('user-token');
-
+  const [userCart, setUserCart] = useState([])
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -137,13 +138,45 @@ const Upload = () => {
     }
   }
 
+  useEffect(() => {
+    const fetchuserCartSummary = () => {
+      axiosClient
+        .get('/carts/summary')
+        .then((result) => {
+          if (result?.data?.data) {
+            Array.isArray(result.data.data.cartItems) &&
+              setUserCart(result.data.data.cartItems)
+          } else {
+            console.error('result: ', result);
+          }
+        })
+        .catch((err) => {
+          console.error('fetchuserCartSummary: ', err);
+          message.error(err?.message || 'Error occur on fetching carts');
+        });
+    };
+    fetchuserCartSummary()
+  }, [])
+
   return (
     <div id="upload-page" className="px-3" style={{ paddingBottom: '70px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         < img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h3 className="bauhaus">Upload Receipt</h3>
-        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <div className="pos-rel">
+          <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+          {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
+        </div>
       </div >
+      <div className="fixed-whatsapp" style={{ top: '35%' }}>
+        <a href="https://wa.me/+60132687861" target="_blank">
+          <img
+            src={helpline}
+            alt="whatsapp"
+            style={{ objectFit: "contain", height: "4rem" }}
+          />
+        </a>
+      </div>
       <div className="upload-receipt-input-file-box">
         {imageUrl ? (
           <>

@@ -9,6 +9,7 @@ import { saveToken } from "../redux/slices/userSlice";
 import successImg from '../assets/icons/Group 38257.png'
 import SuccessModal from "../components/SuccessModal";
 import failImg from '../assets/icons/Group 38257(1).png'
+import helpline from '../assets/icons/Group 38240.png';
 
 const containerStyle = {
   textAlign: "center",
@@ -117,6 +118,15 @@ const Verify = () => {
       <h3 className='bauhaus mt-5'>OTP Verification</h3>
       <img src={verifyImg} className='mt-5 half-width fit-contain' alt="" />
       <p className='px-3 small-t align-center mt-3'>Please enter the verification code that was sent to <span className="font-weight-bold">{location.state?.phone}</span>.</p>
+      <div className="fixed-whatsapp" style={{ top: '35%' }}>
+        <a href="https://wa.me/+60132687861" target="_blank">
+          <img
+            src={helpline}
+            alt="whatsapp"
+            style={{ objectFit: "contain", height: "4rem" }}
+          />
+        </a>
+      </div>
       <div className="login-input-container mt-5">
         <OtpInput
           value={otp}

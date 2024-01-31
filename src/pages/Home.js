@@ -20,6 +20,8 @@ import { objectToURLSearchParamsString } from '../utils/axiosHelper';
 import { startOfMonth } from 'date-fns';
 import cardGold from '../assets/icons/Layer_1(7).png';
 import cardClassic from '../assets/icons/Layer_1(5).png';
+import helpline from '../assets/icons/Group 38240.png';
+
 
 const Home = () => {
   const localtoken = localStorage.getItem('user-token')
@@ -48,6 +50,8 @@ const Home = () => {
   ];
   const getCurrMonth = allMonths[currMonth];
   const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [userCart, setUserCart] = useState([])
+
 
   const handleChange = (value) => {
     const monthApproved = allApproved && allApproved.length && allApproved.filter((e) => {
@@ -139,6 +143,26 @@ const Home = () => {
     fetchUserUploadReceiptCampaignEntries('d79ffd4f-cde4-427d-b454-9a8426c2eab9')
   }, [])
 
+  useEffect(() => {
+    const fetchuserCartSummary = () => {
+      axiosClient
+        .get('/carts/summary')
+        .then((result) => {
+          if (result?.data?.data) {
+            Array.isArray(result.data.data.cartItems) &&
+              setUserCart(result.data.data.cartItems)
+          } else {
+            console.error('result: ', result);
+          }
+        })
+        .catch((err) => {
+          console.error('fetchuserCartSummary: ', err);
+          message.error(err?.message || 'Error occur on fetching carts');
+        });
+    };
+    fetchuserCartSummary()
+  }, [])
+
   const handleAddToCart = (id) => {
     // Prevent multiple clicks while the action is processing
     if (isAddingToCart) {
@@ -165,7 +189,19 @@ const Home = () => {
     <div id='home-page' style={{ overflowY: 'scroll' }} >
       <div className='d-flex justify-content-between px-2' style={{ height: "6vh", alignItems: 'center' }}>
         <img className='fit-contain' src={loyaltyImg} alt="" />
-        <img className='fit-contain' onClick={() => navigate('/cart')} src={cart} style={{ width: '24px' }} alt="" />
+        <div className="pos-rel">
+          <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+          {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
+        </div>
+      </div>
+      <div className="fixed-whatsapp" style={{ top: '35%' }}>
+        <a href="https://wa.me/+60132687861" target="_blank">
+          <img
+            src={helpline}
+            alt="whatsapp"
+            style={{ objectFit: "contain", height: "4rem" }}
+          />
+        </a>
       </div>
       <img src={banner} className='full-width fit-contain' alt="" />
       <div className="pos-rel home-content">

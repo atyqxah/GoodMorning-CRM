@@ -11,6 +11,7 @@ import { saveUser } from '../redux/slices/userSlice';
 import { objectToURLSearchParamsString } from '../utils/axiosHelper';
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png';
+import helpline from '../assets/icons/Group 38240.png';
 
 const PointShop = () => {
   const dispatch = useDispatch();
@@ -134,12 +135,24 @@ const PointShop = () => {
         console.error('getShopItemsWithQueries: ', err);
       });
   };
-  console.log(voucher)
+
   return (
     <div id="pointShop-page" style={{ paddingBottom: '150px' }}>
       <div className="d-flex justify-content-between mt-1 px-3" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <div className="pos-rel">
+          <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+          {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
+        </div>
+      </div>
+      <div className="fixed-whatsapp" style={{ top: '35%' }}>
+        <a href="https://wa.me/+60132687861" target="_blank">
+          <img
+            src={helpline}
+            alt="whatsapp"
+            style={{ objectFit: "contain", height: "4rem" }}
+          />
+        </a>
       </div>
       <div className='px-4 align-left t-orange'>
         <h3 className="mt-5 bauhaus">My Points</h3>

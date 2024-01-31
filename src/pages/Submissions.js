@@ -7,6 +7,7 @@ import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
 import { message, Tabs, Select } from "antd";
 import BottomBar from '../components/BottomBar';
+import helpline from '../assets/icons/Group 38240.png';
 
 const { TabPane } = Tabs;
 
@@ -22,6 +23,7 @@ const Submissions = () => {
   const doublePointsCampaignId =
     'd79ffd4f-cde4-427d-b454-9a8426c2eab9';
   const localtoken = localStorage.getItem('user-token');
+  const [userCart, setUserCart] = useState([])
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -184,7 +186,25 @@ const Submissions = () => {
     }
   }
 
-  console.log(filteredReceipts)
+  useEffect(() => {
+    const fetchuserCartSummary = () => {
+      axiosClient
+        .get('/carts/summary')
+        .then((result) => {
+          if (result?.data?.data) {
+            Array.isArray(result.data.data.cartItems) &&
+              setUserCart(result.data.data.cartItems)
+          } else {
+            console.error('result: ', result);
+          }
+        })
+        .catch((err) => {
+          console.error('fetchuserCartSummary: ', err);
+          message.error(err?.message || 'Error occur on fetching carts');
+        });
+    };
+    fetchuserCartSummary()
+  }, [])
 
   return (
     <div id="submissions-page" style={{ paddingBottom: '100px' }}>
@@ -192,9 +212,20 @@ const Submissions = () => {
         <div className="px-3 d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
           <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
           <h2 className="bauhaus">History</h2>
-          <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+          <div className="pos-rel">
+            <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+            {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
+          </div>
         </div>
-
+        <div className="fixed-whatsapp" style={{ top: '35%' }}>
+          <a href="https://wa.me/+60132687861" target="_blank">
+            <img
+              src={helpline}
+              alt="whatsapp"
+              style={{ objectFit: "contain", height: "4rem" }}
+            />
+          </a>
+        </div>
         <Tabs activeKey={activeTab} onChange={handleTabChange} tabBarStyle={{ width: '100%' }}>
           <TabPane tab="My Submissions" key="mySubmission">
             {renderSelect()}

@@ -549,6 +549,40 @@ background-color: #fff3ed;
   background-color: #FE5000;
 }
 
+.top-blob {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.bottom-blob {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.fixed-whatsapp {
+  position: fixed;
+  z-index: 100;
+  top: 50%;
+  left: 0;
+}
+
+.orange-bubble {
+  position: absolute;
+  top: -15%;
+  right: -20%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #fe5000;
+  color: black;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* ANTD STYLING */
 
 .ant-slider {
@@ -703,6 +737,12 @@ background-color: #fff3ed;
 @media screen and (max-height: 780px) {
   .details-card {
     transform: translateY(-0%);
+  }
+  .bottom-blob {
+    bottom: -11%;
+  }
+  .top-blob {
+    top: -5%
   }
 }
 

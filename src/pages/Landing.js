@@ -6,6 +6,7 @@ import slide2 from '../assets/asset 2.png'
 import slide3 from '../assets/Layer_1.png'
 import { Button } from 'antd';
 import { useNavigate } from "react-router-dom";
+import helpline from '../assets/icons/Group 38240.png';
 
 const Landing = () => {
   const [slide, setSlide] = useState(1);
@@ -13,7 +14,7 @@ const Landing = () => {
 
   return (
     <div id="landing-page" className="pos-rel">
-      <img src={topBlob} style={{ position: 'fixed', top: '0', right: '0' }} alt="" />
+      <img src={topBlob} className="top-blob" alt="" />
       <div className="content-container">
         {slide === 1 ?
           <>
@@ -24,6 +25,15 @@ const Landing = () => {
             <p className="bauhaus" style={{ fontSize: '34px' }}>Welcome</p>
             <p className="mt-2 small-t">You’re about to embark on the journey to earn points and redeem exciting rewards!​</p>
           </> : null}
+        <div className="fixed-whatsapp">
+          <a href="https://wa.me/+60132687861" target="_blank">
+            <img
+              src={helpline}
+              alt="whatsapp"
+              style={{ objectFit: "contain", height: "4rem" }}
+            />
+          </a>
+        </div>
         {slide === 2 ?
           <>
             {/* <div className="left-triangle" onClick={() => {
@@ -60,7 +70,7 @@ const Landing = () => {
           {slide < 3 ? 'Next' : 'Get Started'}
         </Button>
       </div>
-      <img src={bottomBlob} style={{ position: 'fixed', bottom: '0', left: '0' }} alt="" />
+      <img src={bottomBlob} className="bottom-blob" alt="" />
     </div >
   )
 }
