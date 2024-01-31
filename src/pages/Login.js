@@ -27,7 +27,7 @@ const Login = () => {
     setLoading(true);
     try {
       const sendData = {
-        phone: 0 + values.phone,
+        phone: 60 + values.phone,
         type: 'PHONE'
         // companyId: process.env.REACT_APP_COMPANY_ID,
         // language: "en",
@@ -38,7 +38,7 @@ const Login = () => {
 
       if (res) {
         const data = {
-          phone: 0 + values.phone,
+          phone: 60 + values.phone,
           identity: res.data?.identity,
           // storeId,
         };
