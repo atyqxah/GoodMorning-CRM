@@ -3,7 +3,7 @@ import { Button, message } from "antd";
 import BottomBar from "../components/BottomBar";
 import TierCard from "../components/TierCard";
 import backArrow from '../assets/icons/Combined Shape(1).png';
-import cart from '../assets/icons/Frame 2608361.png';
+import cart from '../assets/icons/Vector.png';
 import ConstructionModal from "../components/ConstructionModal";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -60,7 +60,7 @@ const Profile = () => {
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Profile</h2>
-        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <TierCard />
       <BottomBar page={'profile'} />

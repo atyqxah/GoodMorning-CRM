@@ -1,6 +1,6 @@
 import BottomBar from "../components/BottomBar";
 import backArrow from '../assets/icons/Combined Shape(1).png';
-import cart from '../assets/icons/Frame 2608361.png'
+import cart from '../assets/icons/Vector.png'
 import axiosClient from "../utils/axiosClient";
 import { useNavigate } from "react-router-dom";
 import { Checkbox, message } from "antd";
@@ -86,7 +86,7 @@ const Preferences = () => {
           <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
             <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
             <h2 className="bauhaus">Preferences</h2>
-            <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+            <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           </div>
           <p className="mt-2 align-justify">I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, partner offers and other information. Contact GoodMorning Global for any questions. For further reading, please read “<span className="t-orange"> <a href={pdpa} className="no-underline t-orange" target="_blank" rel="noreferrer">Privacy Policy</a></span>”.</p>
           <div className="d-flex justify-content-between my-3">

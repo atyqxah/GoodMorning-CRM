@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import BottomBar from "../components/BottomBar";
 import backArrow from '../assets/icons/Combined Shape(1).png';
-import cart from '../assets/icons/Frame 2608361.png'
+import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
 import { Collapse } from "antd";
 import prizesTable from '../assets/Screenshot 2024-01-26 155036.png'
@@ -28,7 +28,7 @@ const HelpCenter = () => {
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Help</h2>
-        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <div className="mt-2 d-flex justify-content-between">
         <div onClick={() => setTab('faq')} className={`help-btn ${tab === 'faq' ? 'active' : 'inactive'}`}>FAQ</div>

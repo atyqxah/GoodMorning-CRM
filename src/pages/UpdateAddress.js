@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import checkInputFormat from "../utils/misc/validation";
 import BottomBar from "../components/BottomBar";
 import backArrow from '../assets/icons/Combined Shape(1).png';
-import cart from '../assets/icons/Frame 2608361.png'
+import cart from '../assets/icons/Vector.png'
 import axiosClient from "../utils/axiosClient";
 import { useLocation, useNavigate } from "react-router-dom";
 import SuccessModal from '../components/SuccessModal'
@@ -69,7 +69,7 @@ const UpdateAddress = () => {
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Delivery Details</h2>
-        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <p className="align-left mt-2">Enter your address for delivery.</p>
       <Form

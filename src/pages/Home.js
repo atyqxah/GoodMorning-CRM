@@ -7,7 +7,7 @@ import pointShopImg from '../assets/icons/Group 38249.png';
 import referImg from '../assets/icons/Group 38248.png';
 import badgesImg from '../assets/icons/Group 38247.png';
 import huatLong from '../assets/Frame 38253.png';
-import cart from '../assets/icons/Frame 2608361.png'
+import cart from '../assets/icons/Vector.png'
 import loyaltyImg from '../assets/Layer_1(4).png'
 import BottomBar from '../components/BottomBar';
 import { useEffect, useState } from 'react';
@@ -165,7 +165,7 @@ const Home = () => {
     <div id='home-page' style={{ overflowY: 'scroll' }} >
       <div className='d-flex justify-content-between px-2' style={{ height: "6vh", alignItems: 'center' }}>
         <img className='fit-contain' src={loyaltyImg} alt="" />
-        <img className='fit-contain' onClick={() => navigate('/cart')} src={cart} alt="" />
+        <img className='fit-contain' onClick={() => navigate('/cart')} src={cart} style={{ width: '24px' }} alt="" />
       </div>
       <img src={banner} className='full-width fit-contain' alt="" />
       <div className="pos-rel home-content">
@@ -214,9 +214,12 @@ const Home = () => {
         </div>
         <div style={{ marginTop: '5px' }} className='px-3 d-flex justify-content-between small-t align-center'>
           <p>Point Shop</p>
-          <p style={{ marginRight: '5px' }}>Refer & Earn</p>
+          <p >Refer & Earn</p>
           <p>Badges</p>
-          <p>Spend & Win</p>
+          <div style={{ marginRight: '5px' }}>
+            <p>Huat Long</p>
+            <p>Long</p>
+          </div>
         </div>
         <div className='grey-box px-3'>
           <div className="mt-1 d-flex">

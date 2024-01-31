@@ -3,7 +3,7 @@ import axiosClient from "../utils/axiosClient";
 import { useDispatch, useSelector } from "react-redux";
 import { saveReceipts } from '../redux/slices/userSlice'
 import backArrow from '../assets/icons/Combined Shape(1).png';
-import cart from '../assets/icons/Frame 2608361.png'
+import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
 import { message, Tabs, Select } from "antd";
 import BottomBar from '../components/BottomBar';
@@ -192,7 +192,7 @@ const Submissions = () => {
         <div className="px-3 d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
           <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
           <h2 className="bauhaus">History</h2>
-          <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+          <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
         </div>
 
         <Tabs activeKey={activeTab} onChange={handleTabChange} tabBarStyle={{ width: '100%' }}>

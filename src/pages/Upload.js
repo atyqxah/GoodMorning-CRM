@@ -10,7 +10,7 @@ import onlineSample from '../assets/Group 22744.png'
 import SuccessModal from "../components/SuccessModal";
 import axiosClient from "../utils/axiosClient";
 import backArrow from '../assets/icons/Combined Shape(1).png';
-import cart from '../assets/icons/Frame 2608361.png'
+import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
 
 const Upload = () => {
@@ -142,7 +142,7 @@ const Upload = () => {
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         < img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h3 className="bauhaus">Upload Receipt</h3>
-        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div >
       <div className="upload-receipt-input-file-box">
         {imageUrl ? (

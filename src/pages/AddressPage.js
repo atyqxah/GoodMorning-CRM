@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Modal, message } from 'antd';
 import { FormOutlined, DeleteOutlined } from '@ant-design/icons';
 import backArrow from '../assets/icons/Combined Shape(1).png';
-import cart from '../assets/icons/Frame 2608361.png'
+import cart from '../assets/icons/Vector.png'
 import axiosClient from '../utils/axiosClient';
 import BottomBar from '../components/BottomBar';
 
@@ -61,7 +61,7 @@ const AddressPage = () => {
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Delivery Details</h2>
-        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <div className="mx-1 mt-2">
         {addr.map((ele, index) => {

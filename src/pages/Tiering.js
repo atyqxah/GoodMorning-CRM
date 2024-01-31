@@ -6,7 +6,7 @@ import axiosClient from '../utils/axiosClient';
 import { saveUser } from '../redux/slices/userSlice';
 import { useEffect, useState } from 'react';
 import backArrow from '../assets/icons/Combined Shape(1).png';
-import cart from '../assets/icons/Frame 2608361.png'
+import cart from '../assets/icons/Vector.png'
 import { useNavigate } from 'react-router-dom';
 import classicMedal from '../assets/icons/classic-medal 1(2).png';
 import silverMedal from '../assets/icons/silver-medal 1(1).png';
@@ -61,7 +61,7 @@ const Tiering = () => {
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <h2 className="bauhaus">Tiering</h2>
-        <img src={cart} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
+        <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
       </div>
       <Carousel
         className='pb-4'

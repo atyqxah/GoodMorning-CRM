@@ -117,7 +117,7 @@ const Register = () => {
           <Checkbox
             required
           />
-          <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">I agree to the Good Morning Global’s <a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">Terms and Conditions</a>
+          <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">I agree to the GoodMorning Global’s <a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">Terms and Conditions</a>
             {" "}and the <a href={pdpa} className="t-orange t-underline" target="_blank" rel="noreferrer">Privacy Policy</a>.
 
           </p>
