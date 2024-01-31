@@ -13,7 +13,6 @@ const Preferences = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { user } = useSelector((state) => state.user)
-  console.log(user)
   const [configs, setConfigs] = useState(user?.configNoti)
   const [directMail, setDirectMail] = useState();
   const [email, setEmail] = useState();
@@ -29,13 +28,13 @@ const Preferences = () => {
 
   useEffect(() => {
     if (user) {
-      setConfigs(user.configNoti)
-      setDirectMail(user.configNoti.membership.directMail)
-      setEmail(user.configNoti.membership.email)
-      setSms(user.configNoti.membership.sms)
-      setPhoneCall(user.configNoti.membership.phoneCall)
-      setCall(user.configNoti.membership.call)
-      setGeneralEmail(user.configNoti.general.email)
+      setConfigs(user?.configNoti)
+      setDirectMail(user?.configNoti?.membership?.directMail)
+      setEmail(user?.configNoti?.membership?.email)
+      setSms(user?.configNoti?.membership?.sms)
+      setPhoneCall(user?.configNoti?.membership?.phoneCall)
+      setCall(user?.configNoti?.membership?.call)
+      setGeneralEmail(user?.configNoti?.general?.email)
     }
   }, [user])
 
