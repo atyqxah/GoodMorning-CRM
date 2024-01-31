@@ -131,8 +131,8 @@ const Verify = () => {
           inputStyle={inputStyle}
         />
       </div>
-      <p className="t-red mt-5" onClick={resendOtp} style={{ marginBottom: '-20px' }}>{timer === 0 ? "Resend Code" : `Resend Code in ${timer}`}</p>
-      {loading ? <Spin /> : <Button htmlType="submit" onClick={verifyUser} className='landing-btn' disabled={otp.length !== 4}>Verify</Button>}
+      <p className="t-red mt-5 mb-3 pb-2" onClick={resendOtp} style={{ marginBottom: '-20px' }}>{timer === 0 ? "Resend Code" : `Resend Code in ${timer}`}</p>
+      {loading ? <Spin /> : <Button htmlType="submit" onClick={verifyUser} className='landing-btn mt-1' style={{ marginTop: '0' }} disabled={otp.length !== 4}>Verify</Button>}
       <Modal
         open={resendModal}
         okButtonProps={{ style: { display: 'none' } }}
