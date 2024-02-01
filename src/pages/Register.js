@@ -136,7 +136,7 @@ const Register = () => {
           <Checkbox
             required
           />
-          <span style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">I authorize Good Morning Global to share my personal data* with selected third parties to provide value-added services as a G-Connect member.
+          <span style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">I authorize GoodMorning Global to share my personal data* with selected third parties to provide value-added services as a G-Connect member.
           </span>
         </div>
         <Form.Item>

@@ -34,31 +34,31 @@ const BottomBar = ({ page }) => {
     <div style={{ maxWidth: '500px', margin: '0 auto' }}>
       <div id="bottom-bar" className="d-flex justify-content-between">
         <div className='center-grid'>
-          <div className={`cursor-pointer ${activePage === 'home' ? 'orange-bubble' : null}`} onClick={() => navClick('home')}>
+          <div className={`cursor-pointer ${activePage === 'home' ? 'orange-bubble-nav' : null}`} onClick={() => navClick('home')}>
             <img src={homeIcon} alt="" />
           </div>
           <p>Home</p>
         </div>
         <div className='center-grid'>
-          <div className={`cursor-pointer ${activePage === 'pointShop' ? 'orange-bubble' : null}`} onClick={() => navClick('pointShop')}>
+          <div className={`cursor-pointer ${activePage === 'pointShop' ? 'orange-bubble-nav' : null}`} onClick={() => navClick('pointShop')}>
             <img src={rewardsIcon} alt="" />
           </div>
           <p>Rewards</p>
         </div>
         <div className='center-grid'>
-          <div className={`cursor-pointer ${activePage === 'upload' ? 'orange-bubble' : null}`} onClick={() => navClick('upload')}>
+          <div className={`cursor-pointer ${activePage === 'upload' ? 'orange-bubble-nav' : null}`} onClick={() => navClick('upload')}>
             <img src={uploadIcon} alt="" />
           </div>
           <p>Upload Receipt</p>
         </div>
         <div className='center-grid'>
-          <div className={`cursor-pointer ${activePage === 'history' ? 'orange-bubble' : null}`} onClick={() => navClick('history')}>
+          <div className={`cursor-pointer ${activePage === 'history' ? 'orange-bubble-nav' : null}`} onClick={() => navClick('history')}>
             <img src={historyIcon} alt="" />
           </div>
           <p>History</p>
         </div>
         <div className='center-grid'>
-          <div className={`cursor-pointer ${activePage === 'profile' ? 'orange-bubble' : null}`} onClick={() => navClick('profile')}>
+          <div className={`cursor-pointer ${activePage === 'profile' ? 'orange-bubble-nav' : null}`} onClick={() => navClick('profile')}>
             <img src={profileIcon} alt="" />
           </div>
           <p>Profile</p>

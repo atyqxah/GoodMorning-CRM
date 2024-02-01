@@ -49,7 +49,7 @@ const Landing = () => {
             }}>
             </div>*/}
             <p className="bauhaus" style={{ fontSize: '34px' }}>Upload Receipt</p>
-            <p className="mt-2 small-t">Upload receipt by purchasing any Good Morning products​</p>
+            <p className="mt-2 small-t">Upload receipt by purchasing any GoodMorning products​</p>
           </> : null}
         {slide === 3 ?
           <>
@@ -70,7 +70,7 @@ const Landing = () => {
           {slide < 3 ? 'Next' : 'Get Started'}
         </Button>
       </div>
-      <img src={bottomBlob} className="bottom-blob" alt="" />
+      {/* <img src={bottomBlob} className="bottom-blob" alt="" /> */}
     </div >
   )
 }
