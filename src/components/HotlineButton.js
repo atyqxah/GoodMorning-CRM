@@ -11,7 +11,7 @@ const WhatsAppHotline = () => {
     <div
       style={{
         // overlay container on top
-        top: 20,
+        top: '-20%',
         zIndex: 1000,
         position: "fixed",
         // prevent dragging to the edge
