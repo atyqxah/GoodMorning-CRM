@@ -6,7 +6,7 @@ import coin from '../assets/icons/Group 21(1).png';
 import pointShopImg from '../assets/icons/Group 38249.png';
 import referImg from '../assets/icons/Group 38248.png';
 import badgesImg from '../assets/icons/Group 38247.png';
-import huatLong from '../assets/Frame 38253.png';
+import huatLong from '../assets/Latest Huat Long Long_OL-01 1.png';
 import cart from '../assets/icons/Vector.png'
 import loyaltyImg from '../assets/Layer_1(4).png'
 import BottomBar from '../components/BottomBar';
