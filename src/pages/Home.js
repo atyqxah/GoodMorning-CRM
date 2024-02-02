@@ -20,7 +20,7 @@ import { objectToURLSearchParamsString } from '../utils/axiosHelper';
 import { startOfMonth } from 'date-fns';
 import cardGold from '../assets/icons/Layer_1(7).png';
 import cardClassic from '../assets/icons/Layer_1(5).png';
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 
 const Home = () => {
@@ -194,15 +194,8 @@ const Home = () => {
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
         </div>
       </div>
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <img src={banner} className='full-width fit-contain' alt="" />
       <div className="pos-rel home-content">
         <div className="px-3">

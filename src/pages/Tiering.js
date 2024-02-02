@@ -19,7 +19,7 @@ import expiryIcon from '../assets/icons/referral (1) 1.png';
 import birthdayIcon from '../assets/icons/noto_birthday-cake.png';
 import discountIcon from '../assets/icons/referral (1) 1(1).png';
 import referralIcon from '../assets/icons/Group 38248(1).png';
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const Tiering = () => {
   const navigate = useNavigate();
@@ -88,15 +88,8 @@ const Tiering = () => {
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
         </div>
       </div>
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <Carousel
         className='pb-4'
       // autoplay

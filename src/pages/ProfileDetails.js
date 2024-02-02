@@ -9,7 +9,7 @@ import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
 import dayjs from 'dayjs';
 import moment from "moment/moment";
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const dateFormat = 'DD/MM/YYYY';
 
@@ -119,15 +119,8 @@ const ProfileDetails = () => {
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
         </div>
       </div>
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <Form
         // initialValues={{dob: date}}
         form={form}

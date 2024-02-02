@@ -7,7 +7,7 @@ import cart from '../assets/icons/Vector.png'
 import axiosClient from "../utils/axiosClient";
 import { useLocation, useNavigate } from "react-router-dom";
 import SuccessModal from '../components/SuccessModal'
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const UpdateAddress = () => {
   const location = useLocation();
@@ -96,15 +96,8 @@ const UpdateAddress = () => {
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
         </div>
       </div>
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <p className="align-left mt-2">Enter your address for delivery.</p>
       <Form
         layout="vertical"

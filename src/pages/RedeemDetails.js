@@ -7,7 +7,7 @@ import BottomBar from '../components/BottomBar';
 import backArrow from '../assets/icons/Combined Shape(1).png'
 import clipboard from '../assets/icons/copy.png';
 import successIcon from '../assets/icons/Frame 22442.png';
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const RedeemDetails = () => {
   const navigate = useNavigate();
@@ -33,15 +33,8 @@ const RedeemDetails = () => {
           />
         </div>
       </div>
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <div className="px-2" style={{
         paddingBottom: '50px'
       }}>

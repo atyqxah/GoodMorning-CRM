@@ -5,7 +5,7 @@ import { Modal, Button, message, Checkbox } from 'antd';
 import React, { useEffect, useState } from 'react';
 import axiosClient from '../utils/axiosClient';
 import CartItem from '../components/CartItem';
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -97,15 +97,8 @@ const Cart = () => {
         <img style={{ marginRight: 'auto' }} onClick={() => navigate(-1)} src={backArrow} className="fit-contain" alt="" />
         <h2 style={{ marginRight: 'auto' }} className="bauhaus">Cart</h2>
       </div>
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60;132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <div className="mt-2">
         {userCart && userCart.length ? (
           <>

@@ -12,7 +12,7 @@ import axiosClient from "../utils/axiosClient";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const Upload = () => {
   const navigate = useNavigate();
@@ -168,15 +168,8 @@ const Upload = () => {
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
         </div>
       </div >
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <div className="upload-receipt-input-file-box">
         {imageUrl ? (
           <>

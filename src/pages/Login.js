@@ -4,7 +4,7 @@ import { useState } from 'react';
 import checkInputFormat from '../utils/misc/validation';
 import axiosClient from '../utils/axiosClient';
 import { useNavigate } from 'react-router-dom';
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -61,15 +61,8 @@ const Login = () => {
       <h3 className='bauhaus mt-5'>Log In</h3>
       <img src={loginImg} className='mt-5 half-width fit-contain' alt="" />
       <p className='small-t align-left mt-3'>To log in, please provide your phone number:</p>
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <Form onFinish={handleSubmit}>
         <Form.Item
           name='phone'

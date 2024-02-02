@@ -10,7 +10,7 @@ import skuTable from '../assets/Screenshot 2024-01-26 160117.png'
 import tierTable from '../assets/Screenshot 2024-01-26 155742.png'
 import tnc from '../assets/GoodMorning CRM_ Terms & Conditions _ V2_24012024 (Approved).pdf';
 import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 import axiosClient from "../utils/axiosClient";
 
 const { Panel } = Collapse;
@@ -55,15 +55,8 @@ const HelpCenter = () => {
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
         </div>
       </div>
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <div className="mt-2 d-flex justify-content-between">
         <div onClick={() => setTab('faq')} className={`help-btn ${tab === 'faq' ? 'active' : 'inactive'}`}>FAQ</div>
         <div onClick={() => setTab('tnc')} className={`help-btn ${tab === 'tnc' ? 'active' : 'inactive'}`}> <a href={tnc} className="no-underline" style={{ color: '#feb695' }} target="_blank" rel="noreferrer">Terms & Conditions</a></div>

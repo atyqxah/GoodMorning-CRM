@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { logoutUser, saveUser } from "../redux/slices/userSlice";
 import axiosClient from "../utils/axiosClient";
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -86,15 +86,8 @@ const Profile = () => {
         </div>
       </div>
       <TierCard />
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <BottomBar page={'profile'} />
       <div onClick={() => navigate('/profile/details', { state: { dob: user?.dob } })} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',

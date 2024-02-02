@@ -8,7 +8,7 @@ import BottomBar from '../components/BottomBar';
 import backArrow from '../assets/icons/Combined Shape(1).png'
 import axiosClient from '../utils/axiosClient';
 import pickupAvailable from '../assets/Screenshot 2024-01-27 232447.png';
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const RewardInfo = () => {
   const navigate = useNavigate();
@@ -64,15 +64,8 @@ const RewardInfo = () => {
           />
         </div>
       </div>
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <div className="px-2 pt-2 mt-2" style={{
         paddingBottom: '200px',
         boxShadow: ' 0px 0px 4px 0px rgba(0, 0, 0, 0.25)',

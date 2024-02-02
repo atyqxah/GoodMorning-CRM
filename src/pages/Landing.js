@@ -6,7 +6,7 @@ import slide2 from '../assets/asset 2.png'
 import slide3 from '../assets/Layer_1.png'
 import { Button } from 'antd';
 import { useNavigate } from "react-router-dom";
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const Landing = () => {
   const [slide, setSlide] = useState(1);
@@ -25,15 +25,8 @@ const Landing = () => {
             <p className="bauhaus" style={{ fontSize: '34px' }}>Welcome</p>
             <p className="mt-2 small-t">You’re about to embark on the journey to earn points and redeem exciting rewards!​</p>
           </> : null}
-        <div className="fixed-whatsapp">
-          <a href="https://wa.me/+60132687861" target="_blank">
-            <img
-              src={helpline}
-              alt="whatsapp"
-              style={{ objectFit: "contain", height: "4rem" }}
-            />
-          </a>
-        </div>
+        <WhatsAppHotline />
+
         {slide === 2 ?
           <>
             {/* <div className="left-triangle" onClick={() => {

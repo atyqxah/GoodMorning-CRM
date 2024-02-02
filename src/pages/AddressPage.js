@@ -6,7 +6,7 @@ import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import axiosClient from '../utils/axiosClient';
 import BottomBar from '../components/BottomBar';
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const AddressPage = () => {
   const navigate = useNavigate();
@@ -88,15 +88,8 @@ const AddressPage = () => {
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
         </div>
       </div>
-      <div className="fixed-whatsapp" style={{ top: '35%' }}>
-        <a href="https://wa.me/+60132687861" target="_blank">
-          <img
-            src={helpline}
-            alt="whatsapp"
-            style={{ objectFit: "contain", height: "4rem" }}
-          />
-        </a>
-      </div>
+      <WhatsAppHotline />
+
       <div className="mx-1 mt-2">
         {addr.map((ele, index) => {
           if (deletedAddresses.includes(ele.id)) {

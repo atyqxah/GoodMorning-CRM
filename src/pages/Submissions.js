@@ -7,7 +7,7 @@ import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
 import { message, Tabs, Select } from "antd";
 import BottomBar from '../components/BottomBar';
-import helpline from '../assets/icons/Group 38240.png';
+import WhatsAppHotline from "../components/HotlineButton";
 
 const { TabPane } = Tabs;
 
@@ -217,15 +217,8 @@ const Submissions = () => {
             {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
           </div>
         </div>
-        <div className="fixed-whatsapp" style={{ top: '35%' }}>
-          <a href="https://wa.me/+60132687861" target="_blank">
-            <img
-              src={helpline}
-              alt="whatsapp"
-              style={{ objectFit: "contain", height: "4rem" }}
-            />
-          </a>
-        </div>
+        <WhatsAppHotline />
+
         <Tabs activeKey={activeTab} onChange={handleTabChange} tabBarStyle={{ width: '100%' }}>
           <TabPane tab="My Submissions" key="mySubmission">
             {renderSelect()}
