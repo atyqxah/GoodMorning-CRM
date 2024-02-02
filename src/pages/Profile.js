@@ -124,7 +124,7 @@ const Profile = () => {
         <p style={{ fontWeight: '600' }}>Badges</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
-      <div onClick={() => setConstruction(true)} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
+      <div onClick={() => navigate('/language')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
