@@ -587,6 +587,23 @@ background-color: #fff3ed;
   justify-content: center;
 }
 
+.orange-overlay {
+  background-color: #fff3ed;
+  border-bottom-left-radius:  30px;
+  border-bottom-right-radius: 30px;
+  padding-bottom: 35px;
+  box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.25);
+}
+
+.refer-link-container {
+  background-color: white;
+  display: flex;
+  padding: 10px;
+  align-items: center;
+  border-radius: 12px;
+  margin: 10px 0;
+  border: 2px dashed #FE5000;
+}
 /* ANTD STYLING */
 
 .ant-slider {

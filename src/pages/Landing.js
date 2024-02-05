@@ -1,5 +1,4 @@
 import { useState } from "react";
-import bottomBlob from '../assets/Ellipse 2.png'
 import topBlob from '../assets/Ellipse 1.png'
 import slide1 from '../assets/Mobile login-pana 1.png'
 import slide2 from '../assets/asset 2.png'
@@ -7,10 +6,12 @@ import slide3 from '../assets/Layer_1.png'
 import { Button } from 'antd';
 import { useNavigate } from "react-router-dom";
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from "react-i18next";
 
 const Landing = () => {
   const [slide, setSlide] = useState(1);
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
 
   return (
     <div id="landing-page" className="pos-rel">
@@ -19,51 +20,31 @@ const Landing = () => {
         {slide === 1 ?
           <>
             <img src={slide1} alt="" />
-            {/* <div className="right-triangle" onClick={() => {
-              setSlide(slide + 1)
-            }}></div> */}
-            <p className="bauhaus" style={{ fontSize: '34px' }}>Welcome</p>
-            <p className="mt-2 small-t">You’re about to embark on the journey to earn points and redeem exciting rewards!​</p>
+            <p className="bauhaus" style={{ fontSize: '34px' }}>{t("Welcome")}</p>
+            <p className="mt-2 small-t">{t("Landing1")}​</p>
           </> : null}
         <WhatsAppHotline />
 
         {slide === 2 ?
           <>
-            {/* <div className="left-triangle" onClick={() => {
-              if (slide > 1) {
-                setSlide(slide - 1)
-              }
-            }}></div> */}
             <img style={{ width: '72%', marginTop: '10%' }} src={slide2} alt="" />
-            {/* <div className="right-triangle" onClick={() => {
-              if (slide < 3) {
-                setSlide(slide + 1)
-              }
-            }}>
-            </div>*/}
-            <p className="bauhaus" style={{ fontSize: '34px' }}>Upload Receipt</p>
-            <p className="mt-2 small-t">Upload receipt by purchasing any GoodMorning products​</p>
+            <p className="bauhaus" style={{ fontSize: '34px' }}>{t("Upload Receipt")}</p>
+            <p className="mt-2 small-t">{t("Landing2")}​</p>
           </> : null}
         {slide === 3 ?
           <>
-            {/* <div className="left-triangle" onClick={() => {
-              if (slide >= 1) {
-                setSlide(slide - 1)
-              }
-            }}></div> */}
             <img style={{ width: '72%', marginTop: '10%' }} src={slide3} alt="" />
-            <p className="bauhaus" style={{ fontSize: '34px' }}>Collect Points</p>
-            <p className="mt-2 small-t">Collect more points to unlock the tier and redeem exciting rewards!​</p>
+            <p className="bauhaus" style={{ fontSize: '34px' }}>{t('Collect Points')}</p>
+            <p className="mt-2 small-t">{t("Landing3")}​</p>
           </> : null}
         <Button className="landing-btn"
           onClick={() => {
             if (slide < 3) setSlide(slide + 1);
             else navigate('/login')
           }}>
-          {slide < 3 ? 'Next' : 'Get Started'}
+          {slide < 3 ? 'Next' : t('Get Started')}
         </Button>
       </div>
-      {/* <img src={bottomBlob} className="bottom-blob" alt="" /> */}
     </div >
   )
 }

@@ -28,6 +28,7 @@ const Cart = lazy(() => import("./pages/Cart.js"));
 const Success = lazy(() => import("./pages/RedeemSuccess.js"));
 const HuatLong = lazy(() => import("./pages/HuatLongLong.js"));
 const Language = lazy(() => import("./pages/Language.js"));
+const Referral = lazy(() => import("./pages/Referral.js"));
 
 function App() {
   return (
@@ -59,6 +60,7 @@ function App() {
             <Route path="/success" element={<Success />} />
             <Route path="/huatlonglong" element={<HuatLong />} />
             <Route path="/language" element={<Language />} />
+            <Route path="/referral" element={<Referral />} />
             <Route path="*" element={<Navigate to="/landing" />} />
           </Routes>
         </Suspense>
