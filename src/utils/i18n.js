@@ -29,7 +29,7 @@ i18n
           'CompleteForm': 'Please complete the form to proceed',
           'FullName': 'Full Name',
           'Email': 'Email',
-          'I Agree': 'I agree to the Good Morning Global’s Terms and Conditions and the Privacy Policy.',
+          'I Agree': 'I agree to the Good Morning Global’s',
           'I Authorize': 'I authorize Good Morning Global to share my personal data* with selected third parties to provide value-added services as a G-Connect member.',
           'Submit': 'Submit',
           'HaveAccount': 'Already have an account?',

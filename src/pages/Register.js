@@ -20,8 +20,6 @@ const Register = () => {
   const [unsuccess, setUnsuccess] = useState(false);
   const [error, setError] = useState('');
   const [inputFilled, setInputFilled] = useState(false);
-  const [dateFilled, setDateFilled] = useState(false);
-  const [date, setDate] = useState('')
 
   const validator = async (rule, value) => {
     const { result, message } = checkInputFormat({ [rule.field]: value });
@@ -37,7 +35,6 @@ const Register = () => {
     setLoading(true);
     console.log(values)
     try {
-      const dateFormat = new Date(date)
       const register = {
         name: values.name,
         phone: location.state?.phone,
@@ -72,9 +69,9 @@ const Register = () => {
 
   return (
     <div id='register-page' className='px-2'>
-      <h3 className='bauhaus mt-5'>Registration</h3>
+      <h3 className='bauhaus mt-5'>{t('Registration')}</h3>
       <img src={registerImg} className='mt-5 half-width fit-contain' alt="" />
-      <p className='mt-3 '>Please complete the form to proceed</p>
+      <p className='mt-3 '>{t('Please complete the form to proceed')}</p>
       <WhatsAppHotline />
 
       <Form onFinish={handleSubmit}>
@@ -123,8 +120,8 @@ const Register = () => {
           <Checkbox
             required
           />
-          <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">I agree to the GoodMorning Global’s <a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">Terms and Conditions</a>
-            {" "}and the <a href={pdpa} className="t-orange t-underline" target="_blank" rel="noreferrer">Privacy Policy</a>.
+          <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">{t("I Agree")}<a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">{t('Terms and Conditions')}</a>
+            {" "}and the <a href={pdpa} className="t-orange t-underline" target="_blank" rel="noreferrer">{t('Privacy Policy')}</a>.
 
           </p>
         </div>
@@ -132,16 +129,16 @@ const Register = () => {
           <Checkbox
             required
           />
-          <span style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">I authorize GoodMorning Global to share my personal data* with selected third parties to provide value-added services as a G-Connect member.
+          <span style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">{t("I Authorize")}
           </span>
         </div>
         <Form.Item>
           <Button htmlType='submit' loading={loading} disabled={disabled} style={{ width: '100%' }} className='mt-5 landing-btn'>
-            Submit
+            {t("Submit")}
           </Button>
         </Form.Item>
       </Form>
-      <p>Already have an account? <span className='t-orange' onClick={() => navigate('/login')}>Login Here</span></p>
+      <p>{t("HaveAccount")}<span className='t-orange' onClick={() => navigate('/login')}>{t("Login Here")}</span></p>
       <SuccessModal success={success} setSuccess={setSuccess} message={'Your account has been successfully registered.'} />
       <UnsuccessModal unsuccess={unsuccess} setUnsuccess={setUnsuccess} />
     </div>
