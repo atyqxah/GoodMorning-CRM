@@ -10,6 +10,7 @@ import tnc from '../assets/GoodMorning CRM_ Terms & Conditions _ V2_24012024 (Ap
 import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
 import WhatsAppHotline from "../components/HotlineButton";
 import moment from 'moment';
+import { useTranslation } from 'react-i18next';
 
 const Register = () => {
   const location = useLocation()
@@ -20,6 +21,7 @@ const Register = () => {
   const [unsuccess, setUnsuccess] = useState(false);
   const [error, setError] = useState('');
   const [inputFilled, setInputFilled] = useState(false);
+  const { t } = useTranslation()
 
   const validator = async (rule, value) => {
     const { result, message } = checkInputFormat({ [rule.field]: value });
@@ -71,7 +73,7 @@ const Register = () => {
     <div id='register-page' className='px-2'>
       <h3 className='bauhaus mt-5'>{t('Registration')}</h3>
       <img src={registerImg} className='mt-5 half-width fit-contain' alt="" />
-      <p className='mt-3 '>{t('Please complete the form to proceed')}</p>
+      <p className='mt-3 '>{t('CompleteForm')}</p>
       <WhatsAppHotline />
 
       <Form onFinish={handleSubmit}>
@@ -85,7 +87,7 @@ const Register = () => {
             }
           ]}
           className='mt-2 mb-2'>
-          <Input onChange={() => setInputFilled(true)} placeholder='Full Name' type="text" style={{ border: '2px solid grey' }} className='py-1' required />
+          <Input onChange={() => setInputFilled(true)} placeholder={t('Full Name')} type="text" style={{ border: '2px solid grey' }} className='py-1' required />
           {!inputFilled ? <span className="placeholder"></span>
             : null}
         </Form.Item>
@@ -100,7 +102,7 @@ const Register = () => {
           className='mt-1 mb-2'>
           <DatePicker
             // onChange={onChangeDate}
-            placeholder='Date of Birth'
+            placeholder={t('Date of Birth')}
             disabledDate={(current) => current.isAfter(moment())}
           />
         </Form.Item>
@@ -112,7 +114,7 @@ const Register = () => {
           className='mt-1'>
           <Input
             className='py-1'
-            placeholder='Email'
+            placeholder={t('Email')}
             style={{ width: '100%', border: '2px solid grey' }}
           />
         </Form.Item>
@@ -121,7 +123,7 @@ const Register = () => {
             required
           />
           <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">{t("I Agree")}<a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">{t('Terms and Conditions')}</a>
-            {" "}and the <a href={pdpa} className="t-orange t-underline" target="_blank" rel="noreferrer">{t('Privacy Policy')}</a>.
+            {" "}{t("and the")} <a href={pdpa} className="t-orange t-underline" target="_blank" rel="noreferrer">{t('Privacy Policy')}</a>.
 
           </p>
         </div>
