@@ -12,7 +12,9 @@ const Login = () => {
   const [disabled, setDisabled] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('')
-  const { t } = useTranslation();
+  const { t } = useTranslation()
+  const queryString = window.location.search;
+  const urlParams = new URLSearchParams(queryString);
 
   const validator = async (rule, value) => {
     const { result, message } = checkInputFormat({ [rule.field]: value });
@@ -43,6 +45,7 @@ const Login = () => {
         const data = {
           phone: 60 + values.phone,
           identity: res.data?.identity,
+          referralCode: urlParams.get('referralCode') ? urlParams.get('referralCode') : null
           // storeId,
         };
         console.log(res.data)

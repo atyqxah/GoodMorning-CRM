@@ -76,7 +76,7 @@ const Verify = () => {
         setLoading(false)
         setSuccess(true)
         if (IDENTITY === 'REGISTER') {
-          navigate('/register', { state: { ...data, identity: location.state?.identity } })
+          navigate('/register', { state: { ...data, referralCode: location.state?.referralCode, identity: location.state?.identity } })
         } else {
           // navigate('/home')
           dispatch(saveToken(res.data.token))

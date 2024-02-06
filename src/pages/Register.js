@@ -9,7 +9,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import tnc from '../assets/GoodMorning CRM_ Terms & Conditions _ V2_24012024 (Approved).pdf';
 import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
 import WhatsAppHotline from "../components/HotlineButton";
-
+import moment from 'moment';
 
 const Register = () => {
   const location = useLocation()
@@ -40,17 +40,26 @@ const Register = () => {
       const dateFormat = new Date(date)
       const register = {
         name: values.name,
-        dob: dateFormat,
         phone: location.state?.phone,
         email: values.email,
         companyId: process.env.REACT_APP_COMPANY_ID,
-        otp: location.state?.otp
-        // storeId: storeId ? storeId : null,
+        otp: location.state?.otp,
+        referralCode: location.state?.referralCode
       };
 
       const res = await axiosClient.post('/auth/register-otp', register);
       if (res) {
         localStorage.setItem('user-token', res.data.token);
+        const profileUpdate = {
+          name: values.name,
+          email: values.email,
+          phone: location.state?.phone,
+          dob: values.dob,
+        }
+        await axiosClient.post('/profile/update', {
+          values: profileUpdate,
+          configNoti: null,
+        })
         setSuccess(true)
       }
     } catch (err) {
@@ -59,11 +68,6 @@ const Register = () => {
       console.log(err);
       setError(err.response.data.message);
     }
-  };
-
-  const onChangeDate = (date, dateString) => {
-    console.log(date)
-    setDate(dateString);
   };
 
   return (
@@ -98,11 +102,10 @@ const Register = () => {
           ]}
           className='mt-1 mb-2'>
           <DatePicker
-            onChange={onChangeDate}
+            // onChange={onChangeDate}
             placeholder='Date of Birth'
+            disabledDate={(current) => current.isAfter(moment())}
           />
-          {/* {!dateFilled ? <span className="placeholder-date"></span> */}
-          {/* : null} */}
         </Form.Item>
         <Form.Item
           name='email'

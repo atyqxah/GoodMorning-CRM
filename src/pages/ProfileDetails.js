@@ -7,8 +7,7 @@ import SuccessModal from "../components/SuccessModal";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
-import dayjs from 'dayjs';
-import moment from "moment/moment";
+import moment from "moment";
 import WhatsAppHotline from "../components/HotlineButton";
 
 const dateFormat = 'DD/MM/YYYY';
@@ -62,21 +61,17 @@ const ProfileDetails = () => {
         name: userData?.name,
         email: userData?.email,
         phone: userData?.phone,
-        // dob: userData.dob ? moment(userData.dob) : 'DD/MM/YYYY',
+        dob: userData.dob ? moment(userData.dob) : 'DD/MM/YYYY',
         // console.log(dob)
       })
     }
 
   }, [userData]);
 
-  const onChangeDate = (date, dateString) => {
-    setDate(dateString);
-  };
-
   const onFinish = async (values) => {
     setLoading(true)
     try {
-      const res = await axiosClient.post('/profile/update', { values: { ...values, dob: date } });
+      const res = await axiosClient.post('/profile/update', { values: { ...values } });
       if (res) {
         setLoading(true)
         setSuccess(true);
@@ -163,18 +158,8 @@ const ProfileDetails = () => {
           // help={errorDob}
           >
             <DatePicker
-              className='receipt-input'
+              disabledDate={(current) => current.isAfter(moment())}
               format={dateFormat}
-              onChange={onChangeDate}
-            // format="YYYY-MM-DD HH:mm:ss"
-            // onBlur={(e) => {
-            //   const dobValue = e.target.value;
-            //   if (!isDateValid(dobValue)) {
-            //     setErrorDob('Invalid date format');
-            //   } else {
-            //     setErrorDob('');
-            //   }
-            // }}
             />
           </Form.Item>
         </div>
