@@ -5,12 +5,14 @@ import checkInputFormat from '../utils/misc/validation';
 import axiosClient from '../utils/axiosClient';
 import { useNavigate } from 'react-router-dom';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from 'react-i18next';
 
 const Login = () => {
   const navigate = useNavigate();
   const [disabled, setDisabled] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('')
+  const { t } = useTranslation();
 
   const validator = async (rule, value) => {
     const { result, message } = checkInputFormat({ [rule.field]: value });
@@ -58,9 +60,9 @@ const Login = () => {
 
   return (
     <div id='login-page' className='px-2'>
-      <h3 className='bauhaus mt-5'>Log In</h3>
+      <h3 className='bauhaus mt-5'>{t("Log In")}</h3>
       <img src={loginImg} className='mt-5 half-width fit-contain' alt="" />
-      <p className='small-t align-left mt-3'>To log in, please provide your phone number:</p>
+      <p className='small-t align-left mt-3'>{t('LoginText')}</p>
       <WhatsAppHotline />
 
       <Form onFinish={handleSubmit}>
@@ -82,14 +84,14 @@ const Login = () => {
               placeholder='+60' />
             <Input
               className='py-1'
-              placeholder='Enter your phone number'
+              placeholder={t('Enter Number')}
               style={{ width: '78%', border: '2px solid grey' }}
             />
           </div>
         </Form.Item>
         <Form.Item>
           <Button loading={loading} htmlType='submit' disabled={disabled} style={{ width: '100%' }} className='mt-5 landing-btn'>
-            Login
+            {t('Login')}
           </Button>
         </Form.Item>
       </Form>

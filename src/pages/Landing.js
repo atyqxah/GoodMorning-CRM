@@ -42,7 +42,7 @@ const Landing = () => {
             if (slide < 3) setSlide(slide + 1);
             else navigate('/login')
           }}>
-          {slide < 3 ? 'Next' : t('Get Started')}
+          {slide < 3 ? t('Next') : t('Get Started')}
         </Button>
       </div>
     </div >

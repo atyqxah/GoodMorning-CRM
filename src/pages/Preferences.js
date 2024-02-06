@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
 import { saveUser } from "../redux/slices/userSlice";
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from "react-i18next";
 
 const Preferences = () => {
   const dispatch = useDispatch();
@@ -23,6 +24,7 @@ const Preferences = () => {
   const [call, setCall] = useState();
   const [userCart, setUserCart] = useState([])
   const localtoken = localStorage.getItem('user-token');
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -107,7 +109,7 @@ const Preferences = () => {
         <>
           <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
             <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-            <h2 className="bauhaus">Preferences</h2>
+            <h2 className="bauhaus">{t('Preferences')}</h2>
             <div className="pos-rel">
               <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
               {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -115,7 +117,7 @@ const Preferences = () => {
           </div>
           <WhatsAppHotline />
 
-          <p className="mt-2 align-justify">I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, partner offers and other information. Contact GoodMorning Global for any questions. For further reading, please read “<span className="t-orange"> <a href={pdpa} className="no-underline t-orange" target="_blank" rel="noreferrer">Privacy Policy</a></span>”.</p>
+          <p className="mt-2 align-justify">{t('I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, member offers and other information. Contact GoodMorning Global for any questions. For further reading, please read')} “<span className="t-orange"><a href={pdpa} className="no-underline t-orange" target="_blank" rel="noreferrer">{t('Privacy Policy')}</a></span>”.</p>
           <div className="d-flex justify-content-between my-3">
             <Checkbox
               onChange={() => { setDirectMail(prevMail => !prevMail) }}
@@ -123,7 +125,7 @@ const Preferences = () => {
               className="pref-check"
             />
             <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-              Direct Mail
+              {t('Direct Mail')}
             </p>
             <Checkbox
               onChange={() => { setEmail(prevMail => !prevMail) }}
@@ -131,7 +133,7 @@ const Preferences = () => {
               className="pref-check"
             />
             <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-              Email
+              {t('Email')}
             </p>
             <Checkbox
               onChange={() => { setSms(prevMail => !prevMail) }}
@@ -139,7 +141,7 @@ const Preferences = () => {
               className="pref-check"
             />
             <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-              SMS
+              {t('SMS')}
             </p>
           </div>
           <div style={{ width: '65%' }} className="d-flex my-3 justify-content-between">
@@ -149,7 +151,7 @@ const Preferences = () => {
               className="pref-check"
             />
             <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-              Phone Call
+              {t("Phone Call")}
             </p>
             <Checkbox
               onChange={() => { setCall(prevMail => !prevMail) }}
@@ -157,11 +159,11 @@ const Preferences = () => {
               className="pref-check"
             />
             <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-              Call
+              {t("Call")}
             </p>
           </div>
           <p className="align-justify">
-            I would like to receive communication on product updates, promotions & loyalty program from GoodMorning Global. You can unsubscribe at any time by updating this page.
+            {t("I would like to receive communication on product updates, promotions & loyalty program from GoodMorning Global. You can unsubscribe at any time by updating this page.")}
           </p>
           <div className="d-flex my-3">
             <Checkbox
@@ -170,7 +172,7 @@ const Preferences = () => {
               className="pref-check"
             />
             <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
-              Email
+              {t("Email")}
             </p>
           </div>
         </>

@@ -2,8 +2,9 @@ import './App.css';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Navigate } from "react-router-dom";
 
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import "./App.css";
+import i18n from './utils/i18n.js';
 
 const Loading = lazy(() => import("./components/Loading.js"));
 const Landing = lazy(() => import("./pages/Landing.js"));
@@ -31,6 +32,19 @@ const Language = lazy(() => import("./pages/Language.js"));
 const Referral = lazy(() => import("./pages/Referral.js"));
 
 function App() {
+  const [language, setLanguage] = useState(localStorage.getItem("language") || "en");
+
+  useEffect(() => {
+    const storedLanguage = localStorage.getItem("language");
+    if (storedLanguage) {
+      setLanguage(storedLanguage);
+      i18n.changeLanguage(storedLanguage);
+    } else {
+      localStorage.setItem("language", "en");
+      i18n.changeLanguage("en");
+    }
+  }, [language]);
+
   return (
     <div className="App" >
       {" "}

@@ -1,18 +1,11 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-// import LanguageDetector from "i18next-browser-languagedetector";
 
 i18n
-  // detect user language
-  // learn more: https://github.com/i18next/i18next-browser-languageDetector
-  // .use(LanguageDetector)
-  // pass the i18n instance to react-i18next.
+
   .use(initReactI18next)
-  // init i18next
-  // for all options read: https://www.i18next.com/overview/configuration-options
+
   .init({
-    // debug: true,
-    // fallbackLng: "en",
     interpolation: {
       escapeValue: false // not needed for react as it escapes by default
     },
@@ -22,6 +15,7 @@ i18n
           "Login": "Login",
           "Welcome": "Welcome",
           'Landing1': "You’re about to embark on the journey to earn points and redeem exciting rewards!",
+          "Next": "Next",
           'Get Started': 'Get Started',
           'Landing2': 'Upload receipt by purchasing any Good Morning products.',
           'Upload Receipt': 'Upload Receipt',
@@ -158,7 +152,7 @@ i18n
           'Privacy Policy': 'Privacy Policy',
           'Campaign Related': 'Campaign Related',
           'General': 'General',
-          'I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, member offers and other information. Contact GoodMorning Global for any questions. For further reading, please read “Privacy Policy”.': 'I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, member offers and other information. Contact GoodMorning Global for any questions. For further reading, please read “Privacy Policy”.',
+          'I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, member offers and other information. Contact GoodMorning Global for any questions. For further reading, please read': 'I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, member offers and other information. Contact GoodMorning Global for any questions. For further reading, please read no',
           'Direct Mail': 'Direct Mail',
           'SMS': 'SMS',
           'Phone Call': 'Phone Call',
@@ -179,6 +173,7 @@ i18n
           "Login": "Log Masuk",
           "Welcome": "Selamat Datang",
           'Landing1': "Anda akan mula meraih mata dan tebus ganjaran yang menarik!",
+          "Next": "Seterus",
           'Get Started': 'Mula',
           'Landing2': 'Upload receipt by purchasing any Good Morning products.',
           'Upload Receipt': 'Muat Naik Resit',
@@ -313,7 +308,7 @@ i18n
           'Privacy Policy': 'Dasar Privasi',
           'Campaign Related': 'Berkaitan Kempen',
           'General': 'Umum',
-          'I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, member offers and other information. Contact GoodMorning Global for any questions. For further reading, please read “Privacy Policy”.': 'Saya ingin menerima komunikasi dari GoodMorning Global mengenai maklumat pemakanan, faedah ahli, kemas kini produk terkini, tawaran ahli, dan maklumat lain. Hubungi GoodMorning Global untuk sebarang pertanyaan. Untuk bacaan lanjut, sila baca "Dasar Privasi".',
+          'I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, member offers and other information. Contact GoodMorning Global for any questions. For further reading, please read': 'Saya ingin menerima komunikasi dari GoodMorning Global mengenai maklumat pemakanan, faedah ahli, kemas kini produk terkini, tawaran ahli, dan maklumat lain. Hubungi GoodMorning Global untuk sebarang pertanyaan. Untuk bacaan lanjut, sila baca',
           'Direct Mail': 'Mel Direct',
           'SMS': 'SMS',
           'Phone Call': 'Panggilan Telefon',
@@ -334,6 +329,7 @@ i18n
           "Login": "登录",
           "Welcome": "欢迎",
           'Landing1': "您即将踏上赚取积分和兑换令人兴奋奖励的旅程！",
+          "Next": "下面",
           'Get Started': '开始',
           'Landing2': '通过购买任何早安产品上传收据',
           'Upload Receipt': '上传收据',
@@ -470,7 +466,7 @@ i18n
           'Privacy Policy': '隐私政策',
           'Campaign Related': '活动相关',
           'General': '一般',
-          'I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, member offers and other information. Contact GoodMorning Global for any questions. For further reading, please read “Privacy Policy”.': '我希望收到来自 GoodMorning Global 关于营养的资讯、最新产品更新、会员福利、优惠及其他信息的讯息。有任何问题请联系 GoodMorning Global。欲了解更多，请阅读 “隐私政策”。',
+          'I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, member offers and other information. Contact GoodMorning Global for any questions. For further reading, please read': '我希望收到来自 GoodMorning Global 关于营养的资讯、最新产品更新、会员福利、优惠及其他信息的讯息。有任何问题请联系 GoodMorning Global。欲了解更多，请阅读',
           'Direct Mail': '直邮',
           'SMS': '短信',
           'Phone Call': '电话',
