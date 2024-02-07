@@ -10,8 +10,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { logoutUser, saveUser } from "../redux/slices/userSlice";
 import axiosClient from "../utils/axiosClient";
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from "react-i18next";
 
 const Profile = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate();
   const { user } = useSelector((state) => state.user)
   const [construction, setConstruction] = useState(false)
@@ -93,59 +95,59 @@ const Profile = () => {
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>Personal Details</p>
+        <p style={{ fontWeight: '600' }}>{t('Personal Details')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/allAddress')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>Delivery Details</p>
+        <p style={{ fontWeight: '600' }}>{t('Delivery Details')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/referral')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>Refer a Friend</p>
+        <p style={{ fontWeight: '600' }}>{t('Refer a Friend')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/tiers')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>Tiering</p>
+        <p style={{ fontWeight: '600' }}>{t('Tiering')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => setConstruction(true)} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>Badges</p>
+        <p style={{ fontWeight: '600' }}>{t('Badges')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/language')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>Language</p>
+        <p style={{ fontWeight: '600' }}>{t('Language')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/helpCenter')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>Help</p>
+        <p style={{ fontWeight: '600' }}>{t('Help')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/preferences')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>Preferences</p>
+        <p style={{ fontWeight: '600' }}>{t('Preferences')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
-      <Button className="landing-btn" onClick={logout}>Logout</Button>
+      <Button className="landing-btn" onClick={logout}>{t('Logout')}</Button>
       <ConstructionModal construction={construction} setConstruction={setConstruction} />
     </div>
   )

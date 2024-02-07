@@ -9,8 +9,10 @@ import backArrow from '../assets/icons/Combined Shape(1).png'
 import axiosClient from '../utils/axiosClient';
 import pickupAvailable from '../assets/Screenshot 2024-01-27 232447.png';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from 'react-i18next';
 
 const RewardInfo = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const [showMsg, setShowMsg] = useState(false);
@@ -89,7 +91,7 @@ const RewardInfo = () => {
                 className="fontSize-16"
               // onClick={() => handleToggleType('Product')}
               >
-                Product Information
+                {t('ProductInfo')}
               </p>
             </div>
             {product ? null :
@@ -158,7 +160,7 @@ const RewardInfo = () => {
                 fontSize: '24px',
               }}
             >
-              pts
+              {t('pts')}
             </span>
           </div>
           {product ? <div className="mr-2 mt-1">
@@ -173,7 +175,7 @@ const RewardInfo = () => {
               }}
               className="align-center cart-btn"
             >
-              Coming Soon
+              {t('Coming Soon')}
             </Button>
           </div> :
             <div className="mr-2 mt-1">

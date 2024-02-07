@@ -13,8 +13,10 @@ import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from "react-i18next";
 
 const Upload = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate();
   const [success, setSuccess] = useState(false);
   const [imageUrl, setImageUrl] = useState(null);
@@ -162,7 +164,7 @@ const Upload = () => {
     <div id="upload-page" className="px-3" style={{ paddingBottom: '70px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         < img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h3 className="bauhaus">Upload Receipt</h3>
+        <h3 className="bauhaus">{t('Upload Receipt')}</h3>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -206,7 +208,7 @@ const Upload = () => {
                 className="m-auto fit-contain cursor-pointer"
                 src={uploadIcon}
               />
-              <p className="t-white">Upload a photo of your receipt</p>
+              <p className="t-white">{t("UploadPhoto")}</p>
               {error ? <span className="t-red">{error}</span> : null}
             </div>
             <img
@@ -231,7 +233,7 @@ const Upload = () => {
       {isValid ? <p className="no-wrap align-center small-t mb-1">NOTE: This submission is entitled to 2X Points</p>
         : null}
       <Form onFinish={uploadReceipt}>
-        <h3 className="align-left">Receipt Amount</h3>
+        <h3 className="align-left">{t("Receipt Amount")}</h3>
         <Form.Item
           name="receiptAmount"
           rules={[
@@ -262,12 +264,12 @@ const Upload = () => {
               paddingBottom: "8px",
             }}
             className="mt-1 receipt-input"
-            placeholder="Enter the amount"
+            placeholder={t("EnterAmount")}
             // min={50}
             step={0.01}
           />
         </Form.Item>
-        <h3 className="align-left">Receipt Date</h3>
+        <h3 className="align-left">{t("Receipt Date")}</h3>
         <Form.Item
           name="receiptDate"
           rules={[
@@ -280,11 +282,11 @@ const Upload = () => {
           <DatePicker
             onChange={onChangeDate}
             className="mt-1 full-width receipt-date receipt-input"
-            placeholder="DD/MM/YYYY"
+            placeholder={t("DD/MM/YYYY")}
           // size="large"
           />
         </Form.Item>
-        <h3 className="align-left">Receipt Number</h3>
+        <h3 className="align-left">{t('Receipt Number')}</h3>
         <Form.Item
           name="receiptNumber"
           rules={[
@@ -300,7 +302,7 @@ const Upload = () => {
               paddingBottom: "8px",
             }}
             className="mt-1 receipt-input"
-            placeholder="Enter receipt number"
+            placeholder={t("EnterNumber")}
           />
         </Form.Item>
 
@@ -312,7 +314,7 @@ const Upload = () => {
           htmlType="submit"
           className='my-1 mt-3 form-submit-btn landing-btn'
         >
-          Submit
+          {t('Submit')}
         </Button>
       </Form>
       <BottomBar page={'upload'} />
@@ -329,13 +331,13 @@ const Upload = () => {
           // autoplay
           >
             <div className="mt-5">
-              <h2 className="align-center">Receipt Sample</h2>
-              <p className="align-center">Sample of physical receipt:</p>
+              <h2 className="align-center">{t('Receipt Sample')}</h2>
+              <p className="align-center">{t('Sample')}</p>
               <img className="mt-2 full-width" src={physicalSample} alt="" />
             </div>
             <div className="mt-5">
-              <h2 className="align-center">Receipt Sample</h2>
-              <p className="align-center">Sample of e-commerce receipt:</p>
+              <h2 className="align-center">{t('Receipt Sample')}</h2>
+              <p className="align-center">{t('ESample')}</p>
               <img src={onlineSample} style={{ maxHeight: '330px' }} className="mt-2 full-width fit-contain" alt="" />
             </div>
           </Carousel>

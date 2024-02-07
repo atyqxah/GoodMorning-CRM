@@ -122,7 +122,7 @@ const Register = () => {
           <Checkbox
             required
           />
-          <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">{t("I Agree")}<a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">{t('Terms and Conditions')}</a>
+          <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">{t("I Agree")}<a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">{t('Terms & Conditions')}</a>
             {" "}{t("and the")} <a href={pdpa} className="t-orange t-underline" target="_blank" rel="noreferrer">{t('Privacy Policy')}</a>.
 
           </p>

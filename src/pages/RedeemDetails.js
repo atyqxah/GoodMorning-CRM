@@ -8,8 +8,10 @@ import backArrow from '../assets/icons/Combined Shape(1).png'
 import clipboard from '../assets/icons/copy.png';
 import successIcon from '../assets/icons/Frame 22442.png';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from 'react-i18next';
 
 const RedeemDetails = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate();
   const location = useLocation();
   const [copyModal, setCopyModal] = useState(false)
@@ -147,7 +149,7 @@ const RedeemDetails = () => {
         {copyModal ?
           <div className="copied">
             <img src={successIcon} style={{ width: '30%' }} className="d-block m-auto mb-1" alt="" />
-            <p className="align-center t-white font-weight-bold">Copied to clipboard</p>
+            <p className="align-center t-white font-weight-bold">{t('copied')}</p>
           </div> : null}
       </div>
       <BottomBar page={'pointShop'} />
