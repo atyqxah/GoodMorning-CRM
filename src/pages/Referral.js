@@ -11,8 +11,10 @@ import { saveUser } from '../redux/slices/userSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import howToEarn from '../assets/Frame 2608459.png'
 import BottomBar from '../components/BottomBar';
+import { useTranslation } from 'react-i18next';
 
 const Referral = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.user);
@@ -60,7 +62,7 @@ const Referral = () => {
       <div className='orange-overlay px-3'>
         <div className="d-flex justify-content-between pt-5" style={{ alignItems: 'center' }}>
           <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-          <h2 className="bauhaus">Refer & Earn</h2>
+          <h2 className="bauhaus">{t('Refer & Earn')}</h2>
           <div className="pos-rel">
             <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
             {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -71,7 +73,7 @@ const Referral = () => {
           <img src={coin} style={{ width: '15%', height: '5%' }} alt="" />
           <h1 className='ml-1 bauhaus t-orange' style={{ display: 'inline' }}>10</h1>
         </div>
-        <p className='small-t my-1 t-grey'>Refer friends, get EXTRA points!</p>
+        <p className='small-t my-1 t-grey'>{t('Refer friends, get EXTRA points!')}</p>
         <div className="refer-link-container">
           <p className='xs-t t-orange'>https://goodmorning.com.my/loyalty/login?referralCode={user?.referralCode}</p>
           <div

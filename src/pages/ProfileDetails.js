@@ -9,11 +9,13 @@ import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
 import moment from "moment";
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from "react-i18next";
 
 const dateFormat = 'DD/MM/YYYY';
 
 const ProfileDetails = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation()
   const [form] = Form.useForm();
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -108,7 +110,7 @@ const ProfileDetails = () => {
     <div className="mx-4">
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img onClick={() => navigate(-1)} src={backArrow} className="fit-contain" alt="" />
-        <h3 className="bauhaus">Personal Details</h3>
+        <h3 className="bauhaus">{t('Personal Details')}</h3>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -127,7 +129,7 @@ const ProfileDetails = () => {
         <div className='mt-2'>
           <Form.Item
             name="name"
-            label={<label className="form-item-label"> Full Name</label>}
+            label={<label className="form-item-label">{t('Full Name')}</label>}
             rules={[
               {
                 validator
@@ -136,11 +138,11 @@ const ProfileDetails = () => {
 
           >
             <Input
-              className='receipt-input' type="text" placeholder='Full Name' />
+              className='receipt-input' type="text" placeholder={t('Full Name')} />
           </Form.Item>
           <Form.Item
             name="email"
-            label={<label className="form-item-label">Email Address</label>}
+            label={<label className="form-item-label">{t('Email Address')}</label>}
             rules={[
               {
                 validator
@@ -149,11 +151,11 @@ const ProfileDetails = () => {
             style={{ color: 'red' }}
           >
             <Input
-              className='receipt-input' type="email" placeholder="Email" />
+              className='receipt-input' type="email" placeholder={t("Email")} />
           </Form.Item>
           <Form.Item
             name="dob"
-            label={<label className="form-item-label">Date of Birth</label>}
+            label={<label className="form-item-label">{t('Date of Birth')}</label>}
           // validateStatus={errorDob ? 'error' : null}
           // help={errorDob}
           >
@@ -169,7 +171,7 @@ const ProfileDetails = () => {
             htmlType="submit"
             className="landing-btn"
           >
-            Save
+            {t('Save')}
           </Button>
         </Form.Item>
       </Form >

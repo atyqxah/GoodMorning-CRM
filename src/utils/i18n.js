@@ -186,6 +186,8 @@ i18n
           'Your Cart is Currently Empty': 'Your Cart is Currently Empty',
           'BeforeProceed': 'Before proceeding to the checkout page, ensure you have added everything you need in this cart.',
           'Return to Point Shop': 'Return to Point Shop',
+          'Refer & Earn': 'Refer & Earn',
+          'Refer friends, get EXTRA points!': 'Refer friends, get EXTRA points!'
         }
       },
       bm: {
@@ -319,7 +321,7 @@ i18n
           'AddAddress': 'Tambah Alamat Baru',
           'DeliveryAddress': 'Masukkan alamat penghantaran anda.',
           'MobileNumber': 'Nombor Telefon Bimbit',
-          'Name': 'Name',
+          'Name': 'Nama',
           'Line1': 'Alamat Baris 1',
           'EnterLine1': 'Masukkan alamat anda (baris 1)',
           'Line2': 'Alamat Baris 2',
@@ -365,6 +367,8 @@ i18n
           'Your Cart is Currently Empty': 'Troli anda kini kosong',
           'BeforeProceed': 'Sebelum ke halaman pembayaran, pastikan anda telah menambahkan segala yang anda perlukan di dalam troli ini.',
           'Return to Point Shop': 'Kembali ke Kedai Mata',
+          'Refer & Earn': 'Rujuk & Jana',
+          'Refer friends, get EXTRA points!': 'Rujuk rakan, dapatkan mata EXTRA!'
         }
       },
       cn: {
@@ -544,6 +548,8 @@ i18n
           'Your Cart is Currently Empty': '您的购物车目前是空的',
           'BeforeProceed': '到结账页面之前，请确保您已将所需的一切添加到购物车中。',
           'Return to Point Shop': '返回积分商店',
+          'Refer & Earn': '推荐并赚取',
+          'Refer friends, get EXTRA points!': '推荐朋友，赚取额外积分！'
         }
       }
     },

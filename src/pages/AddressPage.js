@@ -7,12 +7,11 @@ import cart from '../assets/icons/Vector.png'
 import axiosClient from '../utils/axiosClient';
 import BottomBar from '../components/BottomBar';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from 'react-i18next';
 
 const AddressPage = () => {
   const navigate = useNavigate();
-  // const [params] = useSearchParams();
-  // const [submit, setSubmit] = useState(false);
-  // const [allAddress, setAllAddress] = useState([]);
+  const { t } = useTranslation()
   const [deletedAddresses, setDeletedAddresses] = useState([]);
   const [addr, setAddr] = useState([]);
   const [error, setError] = useState(false);
@@ -82,7 +81,7 @@ const AddressPage = () => {
     <div id='address-page' className='px-2'>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 className="bauhaus">Delivery Details</h2>
+        <h2 className="bauhaus">{t('Delivery Details')}</h2>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -95,16 +94,8 @@ const AddressPage = () => {
           if (deletedAddresses.includes(ele.id)) {
             return null;
           }
-
           return (
             <div className="mt-2" key={index}>
-              {/* <div */}
-              {/* style={{
-                  borderRadius: '15px',
-                  height: '130px',
-                  position: 'relative',
-                }} */}
-              {/* > */}
               <div style={{ justifyContent: 'left' }}>
                 <div className="address-card">
                   <div className='align-left'>
@@ -147,15 +138,13 @@ const AddressPage = () => {
                         <span
                           style={{ marginLeft: '5px', fontWeight: '500' }}
                         >
-                          Edit Delivery Address
+                          {t('EditAddress')}
                         </span>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-
-              {/* </div> */}
               <Modal
                 open={isDelete}
                 centered
@@ -206,7 +195,7 @@ const AddressPage = () => {
               className="align-center t-orange font-weight-bold"
               onClick={() => navigate('/add/address')}
             >
-              Add New Address
+              {t("AddAddress")}
             </p>
           ) : null}
         </div>
