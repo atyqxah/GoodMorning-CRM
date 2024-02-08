@@ -460,3 +460,7 @@ body {
 .pos-rel {
   position: relative;
 }
+
+.uppercase {
+  text-transform: uppercase;
+}

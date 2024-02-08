@@ -3,9 +3,11 @@ import { message, Checkbox } from 'antd';
 import React, { useState } from 'react';
 import axiosClient from '../utils/axiosClient';
 import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKey, forceRenderKey }) => {
   const location = useLocation()
+  const { t } = useTranslation()
 
   const updateCart = (_params) => {
     setIsLoading(true);
@@ -166,7 +168,7 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
                 <b style={{ fontSize: '18px' }}>
                   {_cartItem?.shopItem?.priceValue}
                 </b>{' '}
-                pts
+                {t('pts')}
               </p>
               {_cartItem?.cartError && (
                 <p style={{ color: 'red' }}>{_cartItem?.cartError}</p>

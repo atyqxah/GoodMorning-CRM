@@ -5,8 +5,10 @@ import WhatsAppHotline from '../components/HotlineButton';
 import { useEffect, useState } from 'react';
 import selectedLanguageTick from '../assets/icons/Path 2.png'
 import BottomBar from '../components/BottomBar';
+import { useTranslation } from 'react-i18next';
 
 const Language = () => {
+  const { t } = useTranslation()
   const [lang, setLang] = useState(localStorage.getItem('language') ? localStorage.getItem('language') : 'en');
   const navigate = useNavigate();
 
@@ -19,7 +21,7 @@ const Language = () => {
     <div id="language-page" className='px-2'>
       <div className="d-flex mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 style={{ marginLeft: '85px' }} className=" bauhaus">Language</h2>
+        <h2 style={{ marginLeft: '85px' }} className=" bauhaus">{t('Language')}</h2>
       </div>
       <WhatsAppHotline />
       <div onClick={() => changeLang('en')} className='d-flex justify-content-between cursor-pointer py-1 mt-3' style={{ borderBottom: '1px solid #dfdfdf' }}>

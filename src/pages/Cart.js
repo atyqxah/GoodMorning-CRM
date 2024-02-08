@@ -6,8 +6,10 @@ import React, { useEffect, useState } from 'react';
 import axiosClient from '../utils/axiosClient';
 import CartItem from '../components/CartItem';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from 'react-i18next';
 
 const Cart = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [redeem, setRedeem] = useState(false);
   const [userCart, setUserCart] = useState([]);
@@ -95,7 +97,7 @@ const Cart = () => {
     <div id="cart-page" className='px-3'>
       <div className="d-flex mt-5" style={{ alignItems: 'center' }}>
         <img style={{ marginRight: 'auto' }} onClick={() => navigate(-1)} src={backArrow} className="fit-contain" alt="" />
-        <h2 style={{ marginRight: 'auto' }} className="bauhaus">Cart</h2>
+        <h2 style={{ marginRight: 'auto' }} className="bauhaus">{t('Cart')}</h2>
       </div>
       <WhatsAppHotline />
 
@@ -122,11 +124,11 @@ const Cart = () => {
                 className="mt-3"
               >
                 <div>
-                  <p style={{ fontSize: '20px', fontWeight: '300' }}>Total: </p>
+                  <p style={{ fontSize: '20px', fontWeight: '300' }}>{t('Total')}: </p>
                 </div>
                 <div>
                   <p style={{ fontSize: '20px', fontWeight: '700' }}>
-                    {totalPoint} Points
+                    {totalPoint} {t('Points')}
                   </p>
                 </div>
               </div>
@@ -155,18 +157,17 @@ const Cart = () => {
                 className='landing-btn'
                 onClick={handleConfirm}
               >
-                Proceed to Checkout
+                {t("Checkout")}
               </Button>
             </div>
           </>
         ) : (
           <div style={{ paddingTop: '120px' }}>
             <h1 className="t-orange text-center mt-2" style={{ fontSize: '25px' }}>
-              Your Cart is Currently Empty
+              {t('Your Cart is Currently Empty')}
             </h1>
             <p className="text-center mt-2 ml-3 mr-3 fontSize-16">
-              Before proceeding to the checkout page, ensure you have added
-              eveything you need in this cart.
+              {t('BeforeProceed')}
             </p>
             <div
               className="mt-5"
@@ -183,7 +184,7 @@ const Cart = () => {
                 }}
                 onClick={() => navigate('/pointshop')}
               >
-                Return to Point Shop
+                {t("Return to Point Shop")}
               </Button>
             </div>
           </div>
@@ -198,15 +199,15 @@ const Cart = () => {
         onCancel={() => setRedeem(false)}
       >
         <div className="align-center">
-          <h2 className="mt-2">Are you sure?</h2>
-          <p className="mt-1 t-grey">Are you sure you want to redeem this reward? Your points will be deducted once details confirmation are done. </p>
-          <Button onClick={() => setRedeem(false)} className="border-btn" style={{ width: '40%', borderRadius: '12px', fontWeight: '700' }}>Cancel</Button>
+          <h2 className="mt-2">{t("Sure?")}</h2>
+          <p className="mt-1 t-grey">{t('ConfirmRedeem')}</p>
+          <Button onClick={() => setRedeem(false)} className="border-btn" style={{ width: '40%', borderRadius: '12px', fontWeight: '700' }}>{t("Cancel")}</Button>
           <Button onClick={() => {
             setRedeem(false)
             navigate('/success')
           }}
             style={{ fontWeight: '700', width: '40%', borderRadius: '12px' }} className="ml-2 landing-btn">
-            Confirm
+            {t('Confirm')}
           </Button>
         </div>
       </Modal>

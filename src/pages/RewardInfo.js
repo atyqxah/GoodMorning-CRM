@@ -100,7 +100,7 @@ const RewardInfo = () => {
                 className="montserrat t-lgrey"
                 onClick={() => setTncPopup(true)}
               >
-                T&C
+                {t('T&C')}
               </p>
             }
           </div>
@@ -119,19 +119,14 @@ const RewardInfo = () => {
                 }}
               >
                 <li className="my-1">
-                  Go to your shopping cart and select your purchases to "Check
-                  Out".
+                  {t('Go to your shopping cart and select your purchases to "Check Out".')}
                 </li>
-                <li className="my-1">At the Checkout page.</li>
+                <li className="my-1">{t('At the Checkout page.')}</li>
                 <li className="my-1">
-                  Enter your promotion code on the Gift Card in the "Enter
-                  Voucher Code" field and tap on the "Apply" button to redeem
-                  your Gift Card.
+                  {t('Enter your promotion code on the Gift Card in the "Enter Voucher Code" field and tap on the "Apply" button to redeem your Gift Card.')}
                 </li>
                 <li className="my-1">
-                  Once applied, continue to check out by tapping on the "Proceed
-                  to Checkout" button for the website or "Place Order" button
-                  for the app to continue the payment and complete the purchase.
+                  {t('Once applied, continue to check out by tapping on the "Proceed to Checkout" button for the website or "Place Order" button to continue the payment and complete the purchase.')}
                 </li>
               </ol>
             </div>
@@ -194,7 +189,7 @@ const RewardInfo = () => {
                   handleAddToCart();
                 }}
               >
-                Add To Cart
+                {t('Add To Cart')}
               </Button>
             </div>}
         </div>
@@ -225,7 +220,7 @@ const RewardInfo = () => {
         onCancel={() => setTncPopup(false)}
       >
         <div>
-          <h4 className='t-grey mt-1 align-left'>Terms and Conditions</h4>
+          <h4 className='t-grey mt-1 align-left'>{t('Terms and Conditions')}</h4>
           <ul
             className='t-grey px-2 small-t'
             style={{

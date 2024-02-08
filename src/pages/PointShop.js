@@ -162,7 +162,7 @@ const PointShop = () => {
         <div className="point-rewards pt-2">
           <div style={{ width: '25%' }}>
             <ul className='full-width'>
-              {['All', ...categories.slice(0, categories.findIndex(([s]) => s === "SHOP_ITEM"))].map((category, index) => {
+              {[t('All'), ...categories.slice(0, categories.findIndex(([s]) => s === "SHOP_ITEM"))].map((category, index) => {
                 return (
                   <li
                     key={index}
@@ -285,7 +285,7 @@ const PointShop = () => {
         <div className="total-points-display">
           <div>
             <p className='align-left'>{userCart.length} Items</p>
-            <h1 className='bauhaus align-left'>{t('PTS')} {totalPoint}</h1>
+            <h1 className='bauhaus uppercase align-left'>{t('pts')} {totalPoint}</h1>
           </div>
           <div className='d-flex' style={{ alignItems: 'start' }}>
             <Button onClick={() => navigate('/cart')} style={{ borderRadius: "25px", width: '100%', fontWeight: 'bold', height: '45px', fontSize: '18px' }} className='mt-1 d-block px-3 landing-btn'>{t('View Cart')}</Button>

@@ -256,7 +256,7 @@ const Home = () => {
           <div className="mt-1 d-flex">
             <h2 style={{ fontSize: '20px', fontWeight: '600' }}>{t('My Submissions')}</h2>
             <Select
-              defaultValue={getCurrMonth}
+              defaultValue={t(getCurrMonth)}
               style={{
                 marginLeft: 'auto',
                 fontWeight: 600,
@@ -317,7 +317,7 @@ const Home = () => {
             />
           </div>
           <div className="pb-1 d-flex mt-1 xs-t" style={{ alignItems: 'center', justifyContent: 'left' }}>
-            <span className="small-t no-wrap">Get 2X Points for First 3 Purchases of the Month</span>
+            <span className="small-t no-wrap">{t('Get 2X Points for First 3 Purchases of the Month')}</span>
           </div>
           <div className="pb-2 d-flex" style={{ alignItems: 'center' }}>
             <div className={`approved-bar ${receipts.length >= 1 ? 'highlight-bar' : ''}`}></div>

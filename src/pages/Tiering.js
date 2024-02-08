@@ -20,8 +20,10 @@ import birthdayIcon from '../assets/icons/noto_birthday-cake.png';
 import discountIcon from '../assets/icons/referral (1) 1(1).png';
 import referralIcon from '../assets/icons/Group 38248(1).png';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from 'react-i18next';
 
 const Tiering = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.user);
@@ -82,7 +84,7 @@ const Tiering = () => {
     <div id="tiering-page" className='px-3' style={{ paddingBottom: '100px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 className="bauhaus">Tiering</h2>
+        <h2 className="bauhaus">{t('Tiering')}</h2>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -123,40 +125,40 @@ const Tiering = () => {
               </div>
               <div className="line"></div>
               <div>
-                <p className="align-left t-grey">Points</p>
+                <p className="align-left t-grey">{t('Points')}</p>
                 <h1 className='mr-1 bauhaus'>{user?.totalUnitsBalance}</h1>
               </div>
             </div>
           </div>
-          <h2 className='align-left my-2'>Tiering Benefits</h2>
+          <h2 className='align-left my-2'>{t('Tiering Benefits')}</h2>
           <div className="d-flex align-left" style={{ alignItems: 'center' }}>
             <img src={classicMedal} style={{ width: '25%' }} className='fit-contain' alt="" />
             <div className='ml-1'>
               <h3 className='montserrat'>VClassic</h3>
-              <p style={{ margin: '5px 0' }} className='t-grey'>Tiering Points Required:</p>
-              <p className='montserrat font-weight-bold'>0 - 500 Points</p>
+              <p style={{ margin: '5px 0' }} className='t-grey'>{t('Tiering Points Required')}:</p>
+              <p className='montserrat font-weight-bold'>0 - 500 {t('Points')}</p>
             </div>
           </div>
-          <h3 className='align-left my-2'>Privileges</h3>
+          <h3 className='align-left my-2'>{t('Privileges')}</h3>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
             <img src={welcomeIcon} style={{ width: '18%' }} className='fit-contain' alt="" />
             <div className='ml-2'>
-              <h3 style={{ fontSize: '20px' }}>10 Points</h3>
-              <p>Welcome Reward</p>
+              <h3 style={{ fontSize: '20px' }}>10 {t('Points')}</h3>
+              <p>{t('Welcome Reward')}</p>
             </div>
           </div>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
             <img src={referralIcon} style={{ width: '18%' }} className='fit-contain' alt="" />
             <div className='ml-2'>
-              <h3 style={{ fontSize: '20px' }}>10 Points</h3>
-              <p>Referral Rewards</p>
+              <h3 style={{ fontSize: '20px' }}>10 {t('Points')}</h3>
+              <p>{t('Referral Rewards')}</p>
             </div>
           </div>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
             <img src={expiryIcon} style={{ width: '18%' }} className='fit-contain' alt="" />
             <div className='ml-2'>
-              <h3 style={{ fontSize: '20px' }}>Yearly</h3>
-              <p>Tiering Expiring</p>
+              <h3 style={{ fontSize: '20px' }}>{t('Yearly')}</h3>
+              <p>{t('Tiering Expiring')}</p>
             </div>
           </div>
         </div>
@@ -189,33 +191,33 @@ const Tiering = () => {
               </div>
               <div className="line"></div>
               <div>
-                <p className="align-left t-grey">Points</p>
+                <p className="align-left t-grey">{t('Points')}</p>
                 <h1 className='mr-1 bauhaus'>{user?.totalUnitsBalance}</h1>
               </div>
             </div>
           </div>
-          <h2 className='align-left my-2'>Tiering Benefits</h2>
+          <h2 className='align-left my-2'>{t('Tiering Benefits')}</h2>
           <div className="d-flex align-left" style={{ alignItems: 'center' }}>
             <img src={silverMedal} style={{ width: '25%' }} className='fit-contain' alt="" />
             <div className='ml-1'>
               <h3 className='montserrat'>VSilver</h3>
-              <p style={{ margin: '5px 0' }} className='t-grey'>Tiering Points Required:</p>
-              <p className='montserrat font-weight-bold'>501 - 1200 Points</p>
+              <p style={{ margin: '5px 0' }} className='t-grey'>{t('Tiering Points Required')}:</p>
+              <p className='montserrat font-weight-bold'>501 - 1200 {t('Points')}</p>
             </div>
           </div>
-          <h3 className='align-left my-2'>Privileges</h3>
+          <h3 className='align-left my-2'>{t('Privileges')}</h3>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
             <img src={referralIcon} style={{ width: '18%' }} className='fit-contain' alt="" />
             <div className='ml-2'>
-              <h3 style={{ fontSize: '20px' }}>10 Points</h3>
-              <p>Referral Rewards</p>
+              <h3 style={{ fontSize: '20px' }}>10 {t('Points')}</h3>
+              <p>{t('Referral Rewards')}</p>
             </div>
           </div>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
             <img src={birthdayIcon} style={{ width: '18%' }} className='fit-contain' alt="" />
             <div className='ml-2'>
-              <h3 style={{ fontSize: '20px' }}>50 Points</h3>
-              <p>Birthday Rewards</p>
+              <h3 style={{ fontSize: '20px' }}>50 {t('Points')}</h3>
+              <p>{t("Birthday Rewards")}</p>
             </div>
           </div>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
@@ -229,8 +231,8 @@ const Tiering = () => {
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
             <img src={expiryIcon} style={{ width: '18%' }} className='fit-contain' alt="" />
             <div className='ml-2'>
-              <h3 style={{ fontSize: '20px' }}>Yearly</h3>
-              <p>Tiering Expiring</p>
+              <h3 style={{ fontSize: '20px' }}>{t('Yearly')}</h3>
+              <p>{t("Tiering Expiring")}</p>
             </div>
           </div>
         </div>
@@ -263,7 +265,7 @@ const Tiering = () => {
               </div>
               <div className="line"></div>
               <div>
-                <p className="align-left t-grey">Points</p>
+                <p className="align-left t-grey">{t('Points')}</p>
                 <h1 className='mr-1 bauhaus'>{user?.totalUnitsBalance}</h1>
               </div>
             </div>
@@ -273,23 +275,23 @@ const Tiering = () => {
             <img src={goldMedal} style={{ width: '25%' }} className='fit-contain' alt="" />
             <div className='ml-1'>
               <h3 className='montserrat'>VGold</h3>
-              <p style={{ margin: '5px 0' }} className='t-grey'>Tiering Points Required:</p>
-              <p className='montserrat font-weight-bold'>1201 Points - above</p>
+              <p style={{ margin: '5px 0' }} className='t-grey'>Tiering {t('Points')} Required:</p>
+              <p className='montserrat font-weight-bold'>1201 {t('Points')} - above</p>
             </div>
           </div>
           <h3 className='align-left my-2'>Privileges</h3>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
             <img src={referralIcon} style={{ width: '18%' }} className='fit-contain' alt="" />
             <div className='ml-2'>
-              <h3 style={{ fontSize: '20px' }}>10 Points</h3>
-              <p>Referral Rewards</p>
+              <h3 style={{ fontSize: '20px' }}>10 {t('Points')}</h3>
+              <p>{t('Referral Rewards')}</p>
             </div>
           </div>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
             <img src={birthdayIcon} style={{ width: '18%' }} className='fit-contain' alt="" />
             <div className='ml-2'>
-              <h3 style={{ fontSize: '20px' }}>100 Points</h3>
-              <p>Birthday Rewards</p>
+              <h3 style={{ fontSize: '20px' }}>100 {t('Points')}</h3>
+              <p>{t('Birthday Rewards')}</p>
             </div>
           </div>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
@@ -303,8 +305,8 @@ const Tiering = () => {
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
             <img src={expiryIcon} style={{ width: '18%' }} className='fit-contain' alt="" />
             <div className='ml-2'>
-              <h3 style={{ fontSize: '20px' }}>Yearly</h3>
-              <p>Tiering Expiring</p>
+              <h3 style={{ fontSize: '20px' }}>{t('Yearly')}</h3>
+              <p>{t("Tiering Expiring")}</p>
             </div>
           </div>
         </div>

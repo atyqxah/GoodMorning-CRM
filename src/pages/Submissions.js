@@ -90,11 +90,11 @@ const Submissions = () => {
   const getStatusText = (status) => {
     switch (status) {
       case 'COMPLETED':
-        return 'Approved';
+        return t('Approved');
       case 'PENDING':
-        return 'Processing';
+        return t('Processing');
       case 'CANCELLED':
-        return 'Rejected';
+        return t('Rejected');
       default:
         return '';
     }
@@ -109,7 +109,7 @@ const Submissions = () => {
     if (activeTab === 'mySubmission') {
       return (
         <Select
-          defaultValue="All"
+          defaultValue={t("All")}
           style={{
             fontWeight: 600,
             width: '130px',
@@ -121,19 +121,19 @@ const Submissions = () => {
           options={[
             {
               value: 'all',
-              label: 'All',
+              label: t("All"),
             },
             {
               value: 'processing',
-              label: 'Processing',
+              label: t("Processing"),
             },
             {
               value: 'rejected',
-              label: 'Rejected',
+              label: t("Rejected"),
             },
             {
               value: 'approved',
-              label: 'Approved',
+              label: t('Approved'),
             },
           ]} />
       )

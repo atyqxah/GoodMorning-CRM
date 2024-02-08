@@ -10,6 +10,7 @@ import successImg from '../assets/icons/Group 38257.png'
 import SuccessModal from "../components/SuccessModal";
 import failImg from '../assets/icons/Group 38257(1).png'
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from "react-i18next";
 
 const containerStyle = {
   textAlign: "center",
@@ -19,6 +20,7 @@ const containerStyle = {
 };
 
 const Verify = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -115,9 +117,9 @@ const Verify = () => {
 
   return (
     <div className="px-2">
-      <h3 className='bauhaus mt-5'>OTP Verification</h3>
+      <h3 className='bauhaus mt-5'>{t('OTP Verification')}</h3>
       <img src={verifyImg} className='mt-5 half-width fit-contain' alt="" />
-      <p className='px-3 small-t align-center mt-3'>Please enter the verification code that was sent to <span className="font-weight-bold">{location.state?.phone}</span>.</p>
+      <p className='px-3 small-t align-center mt-3'>{t('Please enter the verification code that was sent to')} <span className="font-weight-bold">{location.state?.phone}</span>.</p>
       <WhatsAppHotline />
 
       <div className="login-input-container mt-5">
@@ -134,8 +136,8 @@ const Verify = () => {
           inputStyle={inputStyle}
         />
       </div>
-      <p className="t-red mt-5 mb-3 pb-2" onClick={resendOtp} style={{ marginBottom: '-20px' }}>{timer === 0 ? "Resend Code" : `Resend Code in ${timer}`}</p>
-      {loading ? <Spin /> : <Button htmlType="submit" onClick={verifyUser} className='landing-btn mt-1' style={{ marginTop: '0' }} disabled={otp.length !== 4}>Verify</Button>}
+      <p className="t-red mt-5 mb-3 pb-2" onClick={resendOtp} style={{ marginBottom: '-20px' }}>{timer === 0 ? `${t("Resend Code")}` : `${t('Resend Code in')} ${timer}`}</p>
+      {loading ? <Spin /> : <Button htmlType="submit" onClick={verifyUser} className='landing-btn mt-1' style={{ marginTop: '0' }} disabled={otp.length !== 4}>{t('Verify')}</Button>}
       <Modal
         open={resendModal}
         okButtonProps={{ style: { display: 'none' } }}
@@ -145,13 +147,13 @@ const Verify = () => {
       >
         <div className="align-center pos-rel pt-2">
           <img src={successImg} className="pos-abs d-block" style={{ top: '-32%', left: '40%' }} alt="" />
-          <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">Success!</h2>
+          <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">{t("Success")}!</h2>
           <p>New one-time PIN sent.</p>
           <p>Please check your phone for the code.</p>
           <Button onClick={() => {
             setResendModal(false);
           }} className='landing-btn'>
-            Done
+            {t('Done')}
           </Button>
         </div>
       </Modal>
@@ -167,11 +169,11 @@ const Verify = () => {
           <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">Unsuccessful</h2>
           <p>It seems like the one-time PIN you entered is incorrect. Please try again with the correct code.</p>
           <Button onClick={() => setFail(false)} className='landing-btn'>
-            Done
+            {t("Done")}
           </Button>
         </div>
       </Modal>
-      <SuccessModal success={success} setSuccess={setSuccess} message='Your number has been verified!' />
+      <SuccessModal success={success} setSuccess={setSuccess} message={t('Your number has been verified!')} />
     </div>
   )
 }
