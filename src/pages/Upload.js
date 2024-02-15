@@ -352,19 +352,19 @@ const Upload = () => {
         onCancel={() => setConfirm(false)}
       >
         <div className="align-center">
-          <h2 className="mt-2">Are you sure?</h2>
-          <p className="mt-1 t-grey">Are you sure you want to delete this item?</p>
-          <Button onClick={() => setConfirm(false)} className="border-btn" style={{ width: '40%', borderRadius: '12px', fontWeight: '700' }}>Cancel</Button>
+          <h2 className="mt-2">{t('Sure?')}</h2>
+          <p className="mt-1 t-grey">{t('DeleteSure')}</p>
+          <Button onClick={() => setConfirm(false)} className="border-btn" style={{ width: '40%', borderRadius: '12px', fontWeight: '700' }}>{t('Cancel')}</Button>
           <Button onClick={() => {
             setImageUrl(null);
             setConfirm(false)
           }}
             style={{ fontWeight: '700', width: '40%', borderRadius: '12px' }} className="ml-2 landing-btn">
-            Delete
+            {t('Delete')}
           </Button>
         </div>
       </Modal>
-      <SuccessModal success={success} setSuccess={setSuccess} message={'Your receipt has been successfully uploaded and will be validated within 3 working days.'} />
+      <SuccessModal success={success} setSuccess={setSuccess} message={'SuccessUpload'} />
     </div >
   )
 }

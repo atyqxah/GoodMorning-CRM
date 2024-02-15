@@ -8,6 +8,7 @@ import axiosClient from "../utils/axiosClient";
 import { useLocation, useNavigate } from "react-router-dom";
 import SuccessModal from '../components/SuccessModal'
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from "react-i18next";
 
 const UpdateAddress = () => {
   const location = useLocation();
@@ -18,6 +19,7 @@ const UpdateAddress = () => {
   const [success, setSuccess] = useState(false);
   const localtoken = localStorage.getItem('user-token');
   const [userCart, setUserCart] = useState([])
+  const { t } = useTranslation()
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -90,7 +92,7 @@ const UpdateAddress = () => {
     <div className="px-3">
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 className="bauhaus">Delivery Details</h2>
+        <h2 className="bauhaus">{t('Delivery Details')}</h2>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -98,7 +100,7 @@ const UpdateAddress = () => {
       </div>
       <WhatsAppHotline />
 
-      <p className="align-left mt-2">Enter your address for delivery.</p>
+      <p className="align-left mt-2">{t("DeliveryAddress")}</p>
       <Form
         layout="vertical"
         name="add_update_address"
@@ -111,7 +113,7 @@ const UpdateAddress = () => {
             <Form.Item
               name="name"
               label={
-                <label className="form-item-label">Name</label>
+                <label className="form-item-label">{t('Name')}</label>
               }
               rules={[
                 { validator },
@@ -150,7 +152,7 @@ const UpdateAddress = () => {
               name="number"
               label={
                 <label className="form-item-label">
-                  Mobile Number
+                  {t('MobileNumber')}
                 </label>
               }
               rules={[
@@ -188,7 +190,7 @@ const UpdateAddress = () => {
             <Form.Item
               name="line1"
               label={
-                <label className="form-item-label">Address line 1</label>
+                <label className="form-item-label">{t('Line1')}</label>
               }
               rules={[
                 {
@@ -201,13 +203,13 @@ const UpdateAddress = () => {
               <Input
                 className="receipt-input"
                 type="text"
-                placeholder='Enter your address (line 1)'
+                placeholder={t('EnterLine1')}
                 required
               />
             </Form.Item>
             <Form.Item name="line2"
               label={
-                <label className="form-item-label">Address line 2</label>
+                <label className="form-item-label">{t('Line2')}</label>
               }
               rules={[
                 {
@@ -219,7 +221,7 @@ const UpdateAddress = () => {
               <Input
                 className="receipt-input"
                 type="text"
-                placeholder='Enter your address (line 2)'
+                placeholder={t('EnterLine2')}
               />
             </Form.Item>
 
@@ -230,7 +232,7 @@ const UpdateAddress = () => {
               <Form.Item
                 name="city"
                 label={
-                  <label className="form-item-label">City</label>
+                  <label className="form-item-label">{t('City')}</label>
                 }
                 rules={[
                   {
@@ -254,7 +256,7 @@ const UpdateAddress = () => {
                 name="postcode"
                 label={
                   <label className="form-item-label">
-                    ZIP / Postcode
+                    {t("ZIP / Postcode")}
                   </label>
                 }
                 className="w-100"
@@ -291,7 +293,7 @@ const UpdateAddress = () => {
             htmlType="submit"
             className="landing-btn"
           >
-            Save
+            {t('Save')}
           </Button>
         </div>
       </Form >

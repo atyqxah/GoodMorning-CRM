@@ -270,16 +270,16 @@ const Tiering = () => {
               </div>
             </div>
           </div>
-          <h2 className='align-left my-2'>Tiering Benefits</h2>
+          <h2 className='align-left my-2'>{t('Tiering Benefits')}</h2>
           <div className="d-flex align-left" style={{ alignItems: 'center' }}>
             <img src={goldMedal} style={{ width: '25%' }} className='fit-contain' alt="" />
             <div className='ml-1'>
               <h3 className='montserrat'>VGold</h3>
-              <p style={{ margin: '5px 0' }} className='t-grey'>Tiering {t('Points')} Required:</p>
+              <p style={{ margin: '5px 0' }} className='t-grey'>{t('Tiering Points Required')}:</p>
               <p className='montserrat font-weight-bold'>1201 {t('Points')} - above</p>
             </div>
           </div>
-          <h3 className='align-left my-2'>Privileges</h3>
+          <h3 className='align-left my-2'>{t('Privileges')}</h3>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
             <img src={referralIcon} style={{ width: '18%' }} className='fit-contain' alt="" />
             <div className='ml-2'>

@@ -7,9 +7,13 @@ import axiosClient from '../utils/axiosClient';
 import CartItem from '../components/CartItem';
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux';
+import { saveUser } from '../redux/slices/userSlice';
 
 const Cart = () => {
+  const dispatch = useDispatch()
   const { t } = useTranslation();
+  const { user } = useSelector((state) => state.user)
   const navigate = useNavigate();
   const [redeem, setRedeem] = useState(false);
   const [userCart, setUserCart] = useState([]);
@@ -20,9 +24,26 @@ const Cart = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [forceRenderKey, setForceRenderKey] = useState(0);
   const localtoken = localStorage.getItem('user-token');
+  const [discountedPoints, setDiscountedPoints] = useState(0)
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
+  }, [])
+
+  useEffect(() => {
+    const check = async () => {
+      try {
+        const res = await axiosClient.get('/users/details');
+
+        if (res) {
+          dispatch(saveUser(res.data.data.personalInfo))
+        }
+
+      } catch (error) {
+        message.error(error.message);
+      }
+    };
+    check()
   }, [])
 
   useEffect(() => {
@@ -31,6 +52,7 @@ const Cart = () => {
         .get('/carts/summary')
         .then((result) => {
           if (result?.data?.data) {
+            console.log(result.data.data)
             Array.isArray(result.data.data.cartItems) &&
               setUserCart(result.data.data.cartItems);
 
@@ -55,7 +77,16 @@ const Cart = () => {
         });
     };
     fetchuserCartSummary()
-  }, [forceRenderKey])
+  }, [forceRenderKey, discountedPoints])
+
+  useEffect(() => {
+    if (user?.tier?.discountRate) {
+      const discountRate = user.tier.discountRate / 100
+      let discount = totalPoint - (totalPoint * discountRate)
+      setDiscountedPoints(discount)
+      console.log(discountedPoints)
+    }
+  }, [totalPoint])
 
   const productCarts = userCart.filter(
     (_cart) => _cart?.shopItem?.reward?.type === 'PRODUCT'
@@ -71,7 +102,7 @@ const Cart = () => {
     axiosClient
       .post('/orders', {
         currency: 'WALLET',
-        total: totalPoint,
+        total: !discountedPoints ? totalPoint : discountedPoints,
         type: 'WALLET_SHOP',
       })
       .then((result) => {
@@ -118,21 +149,63 @@ const Cart = () => {
             </div>
 
             {/* TOTAL AND POINT */}
-            <div>
-              <div
-                style={{ display: 'flex', justifyContent: 'space-between' }}
-                className="mt-3"
-              >
-                <div>
-                  <p style={{ fontSize: '20px', fontWeight: '300' }}>{t('Total')}: </p>
+            {user?.tier?.id === 'e135f310-4e24-4b50-9d1a-eae2a1327bd2' ?
+              <div>
+                <div
+                  style={{ display: 'flex', justifyContent: 'space-between' }}
+                  className="mt-3"
+                >
+                  <div>
+                    <p style={{ fontSize: '20px', fontWeight: '300' }}>{t('Total')}: </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: '20px', fontWeight: '700' }}>
+                      {totalPoint} {t('Points')}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p style={{ fontSize: '20px', fontWeight: '700' }}>
-                    {totalPoint} {t('Points')}
-                  </p>
+              </div> :
+              <div>
+                <div
+                  style={{ display: 'flex', justifyContent: 'space-between' }}
+                  className="mt-1"
+                >
+                  <div>
+                    <p style={{ fontSize: '20px', fontWeight: '300' }}>Subtotal: </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: '20px' }}>
+                      {totalPoint} {t('Points')}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </div>
+                <div
+                  style={{ display: 'flex', justifyContent: 'space-between' }}
+                  className="mt-1"
+                >
+                  <div>
+                    <p style={{ fontWeight: '300' }}> Discount (V{user?.tier?.name} -{user?.tier?.discountRate}%): </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: '20px' }}>
+                      - {(totalPoint * .10)} {t('Points')}
+                    </p>
+                  </div>
+                </div>
+                <div
+                  style={{ display: 'flex', justifyContent: 'space-between' }}
+                  className="mt-1"
+                >
+                  <div>
+                    <p style={{ fontWeight: '300', fontSize: '20px' }}>{t('Total')}: </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: '20px', fontWeight: 700 }}>
+                      {discountedPoints} {t('Points')}
+                    </p>
+                  </div>
+                </div>
+              </div>}
 
             {/* SHOW CARTS ERROR IF ANY */}
             {cartsSummaryErrors.length > 0 &&
