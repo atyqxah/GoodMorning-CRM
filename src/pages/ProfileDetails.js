@@ -175,7 +175,7 @@ const ProfileDetails = () => {
           </Button>
         </Form.Item>
       </Form >
-      <SuccessModal success={success} setSuccess={setSuccess} message={'Your details have been successfully updated.'} />
+      <SuccessModal success={success} setSuccess={setSuccess} message={t('DetailsUpdate')} />
       <BottomBar page={'profile'} />
     </div >
   )

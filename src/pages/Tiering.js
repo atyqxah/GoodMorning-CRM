@@ -224,8 +224,8 @@ const Tiering = () => {
             <img src={discountIcon} style={{ width: '20%' }} className='fit-contain' alt="" />
             <div className='ml-1'>
               <h3 style={{ fontSize: '20px' }}>5%</h3>
-              <p>Exclusive Discount for</p>
-              <p>Redemption rewards ONLY</p>
+              <p>{t("Exclusive Discount for")}</p>
+              <p>{t("Redemption rewards ONLY")}</p>
             </div>
           </div>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>
@@ -276,7 +276,7 @@ const Tiering = () => {
             <div className='ml-1'>
               <h3 className='montserrat'>VGold</h3>
               <p style={{ margin: '5px 0' }} className='t-grey'>{t('Tiering Points Required')}:</p>
-              <p className='montserrat font-weight-bold'>1201 {t('Points')} - above</p>
+              <p className='montserrat font-weight-bold'>1201 {t('Points')} - {t("above")}</p>
             </div>
           </div>
           <h3 className='align-left my-2'>{t('Privileges')}</h3>
@@ -298,8 +298,8 @@ const Tiering = () => {
             <img src={discountIcon} style={{ width: '20%' }} className='fit-contain' alt="" />
             <div className='ml-1'>
               <h3 style={{ fontSize: '20px' }}>10%</h3>
-              <p>Exclusive Discount for</p>
-              <p>Redemption rewards ONLY</p>
+              <p>{t("Exclusive Discount for")}</p>
+              <p>{t("Redemption rewards ONLY")}</p>
             </div>
           </div>
           <div className="d-flex align-left my-3 pl-2" style={{ alignItems: 'center' }}>

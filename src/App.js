@@ -32,7 +32,7 @@ const Language = lazy(() => import("./pages/Language.js"));
 const Referral = lazy(() => import("./pages/Referral.js"));
 
 function App() {
-  const [language, setLanguage] = useState(localStorage.getItem("language") || "en");
+  const [language, setLanguage] = useState(localStorage.getItem("language"));
 
   useEffect(() => {
     const storedLanguage = localStorage.getItem("language");
@@ -73,7 +73,7 @@ function App() {
             <Route path="/cart" element={<Cart />} />
             <Route path="/success" element={<Success />} />
             <Route path="/huatlonglong" element={<HuatLong />} />
-            <Route path="/language" element={<Language />} />
+            <Route path="/language" element={<Language lang={language} setLang={setLanguage} />} />
             <Route path="/referral" element={<Referral />} />
             <Route path="*" element={<Navigate to="/landing" />} />
           </Routes>

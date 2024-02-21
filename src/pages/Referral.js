@@ -90,7 +90,7 @@ const Referral = () => {
             }}
           >
             <p style={{ color: '#feeae0' }}>
-              Copy</p>
+              {t('Copy')}</p>
           </div>
         </div>
       </div>

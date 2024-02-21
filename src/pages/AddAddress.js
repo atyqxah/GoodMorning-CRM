@@ -105,7 +105,7 @@ const AddAddress = () => {
               <Input
                 className="receipt-input"
                 type="text"
-                placeholder='Enter your name'
+                placeholder={t('Enter your name')}
                 required
               // onChange={isName}
               />
@@ -144,7 +144,7 @@ const AddAddress = () => {
               <Input
                 className="receipt-input"
                 // type="number"
-                placeholder="Enter your mobile number"
+                placeholder={t("Enter your mobile number")}
                 required
               // onChange={isNumber}
               />

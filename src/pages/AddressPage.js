@@ -168,7 +168,7 @@ const AddressPage = () => {
                     textAlign: 'center',
                   }}
                 >
-                  Are you sure you want to delete this address info?
+                  {t("Are you sure you want to delete this address info?")}
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'center', gap: '10px' }}>
 
@@ -176,13 +176,13 @@ const AddressPage = () => {
                     onClick={() => deleteAddress(ele)}
                     className='landing-btn'
                   >
-                    Yes
+                    {t('Yes')}
                   </Button>
                   <Button
                     onClick={() => setIsDelete(false)}
                     className='border-btn'
                   >
-                    No
+                    {t("No")}
                   </Button>
                 </div>
               </Modal>

@@ -23,7 +23,7 @@ const PointShop = () => {
   const [tab, setTab] = useState(location.state ? location.state : 'point');
   const [error, setError] = useState('')
   const [copyModal, setCopyModal] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCategory, setSelectedCategory] = useState(t('All'));
   const [shopItems, setShopItems] = useState([]);
   const [categories, setCategories] = useState([]);
   const [userCart, setUserCart] = useState([])
@@ -115,7 +115,7 @@ const PointShop = () => {
 
       // CUSTOM FILTER:
       ...(_selectedCategory &&
-        _selectedCategory !== 'All' && {
+        _selectedCategory !== t('All') && {
         category: _selectedCategory,
       }),
     };
@@ -284,7 +284,7 @@ const PointShop = () => {
       {tab === 'point' ?
         <div className="total-points-display">
           <div>
-            <p className='align-left'>{userCart.length} Items</p>
+            <p className='align-left'>{userCart.length} {t('Items')}</p>
             <h1 className='bauhaus uppercase align-left'>{t('pts')} {totalPoint}</h1>
           </div>
           <div className='d-flex' style={{ alignItems: 'start' }}>

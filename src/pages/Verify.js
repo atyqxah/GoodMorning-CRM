@@ -166,8 +166,8 @@ const Verify = () => {
       >
         <div className="align-center pos-rel pt-2">
           <img src={failImg} className="pos-abs d-block" style={{ top: '-32%', left: '40%' }} alt="" />
-          <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">Unsuccessful</h2>
-          <p>It seems like the one-time PIN you entered is incorrect. Please try again with the correct code.</p>
+          <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">{t("Unsuccessful")}</h2>
+          <p>{t('It seems like the one-time PIN you entered is incorrect. Please try again with the correct code.')}</p>
           <Button onClick={() => setFail(false)} className='landing-btn'>
             {t("Done")}
           </Button>

@@ -230,7 +230,7 @@ const Upload = () => {
           required
         />
       </div>
-      {isValid ? <p className="no-wrap align-center small-t mb-1">NOTE: This submission is entitled to 2X Points</p>
+      {isValid ? <p className="no-wrap align-center small-t mb-1">{t("NOTE: This submission is entitled to 2X Points")}</p>
         : null}
       <Form onFinish={uploadReceipt}>
         <h3 className="align-left">{t("Receipt Amount")}</h3>
@@ -364,7 +364,7 @@ const Upload = () => {
           </Button>
         </div>
       </Modal>
-      <SuccessModal success={success} setSuccess={setSuccess} message={'SuccessUpload'} />
+      <SuccessModal success={success} setSuccess={setSuccess} message={t('SuccessUpload')} />
     </div >
   )
 }

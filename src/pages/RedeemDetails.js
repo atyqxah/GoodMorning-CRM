@@ -62,7 +62,7 @@ const RedeemDetails = () => {
                 }}
               // onClick={() => handleToggleType('Product')}
               >
-                Expires On
+                {t("Expires On")}
               </p>
               <p style={{ marginLeft: '8px' }}>March 23</p>
             </div>

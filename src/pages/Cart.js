@@ -24,7 +24,8 @@ const Cart = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [forceRenderKey, setForceRenderKey] = useState(0);
   const localtoken = localStorage.getItem('user-token');
-  const [discountedPoints, setDiscountedPoints] = useState(0)
+  const [discountRate, setDiscountRate] = useState(null)
+  const [discountedPoints, setDiscountedPoints] = useState(0);
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -37,6 +38,29 @@ const Cart = () => {
 
         if (res) {
           dispatch(saveUser(res.data.data.personalInfo))
+        }
+
+      } catch (error) {
+        message.error(error.message);
+      }
+    };
+    check()
+  }, [])
+
+  useEffect(() => {
+    const check = async () => {
+      try {
+        const res = await axiosClient.get('/discounts');
+
+        if (res) {
+          // filter by type tier just to be sure
+          // check if user tierId match
+          const data = res.data.data;
+          const filterData = data.filter((e) => e.type === 'TIER');
+          const checkTier = filterData.filter((i) => i.id === user?.tier?.id)
+          console.log(checkTier)
+
+          // dispatch(saveUser(res.data.data.personalInfo))
         }
 
       } catch (error) {
@@ -60,7 +84,8 @@ const Cart = () => {
               result.data.data.isAbleToCheckout !== null) &&
               setIsAbleToCheckout(result.data.data.isAbleToCheckout);
 
-            setTotalPoint(result.data.data.totalPoints || 0);
+            setTotalPoint(result.data.data.subTotal || 0);
+            setDiscountedPoints(result.data.data.totalPoints || 0);
 
             Array.isArray(result.data.data.cartsSummaryErrors) &&
               setCartsSummaryErrors(result.data.data.cartsSummaryErrors);
@@ -81,10 +106,10 @@ const Cart = () => {
 
   useEffect(() => {
     if (user?.tier?.discountRate) {
-      const discountRate = user.tier.discountRate / 100
-      let discount = totalPoint - (totalPoint * discountRate)
-      setDiscountedPoints(discount)
-      console.log(discountedPoints)
+      const userDiscountRate = user.tier.discountRate / 100
+      setDiscountRate(userDiscountRate)
+      // setDiscountedPoints(discount)
+      // console.log(discountedPoints)
     }
   }, [totalPoint])
 
@@ -98,6 +123,7 @@ const Cart = () => {
 
   const handleConfirm = () => {
     setIsLoading(true);
+    setRedeem(false);
 
     axiosClient
       .post('/orders', {
@@ -108,9 +134,7 @@ const Cart = () => {
       .then((result) => {
         if (result?.data?.data) {
           console.log('result: ', result?.data?.data);
-
-          setRedeem(true);
-          // navigate('/cartSuccess');
+          navigate('/success')
         } else {
           console.error('result: ', result);
         }
@@ -171,7 +195,7 @@ const Cart = () => {
                   className="mt-1"
                 >
                   <div>
-                    <p style={{ fontSize: '20px', fontWeight: '300' }}>Subtotal: </p>
+                    <p style={{ fontSize: '20px', fontWeight: '300' }}>{t("Subtotal")}: </p>
                   </div>
                   <div>
                     <p style={{ fontSize: '20px' }}>
@@ -184,11 +208,11 @@ const Cart = () => {
                   className="mt-1"
                 >
                   <div>
-                    <p style={{ fontWeight: '300' }}> Discount (V{user?.tier?.name} -{user?.tier?.discountRate}%): </p>
+                    <p style={{ fontWeight: '300' }}> {t("Discount")} (V{user?.tier?.name} -{user?.tier?.discountRate}%): </p>
                   </div>
                   <div>
                     <p style={{ fontSize: '20px' }}>
-                      - {(totalPoint * .10)} {t('Points')}
+                      - {(totalPoint * discountRate)} {t('Points')}
                     </p>
                   </div>
                 </div>
@@ -228,7 +252,7 @@ const Cart = () => {
               <Button
                 disabled={!isAbleToCheckout}
                 className='landing-btn'
-                onClick={handleConfirm}
+                onClick={() => setRedeem(true)}
               >
                 {t("Checkout")}
               </Button>
@@ -275,10 +299,7 @@ const Cart = () => {
           <h2 className="mt-2">{t("Sure?")}</h2>
           <p className="mt-1 t-grey">{t('ConfirmRedeem')}</p>
           <Button onClick={() => setRedeem(false)} className="border-btn" style={{ width: '40%', borderRadius: '12px', fontWeight: '700' }}>{t("Cancel")}</Button>
-          <Button onClick={() => {
-            setRedeem(false)
-            navigate('/success')
-          }}
+          <Button onClick={handleConfirm}
             style={{ fontWeight: '700', width: '40%', borderRadius: '12px' }} className="ml-2 landing-btn">
             {t('Confirm')}
           </Button>

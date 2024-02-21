@@ -7,9 +7,9 @@ import selectedLanguageTick from '../assets/icons/Path 2.png'
 import BottomBar from '../components/BottomBar';
 import { useTranslation } from 'react-i18next';
 
-const Language = () => {
+const Language = ({ setLang, lang }) => {
   const { t } = useTranslation()
-  const [lang, setLang] = useState(localStorage.getItem('language') ? localStorage.getItem('language') : 'en');
+  // const [lang, setLang] = useState(localStorage.getItem('language') ? localStorage.getItem('language') : 'en');
   const navigate = useNavigate();
 
   const changeLang = (language) => {

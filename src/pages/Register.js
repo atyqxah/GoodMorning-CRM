@@ -75,7 +75,6 @@ const Register = () => {
       <img src={registerImg} className='mt-5 half-width fit-contain' alt="" />
       <p className='mt-3 '>{t('CompleteForm')}</p>
       <WhatsAppHotline />
-
       <Form onFinish={handleSubmit}>
         <Form.Item
           name='name'
@@ -101,7 +100,6 @@ const Register = () => {
           ]}
           className='mt-1 mb-2'>
           <DatePicker
-            // onChange={onChangeDate}
             placeholder={t('Date of Birth')}
             disabledDate={(current) => current.isAfter(moment())}
           />
@@ -141,7 +139,7 @@ const Register = () => {
         </Form.Item>
       </Form>
       <p>{t("HaveAccount")}<span className='t-orange' onClick={() => navigate('/login')}>{t("Login Here")}</span></p>
-      <SuccessModal success={success} setSuccess={setSuccess} message={'Your account has been successfully registered.'} />
+      <SuccessModal success={success} setSuccess={setSuccess} message={t('SuccessRegister')} />
       <UnsuccessModal unsuccess={unsuccess} setUnsuccess={setUnsuccess} />
     </div>
   )

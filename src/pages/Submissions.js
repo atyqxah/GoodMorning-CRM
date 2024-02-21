@@ -140,7 +140,7 @@ const Submissions = () => {
     } else if (activeTab === 'pointHistory') {
       return (
         <Select
-          defaultValue="Points Earned"
+          defaultValue={t("Points Earned")}
           style={{
             fontWeight: 600,
             width: '130px',
@@ -151,11 +151,11 @@ const Submissions = () => {
           options={[
             {
               value: 'earned',
-              label: 'Points Earned',
+              label: t('Points Earned'),
             },
             {
               value: 'spent',
-              label: 'Points Spent',
+              label: t('Points Spent'),
             },
 
           ]} />
@@ -260,7 +260,7 @@ const Submissions = () => {
                     </p> */}
                   </div>
                   <div className="text-info p-3 text-center">
-                    <p className="invoice-number font-weight-bold">{t('Points')} {transaction.operation === 'CREDIT' ? t('Earned') : 'Spent'}</p>
+                    <p className="invoice-number font-weight-bold">{transaction.operation === 'CREDIT' ? t('Points Earned') : t('Points Spent')}</p>
                     <h2 className="amount">{transaction.value} {t('pts')}</h2>
                   </div>
                 </div>
