@@ -55,13 +55,11 @@ const HuatLongLong = () => {
 
     useEffect(() => {
         if (receipts && receipts.length) {
-            console.log(receipts)
+            // console.log(receipts)
             const luckyDraw = receipts.filter((e) => e.getSubmissionInfo.receipts[0].status === 'APPROVED' && parseInt(e.getSubmissionInfo.receipts[0].amount) >= 80)
             setLuckyDrawEntry(luckyDraw.length)
         }
     }, [receipts])
-
-    console.log(receipts)
 
     return (
         <div className='pb-4 pos-rel' style={{ background: 'radial-gradient(58.86% 76.52% at 50% 50%, #D1382E 44%, #CF352D 45%, #C12027 64%, #B81424 82%, #B61023 100%)' }}>

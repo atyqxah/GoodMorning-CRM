@@ -64,7 +64,6 @@ const Upload = () => {
         );
         if (res) {
           const campaignRes = res.data.data.campaign
-          console.log('double points validity', res.data.data)
           setIsValid(res.data.data.isValid)
           setCampaignId(campaignRes.id)
           if (campaignRes.rewardId && campaignRes.rewardOptionIds && isValid) {
@@ -114,7 +113,6 @@ const Upload = () => {
             }
           },
         };
-        console.log(entryData)
         // Create entry
         const entryResponse = await axiosClient.post(
           `campaigns/entries`,
@@ -125,7 +123,6 @@ const Upload = () => {
         );
         if (entryResponse.data.id) {
           setLoading(false)
-          console.log(entryResponse.data)
           // Set upload success
           setSuccess(true);
         }

@@ -26,6 +26,7 @@ const Cart = () => {
   const localtoken = localStorage.getItem('user-token');
   const [discountRate, setDiscountRate] = useState(null)
   const [discountedPoints, setDiscountedPoints] = useState(0);
+  const [address, setAddress] = useState([])
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -38,6 +39,7 @@ const Cart = () => {
 
         if (res) {
           dispatch(saveUser(res.data.data.personalInfo))
+          setAddress(res.data.data.addressInfo)
         }
 
       } catch (error) {
@@ -58,8 +60,6 @@ const Cart = () => {
           const data = res.data.data;
           const filterData = data.filter((e) => e.type === 'TIER');
           const checkTier = filterData.filter((i) => i.id === user?.tier?.id)
-          console.log(checkTier)
-
           // dispatch(saveUser(res.data.data.personalInfo))
         }
 
@@ -76,7 +76,6 @@ const Cart = () => {
         .get('/carts/summary')
         .then((result) => {
           if (result?.data?.data) {
-            console.log(result.data.data)
             Array.isArray(result.data.data.cartItems) &&
               setUserCart(result.data.data.cartItems);
 
@@ -123,17 +122,30 @@ const Cart = () => {
 
   const handleConfirm = () => {
     setIsLoading(true);
-    setRedeem(false);
+    setRedeem(false)
 
+    if (!address.length) {
+      navigate('/add/address', {
+        state: {
+          currency: 'WALLET',
+          total: !discountedPoints ? totalPoint : discountedPoints,
+          type: 'WALLET_SHOP',
+          item: 'PRODUCT'
+        }
+      })
+      return;
+    }
+
+    const add = address.map(function (e) { return e }).sort().reverse()[0]
     axiosClient
       .post('/orders', {
         currency: 'WALLET',
         total: !discountedPoints ? totalPoint : discountedPoints,
         type: 'WALLET_SHOP',
+        ...(add.id && { addressId: add.id }),
       })
       .then((result) => {
         if (result?.data?.data) {
-          console.log('result: ', result?.data?.data);
           navigate('/success')
         } else {
           console.error('result: ', result);

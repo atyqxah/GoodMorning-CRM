@@ -27,7 +27,6 @@ const UpdateAddress = () => {
 
   useEffect(() => {
     if (location.state) {
-      console.log(location.state)
       form.setFieldsValue({
         name: location.state?.name,
         phone: location.state?.phone,
@@ -35,9 +34,7 @@ const UpdateAddress = () => {
         line2: location.state?.line2,
         city: location.state?.city,
         postcode: location.state?.postcode,
-        // console.log(dob)
       })
-      console.log(location.state.dob)
     }
 
   }, [location.state]);

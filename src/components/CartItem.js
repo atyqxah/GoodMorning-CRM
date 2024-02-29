@@ -76,8 +76,6 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
     });
   };
 
-  console.log(forceRenderKey)
-
   return (
     <div>
       <div
@@ -108,7 +106,7 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
           >
             <Checkbox
               onChange={(e) => {
-                console.log(_cartItem.isSelected)
+                // console.log(_cartItem.isSelected)
                 // setForceRenderKey(forceRenderKey + 1);
                 updateCart({
                   cartId: _cartItem.id,
@@ -193,12 +191,12 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
             }}
             className="mr-2"
           >
-            {/* <button
+            <button
               onClick={() => handleDecrement(_cartItem)}
               className="adjust-quantity-btn"
             >
               -
-            </button> */}
+            </button>
 
             <input
               disabled
@@ -213,12 +211,12 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
                 fontSize: '16px',
               }}
             />
-            {/* <button
+            <button
               onClick={() => handleIncrement(_cartItem)}
               className="adjust-quantity-btn"
             >
               +
-            </button> */}
+            </button>
           </div>
         </div>
 

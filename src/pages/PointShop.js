@@ -127,7 +127,6 @@ const PointShop = () => {
       .then((res) => res.data)
       .then(({ data }) => {
         if (data) {
-          console.log(data)
           if (data?.shopItems) { setShopItems(data?.shopItems) };
           if (data?.categories) { setCategories(data?.categories) };
 

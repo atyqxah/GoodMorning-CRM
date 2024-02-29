@@ -63,8 +63,6 @@ const Submissions = () => {
     checkPointsHistory();
   }, []);
 
-  console.log(pointHistory)
-
   useEffect(() => {
     const filterEarned = pointHistory.length && pointHistory.filter((e) => e.operation === 'CREDIT')
     setFilteredPointHistory(filterEarned)

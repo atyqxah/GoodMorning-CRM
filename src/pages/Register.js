@@ -35,7 +35,6 @@ const Register = () => {
 
   const handleSubmit = async (values) => {
     setLoading(true);
-    console.log(values)
     try {
       const register = {
         name: values.name,

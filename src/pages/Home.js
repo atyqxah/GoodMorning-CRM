@@ -61,7 +61,6 @@ const Home = () => {
       // console.log(date.getMonth());
       return date.getMonth() === value
     });
-    console.log(allApproved)
     setReceipts(monthApproved)
   }
 
@@ -76,7 +75,6 @@ const Home = () => {
 
         if (res) {
           dispatch(saveUser(res.data.data.personalInfo))
-          console.log(res.data.data)
 
           // console.log(res.data)
         }

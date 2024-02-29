@@ -26,7 +26,7 @@ const BottomBar = ({ page }) => {
       setActivePage('history')
       navigate('/history')
     } else if (page === 'profile' || page === 'tiers' || page === 'addAddress') {
-      console.log('hello')
+      // console.log('hello')
       setActivePage('profile')
       navigate('/profile')
     }

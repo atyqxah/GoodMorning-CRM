@@ -5,12 +5,13 @@ import BottomBar from "../components/BottomBar";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import axiosClient from "../utils/axiosClient";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import SuccessModal from '../components/SuccessModal'
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 
 const AddAddress = () => {
+  const location = useLocation()
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [form] = Form.useForm();
@@ -29,7 +30,21 @@ const AddAddress = () => {
         newAddr: values,
       });
       if (res) {
-        setSuccess(true);
+        // console.log(res.data)
+        if (location.state.item === 'PRODUCT') {
+          const buyItem = axiosClient
+            .post('/orders', {
+              currency: 'WALLET',
+              total: location?.state?.total,
+              type: 'WALLET_SHOP',
+              addressId: res.data.createAddr.id
+            })
+          if (buyItem) {
+            navigate('/success')
+          }
+        } else {
+          setSuccess(true);
+        }
       }
     } catch (e) {
       console.log('error', e);
@@ -110,22 +125,6 @@ const AddAddress = () => {
               // onChange={isName}
               />
             </Form.Item>
-            {/* {errorName ? (
-              <>
-                {' '}
-                <div
-                  style={{
-                    color: 'red',
-                    marginTop: '-5%',
-                    textAlign: 'left',
-                  }}
-                >
-                  {errorName}
-                </div>
-                <br />
-              </>
-            ) : null} */}
-
             <Form.Item
               name="number"
               label={
@@ -149,22 +148,6 @@ const AddAddress = () => {
               // onChange={isNumber}
               />
             </Form.Item>
-            {/* {errorNumber ? (
-              <>
-                {' '}
-                <div
-                  style={{
-                    color: 'red',
-                    marginTop: '-5%',
-                    textAlign: 'left',
-                  }}
-                >
-                  {errorNumber}
-                </div>
-                <br />
-              </>
-            ) : null} */}
-
             <Form.Item
               name="line1"
               label={
@@ -254,16 +237,6 @@ const AddAddress = () => {
                 />
               </Form.Item>
             </div>
-            {/* {errorCity ? (
-              <div style={{ color: 'red', textAlign: 'left' }}>
-                {errorCity}
-              </div>
-            ) : null}
-            {errorPostcode ? (
-              <div style={{ color: 'red', textAlign: 'left' }}>
-                {errorPostcode}
-              </div>
-            ) : null} */}
           </div>
           <Button
             disabled={disabled}

@@ -22,11 +22,10 @@ const TierCard = () => {
 
         if (res) {
           dispatch(saveUser(res.data.data.personalInfo))
-          console.log(res.data)
         }
 
       } catch (error) {
-        console.log(error)
+        console.error(error)
         setError(error.response.data.error);
       }
     };

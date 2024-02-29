@@ -48,7 +48,6 @@ const Login = () => {
           referralCode: urlParams.get('referralCode') ? urlParams.get('referralCode') : null
           // storeId,
         };
-        console.log(res.data)
         localStorage.setItem('user-token', res.data.token);
         navigate('/verify', { state: data })
       }

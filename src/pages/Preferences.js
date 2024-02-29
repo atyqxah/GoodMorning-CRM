@@ -70,7 +70,6 @@ const Preferences = () => {
         });
 
         if (res) {
-          console.log(res.data.updatedUser)
           dispatch(saveUser(res.data.updatedUser))
           // setLoading(true)
           // setSuccess(true);
