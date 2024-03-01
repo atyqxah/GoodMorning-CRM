@@ -5,8 +5,10 @@ import historyIcon from '../assets/icons/g2037.png'
 import profileIcon from '../assets/icons/g362.png'
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 const BottomBar = ({ page }) => {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const [activePage, setActivePage] = useState(page ? page : '');
 
@@ -24,7 +26,7 @@ const BottomBar = ({ page }) => {
       setActivePage('history')
       navigate('/history')
     } else if (page === 'profile' || page === 'tiers' || page === 'addAddress') {
-      console.log('hello')
+      // console.log('hello')
       setActivePage('profile')
       navigate('/profile')
     }
@@ -37,31 +39,31 @@ const BottomBar = ({ page }) => {
           <div className={`cursor-pointer ${activePage === 'home' ? 'orange-bubble-nav' : null}`} onClick={() => navClick('home')}>
             <img src={homeIcon} alt="" />
           </div>
-          <p>Home</p>
+          <p>{t('Home')}</p>
         </div>
         <div className='center-grid'>
           <div className={`cursor-pointer ${activePage === 'pointShop' ? 'orange-bubble-nav' : null}`} onClick={() => navClick('pointShop')}>
             <img src={rewardsIcon} alt="" />
           </div>
-          <p>Rewards</p>
+          <p>{t('Rewards')}</p>
         </div>
         <div className='center-grid'>
           <div className={`cursor-pointer ${activePage === 'upload' ? 'orange-bubble-nav' : null}`} onClick={() => navClick('upload')}>
             <img src={uploadIcon} alt="" />
           </div>
-          <p>Upload Receipt</p>
+          <p>{t('Upload Receipt')}</p>
         </div>
         <div className='center-grid'>
           <div className={`cursor-pointer ${activePage === 'history' ? 'orange-bubble-nav' : null}`} onClick={() => navClick('history')}>
             <img src={historyIcon} alt="" />
           </div>
-          <p>History</p>
+          <p>{t('History')}</p>
         </div>
         <div className='center-grid'>
           <div className={`cursor-pointer ${activePage === 'profile' ? 'orange-bubble-nav' : null}`} onClick={() => navClick('profile')}>
             <img src={profileIcon} alt="" />
           </div>
-          <p>Profile</p>
+          <p>{t('Profile')}</p>
         </div>
       </div >
     </div>

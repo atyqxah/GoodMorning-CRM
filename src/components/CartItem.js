@@ -3,9 +3,11 @@ import { message, Checkbox } from 'antd';
 import React, { useState } from 'react';
 import axiosClient from '../utils/axiosClient';
 import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKey, forceRenderKey }) => {
   const location = useLocation()
+  const { t } = useTranslation()
 
   const updateCart = (_params) => {
     setIsLoading(true);
@@ -74,8 +76,6 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
     });
   };
 
-  console.log(forceRenderKey)
-
   return (
     <div>
       <div
@@ -106,7 +106,7 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
           >
             <Checkbox
               onChange={(e) => {
-                console.log(_cartItem.isSelected)
+                // console.log(_cartItem.isSelected)
                 // setForceRenderKey(forceRenderKey + 1);
                 updateCart({
                   cartId: _cartItem.id,
@@ -166,7 +166,7 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
                 <b style={{ fontSize: '18px' }}>
                   {_cartItem?.shopItem?.priceValue}
                 </b>{' '}
-                pts
+                {t('pts')}
               </p>
               {_cartItem?.cartError && (
                 <p style={{ color: 'red' }}>{_cartItem?.cartError}</p>
@@ -191,12 +191,12 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
             }}
             className="mr-2"
           >
-            {/* <button
+            <button
               onClick={() => handleDecrement(_cartItem)}
               className="adjust-quantity-btn"
             >
               -
-            </button> */}
+            </button>
 
             <input
               disabled
@@ -211,12 +211,12 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
                 fontSize: '16px',
               }}
             />
-            {/* <button
+            <button
               onClick={() => handleIncrement(_cartItem)}
               className="adjust-quantity-btn"
             >
               +
-            </button> */}
+            </button>
           </div>
         </div>
 

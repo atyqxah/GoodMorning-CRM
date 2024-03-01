@@ -6,8 +6,14 @@ import React, { useEffect, useState } from 'react';
 import axiosClient from '../utils/axiosClient';
 import CartItem from '../components/CartItem';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux';
+import { saveUser } from '../redux/slices/userSlice';
 
 const Cart = () => {
+  const dispatch = useDispatch()
+  const { t } = useTranslation();
+  const { user } = useSelector((state) => state.user)
   const navigate = useNavigate();
   const [redeem, setRedeem] = useState(false);
   const [userCart, setUserCart] = useState([]);
@@ -18,9 +24,50 @@ const Cart = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [forceRenderKey, setForceRenderKey] = useState(0);
   const localtoken = localStorage.getItem('user-token');
+  const [discountRate, setDiscountRate] = useState(null)
+  const [discountedPoints, setDiscountedPoints] = useState(0);
+  const [address, setAddress] = useState([])
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
+  }, [])
+
+  useEffect(() => {
+    const check = async () => {
+      try {
+        const res = await axiosClient.get('/users/details');
+
+        if (res) {
+          dispatch(saveUser(res.data.data.personalInfo))
+          setAddress(res.data.data.addressInfo)
+        }
+
+      } catch (error) {
+        message.error(error.message);
+      }
+    };
+    check()
+  }, [])
+
+  useEffect(() => {
+    const check = async () => {
+      try {
+        const res = await axiosClient.get('/discounts');
+
+        if (res) {
+          // filter by type tier just to be sure
+          // check if user tierId match
+          const data = res.data.data;
+          const filterData = data.filter((e) => e.type === 'TIER');
+          const checkTier = filterData.filter((i) => i.id === user?.tier?.id)
+          // dispatch(saveUser(res.data.data.personalInfo))
+        }
+
+      } catch (error) {
+        message.error(error.message);
+      }
+    };
+    check()
   }, [])
 
   useEffect(() => {
@@ -36,7 +83,8 @@ const Cart = () => {
               result.data.data.isAbleToCheckout !== null) &&
               setIsAbleToCheckout(result.data.data.isAbleToCheckout);
 
-            setTotalPoint(result.data.data.totalPoints || 0);
+            setTotalPoint(result.data.data.subTotal || 0);
+            setDiscountedPoints(result.data.data.totalPoints || 0);
 
             Array.isArray(result.data.data.cartsSummaryErrors) &&
               setCartsSummaryErrors(result.data.data.cartsSummaryErrors);
@@ -53,7 +101,16 @@ const Cart = () => {
         });
     };
     fetchuserCartSummary()
-  }, [forceRenderKey])
+  }, [forceRenderKey, discountedPoints])
+
+  useEffect(() => {
+    if (user?.tier?.discountRate) {
+      const userDiscountRate = user.tier.discountRate / 100
+      setDiscountRate(userDiscountRate)
+      // setDiscountedPoints(discount)
+      // console.log(discountedPoints)
+    }
+  }, [totalPoint])
 
   const productCarts = userCart.filter(
     (_cart) => _cart?.shopItem?.reward?.type === 'PRODUCT'
@@ -65,19 +122,31 @@ const Cart = () => {
 
   const handleConfirm = () => {
     setIsLoading(true);
+    setRedeem(false)
 
+    if (!address.length) {
+      navigate('/add/address', {
+        state: {
+          currency: 'WALLET',
+          total: !discountedPoints ? totalPoint : discountedPoints,
+          type: 'WALLET_SHOP',
+          item: 'PRODUCT'
+        }
+      })
+      return;
+    }
+
+    const add = address.map(function (e) { return e }).sort().reverse()[0]
     axiosClient
       .post('/orders', {
         currency: 'WALLET',
-        total: totalPoint,
+        total: !discountedPoints ? totalPoint : discountedPoints,
         type: 'WALLET_SHOP',
+        ...(add.id && { addressId: add.id }),
       })
       .then((result) => {
         if (result?.data?.data) {
-          console.log('result: ', result?.data?.data);
-
-          setRedeem(true);
-          // navigate('/cartSuccess');
+          navigate('/success')
         } else {
           console.error('result: ', result);
         }
@@ -95,7 +164,7 @@ const Cart = () => {
     <div id="cart-page" className='px-3'>
       <div className="d-flex mt-5" style={{ alignItems: 'center' }}>
         <img style={{ marginRight: 'auto' }} onClick={() => navigate(-1)} src={backArrow} className="fit-contain" alt="" />
-        <h2 style={{ marginRight: 'auto' }} className="bauhaus">Cart</h2>
+        <h2 style={{ marginRight: 'auto' }} className="bauhaus">{t('Cart')}</h2>
       </div>
       <WhatsAppHotline />
 
@@ -116,21 +185,63 @@ const Cart = () => {
             </div>
 
             {/* TOTAL AND POINT */}
-            <div>
-              <div
-                style={{ display: 'flex', justifyContent: 'space-between' }}
-                className="mt-3"
-              >
-                <div>
-                  <p style={{ fontSize: '20px', fontWeight: '300' }}>Total: </p>
+            {user?.tier?.id === 'e135f310-4e24-4b50-9d1a-eae2a1327bd2' ?
+              <div>
+                <div
+                  style={{ display: 'flex', justifyContent: 'space-between' }}
+                  className="mt-3"
+                >
+                  <div>
+                    <p style={{ fontSize: '20px', fontWeight: '300' }}>{t('Total')}: </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: '20px', fontWeight: '700' }}>
+                      {totalPoint} {t('Points')}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p style={{ fontSize: '20px', fontWeight: '700' }}>
-                    {totalPoint} Points
-                  </p>
+              </div> :
+              <div>
+                <div
+                  style={{ display: 'flex', justifyContent: 'space-between' }}
+                  className="mt-1"
+                >
+                  <div>
+                    <p style={{ fontSize: '20px', fontWeight: '300' }}>{t("Subtotal")}: </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: '20px' }}>
+                      {totalPoint} {t('Points')}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </div>
+                <div
+                  style={{ display: 'flex', justifyContent: 'space-between' }}
+                  className="mt-1"
+                >
+                  <div>
+                    <p style={{ fontWeight: '300' }}> {t("Discount")} (V{user?.tier?.name} -{user?.tier?.discountRate}%): </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: '20px' }}>
+                      - {(totalPoint * discountRate)} {t('Points')}
+                    </p>
+                  </div>
+                </div>
+                <div
+                  style={{ display: 'flex', justifyContent: 'space-between' }}
+                  className="mt-1"
+                >
+                  <div>
+                    <p style={{ fontWeight: '300', fontSize: '20px' }}>{t('Total')}: </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: '20px', fontWeight: 700 }}>
+                      {discountedPoints} {t('Points')}
+                    </p>
+                  </div>
+                </div>
+              </div>}
 
             {/* SHOW CARTS ERROR IF ANY */}
             {cartsSummaryErrors.length > 0 &&
@@ -153,20 +264,19 @@ const Cart = () => {
               <Button
                 disabled={!isAbleToCheckout}
                 className='landing-btn'
-                onClick={handleConfirm}
+                onClick={() => setRedeem(true)}
               >
-                Proceed to Checkout
+                {t("Checkout")}
               </Button>
             </div>
           </>
         ) : (
           <div style={{ paddingTop: '120px' }}>
             <h1 className="t-orange text-center mt-2" style={{ fontSize: '25px' }}>
-              Your Cart is Currently Empty
+              {t('Your Cart is Currently Empty')}
             </h1>
             <p className="text-center mt-2 ml-3 mr-3 fontSize-16">
-              Before proceeding to the checkout page, ensure you have added
-              eveything you need in this cart.
+              {t('BeforeProceed')}
             </p>
             <div
               className="mt-5"
@@ -183,7 +293,7 @@ const Cart = () => {
                 }}
                 onClick={() => navigate('/pointshop')}
               >
-                Return to Point Shop
+                {t("Return to Point Shop")}
               </Button>
             </div>
           </div>
@@ -198,15 +308,12 @@ const Cart = () => {
         onCancel={() => setRedeem(false)}
       >
         <div className="align-center">
-          <h2 className="mt-2">Are you sure?</h2>
-          <p className="mt-1 t-grey">Are you sure you want to redeem this reward? Your points will be deducted once details confirmation are done. </p>
-          <Button onClick={() => setRedeem(false)} className="border-btn" style={{ width: '40%', borderRadius: '12px', fontWeight: '700' }}>Cancel</Button>
-          <Button onClick={() => {
-            setRedeem(false)
-            navigate('/success')
-          }}
+          <h2 className="mt-2">{t("Sure?")}</h2>
+          <p className="mt-1 t-grey">{t('ConfirmRedeem')}</p>
+          <Button onClick={() => setRedeem(false)} className="border-btn" style={{ width: '40%', borderRadius: '12px', fontWeight: '700' }}>{t("Cancel")}</Button>
+          <Button onClick={handleConfirm}
             style={{ fontWeight: '700', width: '40%', borderRadius: '12px' }} className="ml-2 landing-btn">
-            Confirm
+            {t('Confirm')}
           </Button>
         </div>
       </Modal>

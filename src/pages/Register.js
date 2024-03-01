@@ -9,7 +9,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import tnc from '../assets/GoodMorning CRM_ Terms & Conditions _ V2_24012024 (Approved).pdf';
 import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
 import WhatsAppHotline from "../components/HotlineButton";
-
+import moment from 'moment';
+import { useTranslation } from 'react-i18next';
 
 const Register = () => {
   const location = useLocation()
@@ -20,8 +21,7 @@ const Register = () => {
   const [unsuccess, setUnsuccess] = useState(false);
   const [error, setError] = useState('');
   const [inputFilled, setInputFilled] = useState(false);
-  const [dateFilled, setDateFilled] = useState(false);
-  const [date, setDate] = useState('')
+  const { t } = useTranslation()
 
   const validator = async (rule, value) => {
     const { result, message } = checkInputFormat({ [rule.field]: value });
@@ -35,22 +35,29 @@ const Register = () => {
 
   const handleSubmit = async (values) => {
     setLoading(true);
-    console.log(values)
     try {
-      const dateFormat = new Date(date)
       const register = {
         name: values.name,
-        dob: dateFormat,
         phone: location.state?.phone,
         email: values.email,
         companyId: process.env.REACT_APP_COMPANY_ID,
-        otp: location.state?.otp
-        // storeId: storeId ? storeId : null,
+        otp: location.state?.otp,
+        referralCode: location.state?.referralCode
       };
 
       const res = await axiosClient.post('/auth/register-otp', register);
       if (res) {
         localStorage.setItem('user-token', res.data.token);
+        const profileUpdate = {
+          name: values.name,
+          email: values.email,
+          phone: location.state?.phone,
+          dob: values.dob,
+        }
+        await axiosClient.post('/profile/update', {
+          values: profileUpdate,
+          configNoti: null,
+        })
         setSuccess(true)
       }
     } catch (err) {
@@ -61,18 +68,12 @@ const Register = () => {
     }
   };
 
-  const onChangeDate = (date, dateString) => {
-    console.log(date)
-    setDate(dateString);
-  };
-
   return (
     <div id='register-page' className='px-2'>
-      <h3 className='bauhaus mt-5'>Registration</h3>
+      <h3 className='bauhaus mt-5'>{t('Registration')}</h3>
       <img src={registerImg} className='mt-5 half-width fit-contain' alt="" />
-      <p className='mt-3 '>Please complete the form to proceed</p>
+      <p className='mt-3 '>{t('CompleteForm')}</p>
       <WhatsAppHotline />
-
       <Form onFinish={handleSubmit}>
         <Form.Item
           name='name'
@@ -84,7 +85,7 @@ const Register = () => {
             }
           ]}
           className='mt-2 mb-2'>
-          <Input onChange={() => setInputFilled(true)} placeholder='Full Name' type="text" style={{ border: '2px solid grey' }} className='py-1' required />
+          <Input onChange={() => setInputFilled(true)} placeholder={t('Full Name')} type="text" style={{ border: '2px solid grey' }} className='py-1' required />
           {!inputFilled ? <span className="placeholder"></span>
             : null}
         </Form.Item>
@@ -98,11 +99,9 @@ const Register = () => {
           ]}
           className='mt-1 mb-2'>
           <DatePicker
-            onChange={onChangeDate}
-            placeholder='Date of Birth'
+            placeholder={t('Date of Birth')}
+            disabledDate={(current) => current.isAfter(moment())}
           />
-          {/* {!dateFilled ? <span className="placeholder-date"></span> */}
-          {/* : null} */}
         </Form.Item>
         <Form.Item
           name='email'
@@ -112,7 +111,7 @@ const Register = () => {
           className='mt-1'>
           <Input
             className='py-1'
-            placeholder='Email'
+            placeholder={t('Email')}
             style={{ width: '100%', border: '2px solid grey' }}
           />
         </Form.Item>
@@ -120,8 +119,8 @@ const Register = () => {
           <Checkbox
             required
           />
-          <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">I agree to the GoodMorning Global’s <a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">Terms and Conditions</a>
-            {" "}and the <a href={pdpa} className="t-orange t-underline" target="_blank" rel="noreferrer">Privacy Policy</a>.
+          <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">{t("I Agree")}<a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">{t('Terms & Conditions')}</a>
+            {" "}{t("and the")} <a href={pdpa} className="t-orange t-underline" target="_blank" rel="noreferrer">{t('Privacy Policy')}</a>.
 
           </p>
         </div>
@@ -129,17 +128,17 @@ const Register = () => {
           <Checkbox
             required
           />
-          <span style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">I authorize GoodMorning Global to share my personal data* with selected third parties to provide value-added services as a G-Connect member.
+          <span style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">{t("I Authorize")}
           </span>
         </div>
         <Form.Item>
           <Button htmlType='submit' loading={loading} disabled={disabled} style={{ width: '100%' }} className='mt-5 landing-btn'>
-            Submit
+            {t("Submit")}
           </Button>
         </Form.Item>
       </Form>
-      <p>Already have an account? <span className='t-orange' onClick={() => navigate('/login')}>Login Here</span></p>
-      <SuccessModal success={success} setSuccess={setSuccess} message={'Your account has been successfully registered.'} />
+      <p>{t("HaveAccount")}<span className='t-orange' onClick={() => navigate('/login')}>{t("Login Here")}</span></p>
+      <SuccessModal success={success} setSuccess={setSuccess} message={t('SuccessRegister')} />
       <UnsuccessModal unsuccess={unsuccess} setUnsuccess={setUnsuccess} />
     </div>
   )

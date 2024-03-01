@@ -8,8 +8,10 @@ import backArrow from '../assets/icons/Combined Shape(1).png'
 import clipboard from '../assets/icons/copy.png';
 import successIcon from '../assets/icons/Frame 22442.png';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from 'react-i18next';
 
 const RedeemDetails = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate();
   const location = useLocation();
   const [copyModal, setCopyModal] = useState(false)
@@ -60,7 +62,7 @@ const RedeemDetails = () => {
                 }}
               // onClick={() => handleToggleType('Product')}
               >
-                Expires On
+                {t("Expires On")}
               </p>
               <p style={{ marginLeft: '8px' }}>March 23</p>
             </div>
@@ -95,8 +97,8 @@ const RedeemDetails = () => {
           </div>
           {/* {type === 'Product' && ( */}
           <div>
-            <h4 className='mt-2 t-grey align-left'>How to Redeem Your Touch 'n Go Reload PIN?</h4>
-            <ol
+            <h4 className='mt-2 t-grey align-left'>{t("How to Redeem Your Touch 'n Go Reload PIN ?")}</h4>
+            < ol
               className='t-grey mt-1 px-2 small-t'
               style={{
                 color: '#424242',
@@ -107,17 +109,17 @@ const RedeemDetails = () => {
             >
 
               <li className="my-1">
-                Click on ‘TNG eWallet Reload PIN' below of the page
-                <li className="my-1">Click ‘Reload’</li>
+                {t('Click on "TNG eWallet Reload PIN" below of the page')}
+                <li className="my-1">{t('Click "Reload"')}</li>
                 <li className="my-1">
-                  Click ‘eWallet Balance’</li>
+                  {t('Click "eWallet Balance"')}</li>
                 <li className="my-1">
-                  Open the Touch 'n Go eWallet Reload PIN App</li>
-                <li className="my-1">Key in the TNG eWallet Reload PIN and click ‘Reload Now’</li>
-                <li className="my-1">Successfully redeem Touch 'n Go eWallet voucher</li>
+                  {t("Open the Touch 'n Go eWallet Reload PIN App")}</li>
+                <li className="my-1">{t('Key in the TNG eWallet Reload PIN and click "Reload Now"')}</li>
+                <li className="my-1">{t("Successfully redeem Touch 'n Go eWallet voucher")}</li>
               </li>
             </ol>
-            <h4 className='t-grey mt-1 align-left'>Terms and Conditions</h4>
+            <h4 className='t-grey mt-1 align-left'>{t("Terms and Conditions")}</h4>
             <ul
               className='t-grey px-2 small-t'
               style={{
@@ -129,17 +131,17 @@ const RedeemDetails = () => {
               }}
             >
               <li className="my-1">
-                Only ONE (1) Reload PIN Reward can be used per reload.
+                {t("Only ONE (1) Reload PIN Reward can be used per reload.")}
               </li>
-              <li className="my-1">To utilize the Reload Pin, log in on the microsite. At ‘Rewards’, tap on the ‘View Now’ button under your rewards. Then, tap on the copy icon next to the Voucher Code of the respective rewards and follow the steps provided.</li>
+              <li className="my-1">{t('To utilize the Reload Pin, log in on the microsite. At "Rewards", tap on the "View Now" button under your rewards. Then, tap on the copy icon next to the Voucher Code of the respective rewards and follow the steps provided.')}</li>
               <li className="my-1">
-                Used Reload Pin Reward are non-reversible. Once used, the amount is not exchangeable nor refundable for credits, cash or such replacement in part or in full.
-              </li>
-              <li className="my-1">
-                TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign.
+                {t("Used Reload Pin Reward are non-reversible. Once used, the amount is not exchangeable nor refundable for credits, cash or such replacement in part or in full.")}
               </li>
               <li className="my-1">
-                Reload Pin will be expired on <span className="t-red">31 May 2023.</span>
+                {t("TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign.")}
+              </li>
+              <li className="my-1">
+                {t('Reload Pin will be expired on')}<span className="t-red">31 {t('May')} 2023.</span>
               </li>
             </ul>
           </div>
@@ -147,7 +149,7 @@ const RedeemDetails = () => {
         {copyModal ?
           <div className="copied">
             <img src={successIcon} style={{ width: '30%' }} className="d-block m-auto mb-1" alt="" />
-            <p className="align-center t-white font-weight-bold">Copied to clipboard</p>
+            <p className="align-center t-white font-weight-bold">{t('copied')}</p>
           </div> : null}
       </div>
       <BottomBar page={'pointShop'} />

@@ -9,8 +9,11 @@ import backArrow from '../assets/icons/Combined Shape(1).png'
 import axiosClient from '../utils/axiosClient';
 import pickupAvailable from '../assets/Screenshot 2024-01-27 232447.png';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 const RewardInfo = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const [showMsg, setShowMsg] = useState(false);
@@ -44,7 +47,6 @@ const RewardInfo = () => {
         console.error('handleAddToCart: ', err);
         message.error(err?.message || 'Error occur on add to cart.');
       }).finally(() => setIsAddingToCart(false))
-
   };
 
   return (
@@ -89,7 +91,7 @@ const RewardInfo = () => {
                 className="fontSize-16"
               // onClick={() => handleToggleType('Product')}
               >
-                Product Information
+                {t('ProductInfo')}
               </p>
             </div>
             {product ? null :
@@ -98,7 +100,7 @@ const RewardInfo = () => {
                 className="montserrat t-lgrey"
                 onClick={() => setTncPopup(true)}
               >
-                T&C
+                {t('T&C')}
               </p>
             }
           </div>
@@ -117,19 +119,14 @@ const RewardInfo = () => {
                 }}
               >
                 <li className="my-1">
-                  Go to your shopping cart and select your purchases to "Check
-                  Out".
+                  {t('Go to your shopping cart and select your purchases to "Check Out".')}
                 </li>
-                <li className="my-1">At the Checkout page.</li>
+                <li className="my-1">{t('At the Checkout page.')}</li>
                 <li className="my-1">
-                  Enter your promotion code on the Gift Card in the "Enter
-                  Voucher Code" field and tap on the "Apply" button to redeem
-                  your Gift Card.
+                  {t('Enter your promotion code on the Gift Card in the "Enter Voucher Code" field and tap on the "Apply" button to redeem your Gift Card.')}
                 </li>
                 <li className="my-1">
-                  Once applied, continue to check out by tapping on the "Proceed
-                  to Checkout" button for the website or "Place Order" button
-                  for the app to continue the payment and complete the purchase.
+                  {t('Once applied, continue to check out by tapping on the "Proceed to Checkout" button for the website or "Place Order" button to continue the payment and complete the purchase.')}
                 </li>
               </ol>
             </div>
@@ -158,12 +155,16 @@ const RewardInfo = () => {
                 fontSize: '24px',
               }}
             >
-              pts
+              {t('pts')}
             </span>
           </div>
           {product ? <div className="mr-2 mt-1">
             <Button
-              disabled={true}
+              onClick={() => {
+                setIsAddingToCart(true);
+                handleAddToCart();
+              }}
+              // disabled={true}
               style={{
                 height: '40px',
                 backgroundColor: 'white',
@@ -171,9 +172,10 @@ const RewardInfo = () => {
                 borderRadius: '5px',
                 fontWeight: '600',
               }}
-              className="align-center cart-btn"
+              className="align-center t-orange cart-btn"
             >
-              Coming Soon
+              Redeem
+              {/* {t('Coming Soon')} */}
             </Button>
           </div> :
             <div className="mr-2 mt-1">
@@ -192,7 +194,7 @@ const RewardInfo = () => {
                   handleAddToCart();
                 }}
               >
-                Add To Cart
+                {t('Add To Cart')}
               </Button>
             </div>}
         </div>
@@ -223,7 +225,7 @@ const RewardInfo = () => {
         onCancel={() => setTncPopup(false)}
       >
         <div>
-          <h4 className='t-grey mt-1 align-left'>Terms and Conditions</h4>
+          <h4 className='t-grey mt-1 align-left'>{t('Terms and Conditions')}</h4>
           <ul
             className='t-grey px-2 small-t'
             style={{
@@ -235,17 +237,17 @@ const RewardInfo = () => {
             }}
           >
             <li className="my-1">
-              Only ONE (1) Reload PIN Reward can be used per reload.
+              {t('Only ONE (1) Reload PIN Reward can be used per reload')}.
             </li>
-            <li className="my-1">To utilize the Reload Pin, log in on the microsite. At ‘Rewards’, tap on the ‘View Now’ button under your rewards. Then, tap on the copy icon next to the Voucher Code of the respective rewards and follow the steps provided.</li>
+            <li className="my-1">{t('To utilize the Reload Pin, log in on the microsite. At "Rewards", tap on the "View Now" button under your rewards. Then, tap on the copy icon next to the Voucher Code of the respective rewards and follow the steps provided')}.</li>
             <li className="my-1">
-              Used Reload Pin Reward are non-reversible. Once used, the amount is not exchangeable nor refundable for credits, cash or such replacement in part or in full.
-            </li>
-            <li className="my-1">
-              TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign.
+              {t('Used Reload Pin Reward are non-reversible. Once used, the amount is not exchangeable nor refundable for credits, cash or such replacement in part or in full.')}
             </li>
             <li className="my-1">
-              Reload Pin will be expired on <span className="t-red">31 May 2023.</span>
+              {t('TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign.')}
+            </li>
+            <li className="my-1">
+              {t('Reload Pin will be expired on')} <span className="t-red">31 May 2023.</span>
             </li>
           </ul>
         </div>      </Modal>

@@ -7,8 +7,10 @@ import { saveUser } from '../redux/slices/userSlice';
 import { useEffect, useState } from 'react';
 import cardGold from '../assets/icons/Layer_1(7).png';
 import cardClassic from '../assets/icons/Layer_1(5).png';
+import { useTranslation } from 'react-i18next';
 
 const TierCard = () => {
+  const { t } = useTranslation()
   const dispatch = useDispatch()
   const { user } = useSelector((state) => state.user);
   const [error, setError] = useState('')
@@ -20,11 +22,10 @@ const TierCard = () => {
 
         if (res) {
           dispatch(saveUser(res.data.data.personalInfo))
-          console.log(res.data)
         }
 
       } catch (error) {
-        console.log(error)
+        console.error(error)
         setError(error.response.data.error);
       }
     };
@@ -60,7 +61,7 @@ const TierCard = () => {
         </div>
         <div className="line"></div>
         <div>
-          <p className="align-left t-grey">Points</p>
+          <p className="align-left t-grey">{t('Points')}</p>
           <h1 className='mr-1 bauhaus'>{user?.totalUnitsBalance}</h1>
         </div>
       </div>

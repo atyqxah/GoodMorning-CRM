@@ -12,10 +12,12 @@ import tnc from '../assets/GoodMorning CRM_ Terms & Conditions _ V2_24012024 (Ap
 import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
 import WhatsAppHotline from "../components/HotlineButton";
 import axiosClient from "../utils/axiosClient";
+import { useTranslation } from "react-i18next";
 
 const { Panel } = Collapse;
 
 const HelpCenter = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate()
   const [tab, setTab] = useState('faq');
   const localtoken = localStorage.getItem('user-token');
@@ -49,7 +51,7 @@ const HelpCenter = () => {
     <div id="help-page" className="px-3" style={{ paddingBottom: '200px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 className="bauhaus">Help</h2>
+        <h2 className="bauhaus">{t('Help')}</h2>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -58,12 +60,12 @@ const HelpCenter = () => {
       <WhatsAppHotline />
 
       <div className="mt-2 d-flex justify-content-between">
-        <div onClick={() => setTab('faq')} className={`help-btn ${tab === 'faq' ? 'active' : 'inactive'}`}>FAQ</div>
-        <div onClick={() => setTab('tnc')} className={`help-btn ${tab === 'tnc' ? 'active' : 'inactive'}`}> <a href={tnc} className="no-underline" style={{ color: '#feb695' }} target="_blank" rel="noreferrer">Terms & Conditions</a></div>
-        <div onClick={() => setTab('pp')} className={`help-btn ${tab === 'pp' ? 'active' : 'inactive'}`}> <a href={pdpa} className="no-underline" style={{ color: '#feb695' }} target="_blank" rel="noreferrer">Privacy Policy</a></div>
+        <div onClick={() => setTab('faq')} className={`help-btn ${tab === 'faq' ? 'active' : 'inactive'}`}>{t('FAQ')}</div>
+        <div onClick={() => setTab('tnc')} className={`help-btn ${tab === 'tnc' ? 'active' : 'inactive'}`}> <a href={tnc} className="no-underline" style={{ color: '#feb695' }} target="_blank" rel="noreferrer">{t('Terms & Conditions')}</a></div>
+        <div onClick={() => setTab('pp')} className={`help-btn ${tab === 'pp' ? 'active' : 'inactive'}`}> <a href={pdpa} className="no-underline" style={{ color: '#feb695' }} target="_blank" rel="noreferrer">{t('Privacy Policy')}</a></div>
       </div>
       {tab === 'faq' ? <>
-        <h4 className="my-2 align-left">GoodMorning Huat Long Long (1 February - 30 April)</h4>
+        <h4 className="my-2 align-left">GoodMorning Huat Long Long (1 {t('February')} - 30 {t('April')})</h4>
         <Collapse
           style={{
             backgroundColor: "rgba(0,0,0,0.0)",
@@ -117,8 +119,7 @@ const HelpCenter = () => {
           <Panel
             key="5"
             className="collapse-line"
-            header='How do I participate and be entitled to the entry of campaign?
-'
+            header='How do I participate and be entitled to the entry of campaign?'
           >
             <p>
               Step 1: Buy RM80 GoodMorning products from any outlets in a single receipt

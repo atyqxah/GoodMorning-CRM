@@ -21,10 +21,12 @@ import { startOfMonth } from 'date-fns';
 import cardGold from '../assets/icons/Layer_1(7).png';
 import cardClassic from '../assets/icons/Layer_1(5).png';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from 'react-i18next';
 
 
 const Home = () => {
   const localtoken = localStorage.getItem('user-token')
+  const { t } = useTranslation()
   const { user } = useSelector((state) => state.user)
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -35,18 +37,18 @@ const Home = () => {
   const currDate = new Date();
   const currMonth = currDate.getMonth();
   const allMonths = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
+    t('January'),
+    t('February'),
+    t('March'),
+    t('April'),
+    t('May'),
+    t('June'),
+    t('July'),
+    t('August'),
+    t('September'),
+    t('October'),
+    t('November'),
+    t('December'),
   ];
   const getCurrMonth = allMonths[currMonth];
   const [isAddingToCart, setIsAddingToCart] = useState(false);
@@ -59,7 +61,6 @@ const Home = () => {
       // console.log(date.getMonth());
       return date.getMonth() === value
     });
-    console.log(allApproved)
     setReceipts(monthApproved)
   }
 
@@ -74,6 +75,7 @@ const Home = () => {
 
         if (res) {
           dispatch(saveUser(res.data.data.personalInfo))
+
           // console.log(res.data)
         }
 
@@ -216,12 +218,12 @@ const Home = () => {
                   }
                   disabled={true} />
                 <p style={{ marginTop: '-5px', fontWeight: "600" }} className="t-lgrey xs-t align-right">
-                  {user?.totalUnitsEarnedLastCycle >= 1201 ? '' : user?.tier?.name === 'Classic' ? 501 - user?.totalUnitsEarnedLastCycle : 1201 - user?.totalUnitsEarnedLastCycle}
+                  {user?.totalUnitsEarnedLastCycle >= 1201 ? '' : user?.tier?.name === 'Classic' ? 501 - user?.totalUnitsEarnedLastCycle : 1201 - user?.totalUnitsEarnedLastCycle}{" "}
                   {user?.totalUnitsEarnedLastCycle >= 1201
                     ? 'GOLD'
                     : `${user?.tier?.name === 'Classic'
-                      ? ' more to SILVER'
-                      : `${user?.tier?.name === 'Silver' ? ' more to GOLD' : ''}`
+                      ? t('toSilver')
+                      : `${user?.tier?.name === 'Silver' ? t('toGold') : ''}`
                     }`}
                 </p>
               </div>
@@ -242,9 +244,9 @@ const Home = () => {
           <div onClick={() => navigate('/huatlonglong')} className="features-container"><img src={huatLong} style={{ width: '100%' }} alt="" /></div>
         </div>
         <div style={{ marginTop: '5px' }} className='px-3 d-flex justify-content-between small-t align-center'>
-          <p>Point Shop</p>
-          <p >Refer & Earn</p>
-          <p>Badges</p>
+          <p>{t('PointShop')}</p>
+          <p >{t("ReferEarn")}</p>
+          <p>{t("Badges")}</p>
           <div style={{ marginRight: '5px' }}>
             <p>Huat Long</p>
             <p>Long</p>
@@ -252,9 +254,9 @@ const Home = () => {
         </div>
         <div className='grey-box px-3'>
           <div className="mt-1 d-flex">
-            <h2 style={{ fontSize: '20px', fontWeight: '600' }}>My Submissions</h2>
+            <h2 style={{ fontSize: '20px', fontWeight: '600' }}>{t('My Submissions')}</h2>
             <Select
-              defaultValue={getCurrMonth}
+              defaultValue={t(getCurrMonth)}
               style={{
                 marginLeft: 'auto',
                 fontWeight: 600,
@@ -265,57 +267,57 @@ const Home = () => {
               options={[
                 {
                   value: 0,
-                  label: 'January',
+                  label: t('January'),
                 },
                 {
                   value: 1,
-                  label: 'February',
+                  label: t('February'),
                 },
                 {
                   value: 2,
-                  label: 'March',
+                  label: t('March'),
                 },
                 {
                   value: 3,
-                  label: 'April',
+                  label: t('April'),
                 },
                 {
                   value: 4,
-                  label: 'May',
+                  label: t('May'),
                 },
                 {
                   value: 5,
-                  label: 'June',
+                  label: t('June'),
                 },
                 {
                   value: 6,
-                  label: 'July',
+                  label: t('July'),
                 },
                 {
                   value: 7,
-                  label: 'August',
+                  label: t('August'),
                 },
                 {
                   value: 8,
-                  label: 'September',
+                  label: t('September'),
                 },
                 {
                   value: 9,
-                  label: 'October',
+                  label: t('October'),
                 },
                 {
                   value: 10,
-                  label: 'November',
+                  label: t('November'),
                 },
                 {
                   value: 11,
-                  label: 'December',
+                  label: t('December'),
                 },
               ]}
             />
           </div>
           <div className="pb-1 d-flex mt-1 xs-t" style={{ alignItems: 'center', justifyContent: 'left' }}>
-            <span className="small-t no-wrap">Get 2X Points for First 3 Purchases of the Month</span>
+            <span className="small-t no-wrap">{t('Get 2X Points for First 3 Purchases of the Month')}</span>
           </div>
           <div className="pb-2 d-flex" style={{ alignItems: 'center' }}>
             <div className={`approved-bar ${receipts.length >= 1 ? 'highlight-bar' : ''}`}></div>
@@ -325,8 +327,8 @@ const Home = () => {
           </div>
         </div>
         <div className="d-flex px-2">
-          <h2 style={{ fontSize: '20px', fontWeight: '600' }} className='mt-1'>Popular Rewards</h2>
-          <span onClick={() => navigate('/pointShop')} className="cursor-pointer t-lgrey xs-t mt-2" style={{ marginLeft: 'auto' }}>View All</span>
+          <h2 style={{ fontSize: '20px', fontWeight: '600' }} className='mt-1'>{t('Popular Rewards')}</h2>
+          <span onClick={() => navigate('/pointShop')} className="cursor-pointer t-lgrey xs-t mt-2" style={{ marginLeft: 'auto' }}>{t('View All')}</span>
         </div>
         <div className="x-scrolling d-flex px-2 mt-2" style={{ paddingBottom: '100px' }}>
           {shopItems && shopItems.length
@@ -350,7 +352,7 @@ const Home = () => {
                       {e.reward.description}
                     </p>
                     <div className="d-flex justify-content-between">
-                      <span className='align-left xs-t'>{e.reward.rewardValue} pts</span>
+                      <span className='align-left xs-t'>{e.reward.rewardValue} {t('pts')}</span>
                       <div className="plus-btn" onClick={() => { navigate('/reward/info', { state: e }) }}><span className='big-t' style={{ marginBottom: '3px' }}>+</span></div>
                     </div>
                   </div>

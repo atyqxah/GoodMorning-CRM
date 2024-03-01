@@ -5,11 +5,14 @@ import BottomBar from "../components/BottomBar";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import axiosClient from "../utils/axiosClient";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import SuccessModal from '../components/SuccessModal'
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from "react-i18next";
 
 const AddAddress = () => {
+  const location = useLocation()
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
@@ -27,7 +30,21 @@ const AddAddress = () => {
         newAddr: values,
       });
       if (res) {
-        setSuccess(true);
+        // console.log(res.data)
+        if (location.state.item === 'PRODUCT') {
+          const buyItem = axiosClient
+            .post('/orders', {
+              currency: 'WALLET',
+              total: location?.state?.total,
+              type: 'WALLET_SHOP',
+              addressId: res.data.createAddr.id
+            })
+          if (buyItem) {
+            navigate('/success')
+          }
+        } else {
+          setSuccess(true);
+        }
       }
     } catch (e) {
       console.log('error', e);
@@ -68,7 +85,7 @@ const AddAddress = () => {
     <div className="px-3" style={{ paddingBottom: '80px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 className="bauhaus">Delivery Details</h2>
+        <h2 className="bauhaus">{t("Delivery Details")}</h2>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -76,7 +93,7 @@ const AddAddress = () => {
       </div>
       <WhatsAppHotline />
 
-      <p className="align-left mt-2">Enter your address for delivery.</p>
+      <p className="align-left mt-2">{t('DeliveryAddress')}</p>
       <Form
         layout="vertical"
         name="add_update_address"
@@ -89,7 +106,7 @@ const AddAddress = () => {
             <Form.Item
               name="name"
               label={
-                <label className="form-item-label">Name</label>
+                <label className="form-item-label">{t('Name')}</label>
               }
               rules={[
                 { validator },
@@ -103,32 +120,16 @@ const AddAddress = () => {
               <Input
                 className="receipt-input"
                 type="text"
-                placeholder='Enter your name'
+                placeholder={t('Enter your name')}
                 required
               // onChange={isName}
               />
             </Form.Item>
-            {/* {errorName ? (
-              <>
-                {' '}
-                <div
-                  style={{
-                    color: 'red',
-                    marginTop: '-5%',
-                    textAlign: 'left',
-                  }}
-                >
-                  {errorName}
-                </div>
-                <br />
-              </>
-            ) : null} */}
-
             <Form.Item
               name="number"
               label={
                 <label className="form-item-label">
-                  Mobile Number
+                  {t('MobileNumber')}
                 </label>
               }
               rules={[
@@ -142,31 +143,15 @@ const AddAddress = () => {
               <Input
                 className="receipt-input"
                 // type="number"
-                placeholder="Enter your mobile number"
+                placeholder={t("Enter your mobile number")}
                 required
               // onChange={isNumber}
               />
             </Form.Item>
-            {/* {errorNumber ? (
-              <>
-                {' '}
-                <div
-                  style={{
-                    color: 'red',
-                    marginTop: '-5%',
-                    textAlign: 'left',
-                  }}
-                >
-                  {errorNumber}
-                </div>
-                <br />
-              </>
-            ) : null} */}
-
             <Form.Item
               name="line1"
               label={
-                <label className="form-item-label">Address line 1</label>
+                <label className="form-item-label">{t('Line1')}</label>
               }
               rules={[
                 {
@@ -179,13 +164,13 @@ const AddAddress = () => {
               <Input
                 className="receipt-input"
                 type="text"
-                placeholder='Enter your address (line 1)'
+                placeholder={t('EnterLine1')}
                 required
               />
             </Form.Item>
             <Form.Item name="line2"
               label={
-                <label className="form-item-label">Address line 2</label>
+                <label className="form-item-label">{t("Line2")}</label>
               }
               rules={[
                 {
@@ -197,7 +182,7 @@ const AddAddress = () => {
               <Input
                 className="receipt-input"
                 type="text"
-                placeholder='Enter your address (line 2)'
+                placeholder={t('EnterLine2')}
               />
             </Form.Item>
 
@@ -208,7 +193,7 @@ const AddAddress = () => {
               <Form.Item
                 name="city"
                 label={
-                  <label className="form-item-label">City</label>
+                  <label className="form-item-label">{t('City')}</label>
                 }
                 rules={[
                   {
@@ -222,7 +207,7 @@ const AddAddress = () => {
                 <Input
                   className="receipt-input"
                   type="text"
-                  placeholder="City"
+                  placeholder={t("City")}
                   required
                 // onChange={isCity}
                 />
@@ -232,7 +217,7 @@ const AddAddress = () => {
                 name="postcode"
                 label={
                   <label className="form-item-label">
-                    ZIP / Postcode
+                    {t('ZIP / Postcode')}
                   </label>
                 }
                 className="w-100"
@@ -246,22 +231,12 @@ const AddAddress = () => {
                 <Input
                   className="receipt-input"
                   type="number"
-                  placeholder='Postcode'
+                  placeholder={t('Postcode')}
                   required
                 // onChange={isPostcode}
                 />
               </Form.Item>
             </div>
-            {/* {errorCity ? (
-              <div style={{ color: 'red', textAlign: 'left' }}>
-                {errorCity}
-              </div>
-            ) : null}
-            {errorPostcode ? (
-              <div style={{ color: 'red', textAlign: 'left' }}>
-                {errorPostcode}
-              </div>
-            ) : null} */}
           </div>
           <Button
             disabled={disabled}
@@ -269,180 +244,12 @@ const AddAddress = () => {
             htmlType="submit"
             className="landing-btn"
           >
-            Save
+            {t('Save')}
           </Button>
         </div>
       </Form >
       <BottomBar page={'profile'} />
-      {/* <Form
-        layout="vertical"
-        name="add_update_address"
-        form={form}
-        onFinish={onFinish}
-        autoComplete="off"
-      >
-        <div>
-          <div className="mx-5 mt-2">
-            <Form.Item
-              name="name"
-              label={
-                <label className="form-item-label">Name</label>
-              }
-              rules={[
-                {
-                  message: t('inputName'),
-                },
-              ]}
-            >
-              <Input
-                type="text"
-                placeholder=Enter your name
-                required
-                onChange={isName}
-              />
-            </Form.Item>
-            {errorName ? (
-              <>
-                {' '}
-                <div
-                  style={{
-                    color: 'red',
-                    marginTop: '-5%',
-                    textAlign: 'left',
-                  }}
-                >
-                  {errorName}
-                </div>
-                <br />
-              </>
-            ) : null}
-
-            <Form.Item
-              name="phone"
-              label={
-                <label className="form-item-label">
-                  Mobile Number
-                </label>
-              }
-            >
-              <Input
-                type="number"
-                placeholder="Enter your mobile number"
-                required
-                onChange={isNumber}
-              />
-            </Form.Item>
-            {errorNumber ? (
-              <>
-                {' '}
-                <div
-                  style={{
-                    color: 'red',
-                    marginTop: '-5%',
-                    textAlign: 'left',
-                  }}
-                >
-                  {errorNumber}
-                </div>
-                <br />
-              </>
-            ) : null}
-
-            <Form.Item
-              name="line1"
-              label={
-                <label className="form-item-label">Address</label>
-              }
-              rules={[
-                {
-                  message: t('inputAddress'),
-                },
-              ]}
-              style={{ color: 'red' }}
-            >
-              <Input
-                type="text"
-                placeholder=Enter your address (line 1)
-                required
-              />
-            </Form.Item>
-            <Form.Item name="line2" label="">
-              <Input
-                type="text"
-                placeholder=Enter your address (line 2)
-              />
-            </Form.Item>
-
-            <div
-              className="d-flex"
-              style={{ justifyContent: 'space-evenly', gap: '20px' }}
-            >
-              <Form.Item
-                name="city"
-                label={
-                  <label className="form-item-label">City</label>
-                }
-                rules={[
-                  {
-                    // required: true,
-                    message: t('inputCity'),
-                  },
-                ]}
-                style={{ minWidth: '150px' }}
-                className="w-100 ms-2"
-              >
-                <Input
-                  type="text"
-                  placeholder="City"
-                  required
-                  onChange={isCity}
-                />
-              </Form.Item>
-
-              <Form.Item
-                name="postcode"
-                label={
-                  <label className="form-item-label">
-                    ZIP/Postcode
-                  </label>
-                }
-                className="w-100"
-                rules={[
-                  {
-                    message: t('inputPostcode'),
-                  },
-                ]}
-              >
-                <Input
-                  type="number"
-                  placeholder=58200
-                  required
-                  onChange={isPostcode}
-                />
-              </Form.Item>
-            </div>
-            {errorCity ? (
-              <div style={{ color: 'red', textAlign: 'left' }}>
-                {errorCity}
-              </div>
-            ) : null}
-            {errorPostcode ? (
-              <div style={{ color: 'red', textAlign: 'left' }}>
-                {errorPostcode}
-              </div>
-            ) : null}
-          </div>
-          <div style={{ height: '15vh' }}></div>
-          <Button
-            loading={loading}
-            htmlType="submit"
-            className="submit-btn"
-          >
-            Submit
-          </Button>
-        </div>
-      </Form> */}
-      <SuccessModal setSuccess={setSuccess} success={success} message={'Address have been successfully saved.'} />
+      <SuccessModal setSuccess={setSuccess} success={success} message={t('AddressSaved')} />
     </div >
   )
 }

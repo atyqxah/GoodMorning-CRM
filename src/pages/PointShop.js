@@ -12,8 +12,10 @@ import { objectToURLSearchParamsString } from '../utils/axiosHelper';
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from 'react-i18next';
 
 const PointShop = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
@@ -21,7 +23,7 @@ const PointShop = () => {
   const [tab, setTab] = useState(location.state ? location.state : 'point');
   const [error, setError] = useState('')
   const [copyModal, setCopyModal] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCategory, setSelectedCategory] = useState(t('All'));
   const [shopItems, setShopItems] = useState([]);
   const [categories, setCategories] = useState([]);
   const [userCart, setUserCart] = useState([])
@@ -113,7 +115,7 @@ const PointShop = () => {
 
       // CUSTOM FILTER:
       ...(_selectedCategory &&
-        _selectedCategory !== 'All' && {
+        _selectedCategory !== t('All') && {
         category: _selectedCategory,
       }),
     };
@@ -125,7 +127,6 @@ const PointShop = () => {
       .then((res) => res.data)
       .then(({ data }) => {
         if (data) {
-          console.log(data)
           if (data?.shopItems) { setShopItems(data?.shopItems) };
           if (data?.categories) { setCategories(data?.categories) };
 
@@ -148,19 +149,19 @@ const PointShop = () => {
       <WhatsAppHotline />
 
       <div className='px-4 align-left t-orange'>
-        <h3 className="mt-5 bauhaus">My Points</h3>
+        <h3 className="mt-5 bauhaus">{t('My Points')}</h3>
         <img style={{ width: '56px' }} className='mt-1 fit-contain' src={coin} alt="" />
         <h1 className='mt-1 ml-1 bauhaus' style={{ display: 'inline', fontSize: '64px' }}>{user?.totalUnitsBalance}</h1>
       </div>
       <div className="d-flex font-weight-bold m-auto t-orange mt-2" style={{ width: '90%', justifyContent: 'center' }}>
-        <div onClick={() => setTab('point')} className={`point-tab ${tab === 'point' ? 'selected-tab' : ''}`}>Point Shop</div>
-        <div onClick={() => setTab('reward')} style={{ marginLeft: '5px' }} className={`point-tab ${tab === 'reward' ? 'selected-tab' : ''}`}>My Rewards</div>
+        <div onClick={() => setTab('point')} className={`point-tab ${tab === 'point' ? 'selected-tab' : ''}`}>{t('PointShop')}</div>
+        <div onClick={() => setTab('reward')} style={{ marginLeft: '5px' }} className={`point-tab ${tab === 'reward' ? 'selected-tab' : ''}`}>{t('My Rewards')}</div>
       </div>
       {tab === 'point' ?
         <div className="point-rewards pt-2">
           <div style={{ width: '25%' }}>
             <ul className='full-width'>
-              {['All', ...categories.slice(0, categories.findIndex(([s]) => s === "SHOP_ITEM"))].map((category, index) => {
+              {[t('All'), ...categories.slice(0, categories.findIndex(([s]) => s === "SHOP_ITEM"))].map((category, index) => {
                 return (
                   <li
                     key={index}
@@ -202,7 +203,7 @@ const PointShop = () => {
                           {e.reward.description}
                         </p>
                         <div className="d-flex half-width justify-content-between" style={{ width: '65%' }}>
-                          <span className='align-left xs-t'>{e.priceValue} pts</span>
+                          <span className='align-left xs-t'>{e.priceValue} {t('pts')}</span>
                           <div className="plus-btn small"><span className='small-t' style={{ marginBottom: '3px' }}>+</span></div>
                         </div>
                       </div>
@@ -237,7 +238,7 @@ const PointShop = () => {
                   </div>
                   <div className="d-flex justify-content-between mt-1">
                     <div>
-                      <p className="xs-t mt-2 t-grey">exp. March 23</p>
+                      <p className="xs-t mt-2 t-grey">{t('exp')}. March 23</p>
                     </div>
                     <div
                       style={{ margin: "auto 0", width: '40%' }}
@@ -277,16 +278,16 @@ const PointShop = () => {
       {copyModal ?
         <div className="copied">
           <img src={successIcon} style={{ width: '30%' }} className="d-block m-auto mb-1" alt="" />
-          <p className="align-center t-white font-weight-bold">Copied to clipboard</p>
+          <p className="align-center t-white font-weight-bold">{t('copied')}</p>
         </div> : null}
       {tab === 'point' ?
         <div className="total-points-display">
           <div>
-            <p className='align-left'>{userCart.length} Items</p>
-            <h1 className='bauhaus align-left'>PTS {totalPoint}</h1>
+            <p className='align-left'>{userCart.length} {t('Items')}</p>
+            <h1 className='bauhaus uppercase align-left'>{t('pts')} {totalPoint}</h1>
           </div>
           <div className='d-flex' style={{ alignItems: 'start' }}>
-            <Button onClick={() => navigate('/cart')} style={{ borderRadius: "25px", width: '100%', fontWeight: 'bold', height: '45px', fontSize: '18px' }} className='mt-1 d-block px-3 landing-btn'>View Cart</Button>
+            <Button onClick={() => navigate('/cart')} style={{ borderRadius: "25px", width: '100%', fontWeight: 'bold', height: '45px', fontSize: '18px' }} className='mt-1 d-block px-3 landing-btn'>{t('View Cart')}</Button>
           </div>
         </div> : null}
       <BottomBar page={'pointShop'} />

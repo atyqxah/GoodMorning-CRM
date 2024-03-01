@@ -7,14 +7,15 @@ import SuccessModal from "../components/SuccessModal";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
-import dayjs from 'dayjs';
-import moment from "moment/moment";
+import moment from "moment";
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from "react-i18next";
 
 const dateFormat = 'DD/MM/YYYY';
 
 const ProfileDetails = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation()
   const [form] = Form.useForm();
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -62,21 +63,17 @@ const ProfileDetails = () => {
         name: userData?.name,
         email: userData?.email,
         phone: userData?.phone,
-        // dob: userData.dob ? moment(userData.dob) : 'DD/MM/YYYY',
+        dob: userData.dob ? moment(userData.dob) : 'DD/MM/YYYY',
         // console.log(dob)
       })
     }
 
   }, [userData]);
 
-  const onChangeDate = (date, dateString) => {
-    setDate(dateString);
-  };
-
   const onFinish = async (values) => {
     setLoading(true)
     try {
-      const res = await axiosClient.post('/profile/update', { values: { ...values, dob: date } });
+      const res = await axiosClient.post('/profile/update', { values: { ...values } });
       if (res) {
         setLoading(true)
         setSuccess(true);
@@ -113,7 +110,7 @@ const ProfileDetails = () => {
     <div className="mx-4">
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img onClick={() => navigate(-1)} src={backArrow} className="fit-contain" alt="" />
-        <h3 className="bauhaus">Personal Details</h3>
+        <h3 className="bauhaus">{t('Personal Details')}</h3>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -132,7 +129,7 @@ const ProfileDetails = () => {
         <div className='mt-2'>
           <Form.Item
             name="name"
-            label={<label className="form-item-label"> Full Name</label>}
+            label={<label className="form-item-label">{t('Full Name')}</label>}
             rules={[
               {
                 validator
@@ -141,11 +138,11 @@ const ProfileDetails = () => {
 
           >
             <Input
-              className='receipt-input' type="text" placeholder='Full Name' />
+              className='receipt-input' type="text" placeholder={t('Full Name')} />
           </Form.Item>
           <Form.Item
             name="email"
-            label={<label className="form-item-label">Email Address</label>}
+            label={<label className="form-item-label">{t('Email Address')}</label>}
             rules={[
               {
                 validator
@@ -154,27 +151,17 @@ const ProfileDetails = () => {
             style={{ color: 'red' }}
           >
             <Input
-              className='receipt-input' type="email" placeholder="Email" />
+              className='receipt-input' type="email" placeholder={t("Email")} />
           </Form.Item>
           <Form.Item
             name="dob"
-            label={<label className="form-item-label">Date of Birth</label>}
+            label={<label className="form-item-label">{t('Date of Birth')}</label>}
           // validateStatus={errorDob ? 'error' : null}
           // help={errorDob}
           >
             <DatePicker
-              className='receipt-input'
+              disabledDate={(current) => current.isAfter(moment())}
               format={dateFormat}
-              onChange={onChangeDate}
-            // format="YYYY-MM-DD HH:mm:ss"
-            // onBlur={(e) => {
-            //   const dobValue = e.target.value;
-            //   if (!isDateValid(dobValue)) {
-            //     setErrorDob('Invalid date format');
-            //   } else {
-            //     setErrorDob('');
-            //   }
-            // }}
             />
           </Form.Item>
         </div>
@@ -184,11 +171,11 @@ const ProfileDetails = () => {
             htmlType="submit"
             className="landing-btn"
           >
-            Save
+            {t('Save')}
           </Button>
         </Form.Item>
       </Form >
-      <SuccessModal success={success} setSuccess={setSuccess} message={'Your details have been successfully updated.'} />
+      <SuccessModal success={success} setSuccess={setSuccess} message={t('DetailsUpdate')} />
       <BottomBar page={'profile'} />
     </div >
   )

@@ -8,10 +8,12 @@ import { useNavigate } from "react-router-dom";
 import { message, Tabs, Select } from "antd";
 import BottomBar from '../components/BottomBar';
 import WhatsAppHotline from "../components/HotlineButton";
+import { useTranslation } from "react-i18next";
 
 const { TabPane } = Tabs;
 
 const Submissions = () => {
+  const { t } = useTranslation()
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { receipts } = useSelector((state) => state.user);
@@ -61,8 +63,6 @@ const Submissions = () => {
     checkPointsHistory();
   }, []);
 
-  console.log(pointHistory)
-
   useEffect(() => {
     const filterEarned = pointHistory.length && pointHistory.filter((e) => e.operation === 'CREDIT')
     setFilteredPointHistory(filterEarned)
@@ -88,11 +88,11 @@ const Submissions = () => {
   const getStatusText = (status) => {
     switch (status) {
       case 'COMPLETED':
-        return 'Approved';
+        return t('Approved');
       case 'PENDING':
-        return 'Processing';
+        return t('Processing');
       case 'CANCELLED':
-        return 'Rejected';
+        return t('Rejected');
       default:
         return '';
     }
@@ -107,7 +107,7 @@ const Submissions = () => {
     if (activeTab === 'mySubmission') {
       return (
         <Select
-          defaultValue="All"
+          defaultValue={t("All")}
           style={{
             fontWeight: 600,
             width: '130px',
@@ -119,26 +119,26 @@ const Submissions = () => {
           options={[
             {
               value: 'all',
-              label: 'All',
+              label: t("All"),
             },
             {
               value: 'processing',
-              label: 'Processing',
+              label: t("Processing"),
             },
             {
               value: 'rejected',
-              label: 'Rejected',
+              label: t("Rejected"),
             },
             {
               value: 'approved',
-              label: 'Approved',
+              label: t('Approved'),
             },
           ]} />
       )
     } else if (activeTab === 'pointHistory') {
       return (
         <Select
-          defaultValue="Points Earned"
+          defaultValue={t("Points Earned")}
           style={{
             fontWeight: 600,
             width: '130px',
@@ -149,11 +149,11 @@ const Submissions = () => {
           options={[
             {
               value: 'earned',
-              label: 'Points Earned',
+              label: t('Points Earned'),
             },
             {
               value: 'spent',
-              label: 'Points Spent',
+              label: t('Points Spent'),
             },
 
           ]} />
@@ -211,7 +211,7 @@ const Submissions = () => {
       <div id="help-page" className="pos-rel">
         <div className="px-3 d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
           <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-          <h2 className="bauhaus">History</h2>
+          <h2 className="bauhaus">{t('History')}</h2>
           <div className="pos-rel">
             <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
             {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -220,7 +220,7 @@ const Submissions = () => {
         <WhatsAppHotline />
 
         <Tabs activeKey={activeTab} onChange={handleTabChange} tabBarStyle={{ width: '100%' }}>
-          <TabPane tab="My Submissions" key="mySubmission">
+          <TabPane tab={t("My Submissions")} key="mySubmission">
             {renderSelect()}
             <div className="sales-container px-3 mt-5">
               {filteredReceipts && filteredReceipts.length ? filteredReceipts.map((receipt) => (
@@ -240,7 +240,7 @@ const Submissions = () => {
               )) : null}
             </div>
           </TabPane>
-          <TabPane tab="Points History" key="pointHistory">
+          <TabPane tab={t("Points History")} key="pointHistory">
             {renderSelect()}
             {filteredPointHistory.length && filteredPointHistory.map((transaction) => (
               <div key={transaction.id} className="mt-5 sales-container px-3">
@@ -258,8 +258,8 @@ const Submissions = () => {
                     </p> */}
                   </div>
                   <div className="text-info p-3 text-center">
-                    <p className="invoice-number font-weight-bold">Points {transaction.operation === 'CREDIT' ? 'Earned' : 'Spent'}</p>
-                    <h2 className="amount">{transaction.value} pts</h2>
+                    <p className="invoice-number font-weight-bold">{transaction.operation === 'CREDIT' ? t('Points Earned') : t('Points Spent')}</p>
+                    <h2 className="amount">{transaction.value} {t('pts')}</h2>
                   </div>
                 </div>
               </div>
