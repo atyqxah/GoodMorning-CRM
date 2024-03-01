@@ -7,7 +7,7 @@ import SuccessModal from "../components/SuccessModal";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
-import moment from "moment";
+// import moment from "moment";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 
@@ -21,7 +21,7 @@ const ProfileDetails = () => {
   const [loading, setLoading] = useState(false);
   const [userData, setUserData] = useState(null);
   const [error, setError] = useState('');
-  const initialDate = userData?.dob ? moment(userData.dob) : null;
+  const initialDate = userData?.dob ? userData.dob : null;
   const [date, setDate] = useState(initialDate)
   const localtoken = localStorage.getItem('user-token');
   const [userCart, setUserCart] = useState([])
@@ -63,7 +63,7 @@ const ProfileDetails = () => {
         name: userData?.name,
         email: userData?.email,
         phone: userData?.phone,
-        dob: userData.dob ? moment(userData.dob) : 'DD/MM/YYYY',
+        dob: userData.dob ? userData.dob : 'DD/MM/YYYY',
         // console.log(dob)
       })
     }
@@ -159,9 +159,8 @@ const ProfileDetails = () => {
           // validateStatus={errorDob ? 'error' : null}
           // help={errorDob}
           >
-            <DatePicker
-              disabledDate={(current) => current.isAfter(moment())}
-              format={dateFormat}
+            <input type="date"
+              style={{ padding: '5px', width: '100%', height: '45px', borderRadius: '10px', border: '1px solid black' }}
             />
           </Form.Item>
         </div>
