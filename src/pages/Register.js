@@ -98,10 +98,13 @@ const Register = () => {
             }
           ]}
           className='mt-1 mb-2'>
-          <DatePicker
+          <input type="date"
+            style={{ padding: '5px', width: '100%', height: '45px', borderRadius: '5px', border: '2px solid grey' }}
+          />
+          {/* <DatePicker
             placeholder={t('Date of Birth')}
             disabledDate={(current) => current.isAfter(moment())}
-          />
+          /> */}
         </Form.Item>
         <Form.Item
           name='email'
