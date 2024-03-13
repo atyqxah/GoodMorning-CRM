@@ -27,7 +27,14 @@ const AddAddress = () => {
     }
     try {
       const res = await axiosClient.post('/address/create', {
-        newAddr: values,
+        newAddr: {
+          name: values.name,
+          line1: values.line1,
+          line2: values.line2,
+          city: values.city,
+          postcode: values.postcode,
+          phone: values.number
+        }
       });
       if (res) {
         // console.log(res.data)
