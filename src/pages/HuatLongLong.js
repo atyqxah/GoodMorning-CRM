@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Carousel, message } from 'antd';
-import HuatHeader from '../assets/Group 4.png';
+import HuatHeader from '../assets/MicrosoftTeams-image (9).png';
 import WhiteArrow from '../assets/icons/Combined Shape(2).png'
 import HuatLine from '../assets/HuatLine.png';
 import YourLucky from '../assets/YourLucky.png';
