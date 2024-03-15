@@ -137,6 +137,8 @@ const PointShop = () => {
       });
   };
 
+  // console.log(voucher)
+
   return (
     <div id="pointShop-page" style={{ paddingBottom: '150px' }}>
       <div className="d-flex justify-content-between mt-1 px-3" style={{ alignItems: 'center' }}>
@@ -241,7 +243,7 @@ const PointShop = () => {
                       <p className="xs-t mt-2 t-grey">{t('exp')}. March 23</p>
                     </div>
                     <div
-                      style={{ margin: "auto 0", width: '40%' }}
+                      style={{ margin: "auto 0", width: '45%' }}
                     >
                       <div
                         className="px-1 py-1 center-content cursor-pointer t-white"
@@ -251,7 +253,7 @@ const PointShop = () => {
                         }}
                         onClick={() => {
                           if (e.type !== "sPay") {
-                            navigator.clipboard.writeText(e?.rewardInstance?.reward?.shortCode);
+                            navigator.clipboard.writeText(e?.rewardInstance?.value);
                             setCopyModal(true)
                             setTimeout(() => {
                               setCopyModal(false);
@@ -259,7 +261,7 @@ const PointShop = () => {
                           }
                         }}
                       >
-                        <p style={{ marginRight: "5px", color: '#feeae0' }}>{e?.rewardInstance?.reward?.shortCode}</p>
+                        <p style={{ marginRight: "5px", color: '#feeae0' }}>{e?.rewardInstance?.value}</p>
                         <img
                           src={clipboard}
                           className="fit-contain"
