@@ -64,7 +64,7 @@ const RedeemDetails = () => {
               >
                 {t("Expires On")}
               </p>
-              <p style={{ marginLeft: '8px' }}>March 23</p>
+              <p style={{ marginLeft: '8px' }}>May 31</p>
             </div>
             <div
               style={{ margin: "auto 0", width: '40%' }}
@@ -77,7 +77,7 @@ const RedeemDetails = () => {
                 }}
                 onClick={() => {
                   if (location?.state?.type !== "sPay") {
-                    navigator.clipboard.writeText(location?.state?.rewardInstance?.reward?.shortCode);
+                    navigator.clipboard.writeText(location?.state?.rewardInstance?.value);
                     setCopyModal(true)
                     setTimeout(() => {
                       setCopyModal(false);
@@ -85,7 +85,7 @@ const RedeemDetails = () => {
                   }
                 }}
               >
-                <p style={{ marginRight: "5px", color: '#feeae0' }}>{location?.state?.rewardInstance?.reward?.shortCode}</p>
+                <p style={{ marginRight: "5px", color: '#feeae0' }}>{location?.state?.rewardInstance?.value}</p>
                 <img
                   src={clipboard}
                   className="fit-contain"
