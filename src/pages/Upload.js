@@ -220,7 +220,7 @@ const Upload = () => {
         <input
           type="file"
           name="receiptImage"
-          accept="image/*"
+          accept="image/jpeg, image/jpg, image/png"
           ref={uploadref}
           onChange={(e) => handleDisplayImage(e)}
           style={{ width: "0px", height: "0px", opacity: "0" }}
