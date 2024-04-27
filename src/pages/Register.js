@@ -44,22 +44,22 @@ const Register = () => {
         otp: location.state?.otp,
         referralCode: location.state?.referralCode
       };
-      console.log(register)
-      // const res = await axiosClient.post('/auth/register-otp', register);
-      // if (res) {
-      //   localStorage.setItem('user-token', res.data.token);
-      //   const profileUpdate = {
-      //     name: values.name,
-      //     email: values.email,
-      //     phone: location.state?.phone,
-      //     dob: values.dob,
-      //   }
-      //   await axiosClient.post('/profile/update', {
-      //     values: profileUpdate,
-      //     configNoti: null,
-      //   })
-      //   setSuccess(true)
-      // }
+      //console.log(register)
+      const res = await axiosClient.post('/auth/register-otp', register);
+       if (res) {
+         localStorage.setItem('user-token', res.data.token);
+         const profileUpdate = {
+           name: values.name,
+           email: values.email,
+           phone: location.state?.phone,
+           dob: values.dob,
+         }
+         await axiosClient.post('/profile/update', {
+           values: profileUpdate,
+           configNoti: null,
+         })
+         setSuccess(true)
+       }
     } catch (err) {
       setUnsuccess(true)
       setLoading(false);
