@@ -27,11 +27,7 @@ const Upload = () => {
   const [loading, setLoading] = useState(false);
   const [isValid, setIsValid] = useState(null);
   const [error, setError] = useState('');
-  const [campaignId, setCampaignId] = useState(null)
-  const [rewards, setRewards] = useState([])
   const uploadref = useRef();
-  const doublePointsCampaignId =
-    'd79ffd4f-cde4-427d-b454-9a8426c2eab9';
   const unlimitedCampaignId = process.env.REACT_APP_CAMPAIGN_ID;
   const localtoken = localStorage.getItem('user-token');
   const [userCart, setUserCart] = useState([])
@@ -60,15 +56,10 @@ const Upload = () => {
     const fetchCampaigns = async () => {
       try {
         const res = await axiosClient.get(
-          `/campaigns/${doublePointsCampaignId}/validity`
+          `/campaigns/${unlimitedCampaignId}/validity`
         );
         if (res) {
-          const campaignRes = res.data.data.campaign
           setIsValid(res.data.data.isValid)
-          setCampaignId(campaignRes.id)
-          if (campaignRes.rewardId && campaignRes.rewardOptionIds && isValid) {
-            setRewards([campaignRes.rewardId, campaignRes.rewardOptionIds[0]])
-          }
         }
       } catch (error) {
         console.log(error.message)
@@ -86,7 +77,7 @@ const Upload = () => {
     try {
       setLoading(true)
       const uploadImageResponse = await axiosClient.post(
-        `/campaigns/${isValid ? doublePointsCampaignId : unlimitedCampaignId}/upload-image`, data,
+        `/campaigns/${isValid ? unlimitedCampaignId : ''}/upload-image`, data,
         {
           headers: { "Content-Type": "multipart/form-data" },
         }
@@ -97,8 +88,9 @@ const Upload = () => {
       ) {
         // Update entry data with image data
         let entryData = {
-          campaignId: isValid ? doublePointsCampaignId : unlimitedCampaignId, type: "RECEIPT",
-          selectedRewardIds: isValid ? ['27f9cbf9-3648-411a-970c-a4d4bf0fd9aa', '0b9e9cdc-4945-441b-8e9d-ecfcbfb7f9e8'] : [],
+          campaignId: isValid ? unlimitedCampaignId : '',
+          type: "RECEIPT",
+          selectedRewardIds: [],
           // key: 'accept-version',
           // value: 2,
           data: {
@@ -227,8 +219,6 @@ const Upload = () => {
           required
         />
       </div>
-      {isValid ? <p className="no-wrap align-center small-t mb-1">{t("NOTE: This submission is entitled to 2X Points")}</p>
-        : null}
       <Form onFinish={uploadReceipt}>
         <h3 className="align-left">{t("Receipt Amount")}</h3>
         <Form.Item
