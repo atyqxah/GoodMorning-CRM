@@ -604,6 +604,18 @@ background-color: #fff3ed;
   margin: 10px 0;
   border: 2px dashed #FE5000;
 }
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
 /* ANTD STYLING */
 
 .ant-slider {
