@@ -252,7 +252,7 @@ const Home = () => {
             <p>Long</p>
           </div>
         </div>
-        <div className='grey-box px-3'>
+        {/* <div className='grey-box px-3'>
           <div className="mt-1 d-flex">
             <h2 style={{ fontSize: '20px', fontWeight: '600' }}>{t('My Submissions')}</h2>
             <Select
@@ -325,7 +325,7 @@ const Home = () => {
             <div className={`approved-bar ${receipts.length >= 3 ? 'highlight-bar' : ''}`}></div>
             <h4 className="ml-2 t-orange">{receipts.length ? receipts.length : 0}/3</h4>
           </div>
-        </div>
+        </div> */}
         <div className="d-flex px-2">
           <h2 style={{ fontSize: '20px', fontWeight: '600' }} className='mt-1'>{t('Popular Rewards')}</h2>
           <span onClick={() => navigate('/pointShop')} className="cursor-pointer t-lgrey xs-t mt-2" style={{ marginLeft: 'auto' }}>{t('View All')}</span>
