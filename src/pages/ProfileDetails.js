@@ -1,17 +1,14 @@
-import { Button, DatePicker, Form, Input, message } from "antd";
+import { Button, Form, Input, message } from "antd";
 import axiosClient from "../utils/axiosClient";
 import { useEffect, useState } from "react";
-import checkInputFormat from "../utils/misc/validation";
+import { checkInputFormat, isValidDate } from "../utils/misc/validation";
 import BottomBar from "../components/BottomBar";
 import SuccessModal from "../components/SuccessModal";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
-// import moment from "moment";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
-
-const dateFormat = 'DD/MM/YYYY';
 
 const ProfileDetails = () => {
   const navigate = useNavigate();
@@ -22,12 +19,12 @@ const ProfileDetails = () => {
   const [userData, setUserData] = useState(null);
   const [error, setError] = useState('');
   const initialDate = userData?.dob ? userData.dob : null;
-  const [date, setDate] = useState(initialDate)
   const localtoken = localStorage.getItem('user-token');
   const [userCart, setUserCart] = useState([])
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
+  const [dateError, setDateError] = useState('');
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -84,8 +81,15 @@ const ProfileDetails = () => {
       let date
       if (day && month && year) {
         const formattedDate = `${year}-${month}-${day}`;
+        const validDate = isValidDate(formattedDate)
+        if (!validDate) {
+          setDateError('You have entered an invalid date')
+          setLoading(false)
+          return;
+        } else {
+          setDateError('')
+        }
         date = new Date(formattedDate);
-        // console.log(date);
       }
       const res = await axiosClient.post('/profile/update', { values: { ...values, dob: date } });
       if (res) {
@@ -120,7 +124,7 @@ const ProfileDetails = () => {
     fetchuserCartSummary()
   }, [])
 
-  console.log(day, month, year)
+  // console.log(day, month, year)
 
   return (
     <div className="mx-4">
@@ -206,6 +210,7 @@ const ProfileDetails = () => {
               />
             </div>
           </Form.Item>
+          <p className="align-left remove-extra t-red">{dateError}</p>
         </div>
         <Form.Item className="mt-2">
           <Button

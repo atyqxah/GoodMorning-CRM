@@ -1,7 +1,7 @@
 import { Form, Input, Button } from 'antd';
 import loginImg from '../assets/Group 1.png'
 import { useState } from 'react';
-import checkInputFormat from '../utils/misc/validation';
+import { checkInputFormat } from '../utils/misc/validation';
 import axiosClient from '../utils/axiosClient';
 import { useNavigate } from 'react-router-dom';
 import WhatsAppHotline from "../components/HotlineButton";

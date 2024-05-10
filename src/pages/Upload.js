@@ -1,4 +1,4 @@
-import { Button, Form, Input, DatePicker, Carousel, Modal, message } from "antd";
+import { Button, Form, Input, Carousel, Modal, message } from "antd";
 import { useEffect, useRef } from "react";
 import { useState } from "react";
 import trash from '../assets/icons/camera (1) 1.png';
@@ -14,6 +14,7 @@ import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
+import { isValidDate } from "../utils/misc/validation";
 
 const Upload = () => {
   const { t } = useTranslation()
@@ -34,6 +35,7 @@ const Upload = () => {
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
+  const [dateError, setDateError] = useState('');
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -82,8 +84,15 @@ const Upload = () => {
       let date
       if (day && month && year) {
         const formattedDate = `${year}-${month}-${day}`;
+        const validDate = isValidDate(formattedDate)
+        if (!validDate) {
+          setDateError('You have entered an invalid date')
+          setLoading(false)
+          return;
+        } else {
+          setDateError('')
+        }
         date = new Date(formattedDate);
-        // console.log(date);
       }
       const uploadImageResponse = await axiosClient.post(
         `/campaigns/${isValid ? unlimitedCampaignId : ''}/upload-image`, data,
@@ -300,6 +309,7 @@ const Upload = () => {
             <span style={{ marginLeft: '5px' }} className="t-red">*</span>
           </div>
         </Form.Item>
+        <p className="align-left remove-extra t-red">{dateError}</p>
         <h3 className="align-left">{t('Receipt Number')}</h3>
         <Form.Item
           name="receiptNumber"

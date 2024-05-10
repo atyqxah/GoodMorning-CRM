@@ -1,15 +1,14 @@
-import { Form, Input, Button, Checkbox, DatePicker } from "antd";
+import { Form, Input, Button, Checkbox } from "antd";
 import registerImg from "../assets/Group 1(1).png";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import SuccessModal from "../components/SuccessModal";
 import UnsuccessModal from "../components/UnsuccessfulModal";
-import checkInputFormat from "../utils/misc/validation";
+import { checkInputFormat, isValidDate } from "../utils/misc/validation";
 import axiosClient from "../utils/axiosClient";
 import { useLocation, useNavigate } from "react-router-dom";
 import tnc from "../assets/GoodMorning CRM_ Terms & Conditions _ V2_24012024 (Approved).pdf";
 import pdpa from "../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf";
 import WhatsAppHotline from "../components/HotlineButton";
-import moment from "moment";
 import { useTranslation } from "react-i18next";
 
 const Register = () => {
@@ -25,6 +24,7 @@ const Register = () => {
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
+  const [dateError, setDateError] = useState('');
 
   const validator = async (rule, value) => {
     const { result, message } = checkInputFormat({ [rule.field]: value });
@@ -38,12 +38,19 @@ const Register = () => {
 
   const handleSubmit = async values => {
     setLoading(true);
-    let date
     try {
+      let date
       if (day && month && year) {
         const formattedDate = `${year}-${month}-${day}`;
+        const validDate = isValidDate(formattedDate)
+        if (!validDate) {
+          setDateError('You have entered an invalid date')
+          setLoading(false)
+          return;
+        } else {
+          setDateError('')
+        }
         date = new Date(formattedDate);
-        // console.log(date);
       }
       const register = {
         name: values.name,
@@ -149,6 +156,7 @@ const Register = () => {
             disabledDate={(current) => current.isAfter(moment())}
           /> */}
         </Form.Item>
+        <p className="align-left remove-extra t-red">{dateError}</p>
         <Form.Item name="email" rules={[{ validator }]} className="mt-1">
           <Input className="py-1" placeholder={t("Email")} style={{ width: "100%", border: "2px solid grey" }} />
         </Form.Item>
