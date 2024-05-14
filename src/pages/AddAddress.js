@@ -1,6 +1,6 @@
 import { Button, Form, Input, message } from "antd"
 import { useEffect, useState } from "react";
-import checkInputFormat from "../utils/misc/validation";
+import { checkInputFormat } from "../utils/misc/validation";
 import BottomBar from "../components/BottomBar";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'

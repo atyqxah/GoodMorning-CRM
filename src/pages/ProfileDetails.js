@@ -1,17 +1,14 @@
-import { Button, DatePicker, Form, Input, message } from "antd";
+import { Button, Form, Input, message } from "antd";
 import axiosClient from "../utils/axiosClient";
 import { useEffect, useState } from "react";
-import checkInputFormat from "../utils/misc/validation";
+import { checkInputFormat, isValidDate } from "../utils/misc/validation";
 import BottomBar from "../components/BottomBar";
 import SuccessModal from "../components/SuccessModal";
 import backArrow from '../assets/icons/Combined Shape(1).png';
 import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
-// import moment from "moment";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
-
-const dateFormat = 'DD/MM/YYYY';
 
 const ProfileDetails = () => {
   const navigate = useNavigate();
@@ -22,9 +19,12 @@ const ProfileDetails = () => {
   const [userData, setUserData] = useState(null);
   const [error, setError] = useState('');
   const initialDate = userData?.dob ? userData.dob : null;
-  const [date, setDate] = useState(initialDate)
   const localtoken = localStorage.getItem('user-token');
   const [userCart, setUserCart] = useState([])
+  const [day, setDay] = useState('');
+  const [month, setMonth] = useState('');
+  const [year, setYear] = useState('');
+  const [dateError, setDateError] = useState('');
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -58,12 +58,17 @@ const ProfileDetails = () => {
 
   useEffect(() => {
     if (userData) {
-      if (userData.dob) setDate(userData.dob.split("T")[0].split('-').reverse().join('/'))
+      if (userData.dob) {
+        const dateSplit = userData.dob.split("T")[0].split('-').reverse().join('/')
+        setDay(dateSplit.split('/')[0])
+        setMonth(dateSplit.split('/')[1])
+        setYear(dateSplit.split('/')[2])
+      }
       form.setFieldsValue({
         name: userData?.name,
         email: userData?.email,
         phone: userData?.phone,
-        dob: userData.dob ? userData.dob : 'DD/MM/YYYY',
+        // dob: userData.dob ? userData.dob : 'DD/MM/YYYY',
         // console.log(dob)
       })
     }
@@ -73,7 +78,20 @@ const ProfileDetails = () => {
   const onFinish = async (values) => {
     setLoading(true)
     try {
-      const res = await axiosClient.post('/profile/update', { values: { ...values } });
+      let date
+      if (day && month && year) {
+        const formattedDate = `${year}-${month}-${day}`;
+        const validDate = isValidDate(formattedDate)
+        if (!validDate) {
+          setDateError('You have entered an invalid date')
+          setLoading(false)
+          return;
+        } else {
+          setDateError('')
+        }
+        date = new Date(formattedDate);
+      }
+      const res = await axiosClient.post('/profile/update', { values: { ...values, dob: date } });
       if (res) {
         setLoading(true)
         setSuccess(true);
@@ -105,6 +123,8 @@ const ProfileDetails = () => {
     };
     fetchuserCartSummary()
   }, [])
+
+  // console.log(day, month, year)
 
   return (
     <div className="mx-4">
@@ -154,15 +174,43 @@ const ProfileDetails = () => {
               className='receipt-input' type="email" placeholder={t("Email")} />
           </Form.Item>
           <Form.Item
-            name="dob"
+            style={{ justifyItems: 'left' }}
+            className='mt-1 mb-2'
             label={<label className="form-item-label">{t('Date of Birth')}</label>}
-          // validateStatus={errorDob ? 'error' : null}
-          // help={errorDob}
           >
-            <input type="date"
-              style={{ padding: '5px', width: '100%', height: '45px', borderRadius: '10px', border: '1px solid black' }}
-            />
+            <div className="d-flex align-items-center">
+              <Input
+                type="number"
+                required
+                className='py-1'
+                placeholder='DD'
+                value={day}
+                style={{ width: '20%', border: '2px solid grey' }}
+                onChange={(e) => setDay(e.target.value)}
+              />
+              <span style={{ margin: '0 5px' }}>/</span>
+              <Input
+                type="number"
+                required
+                className='py-1'
+                placeholder='MM'
+                value={month}
+                style={{ width: '20%', border: '2px solid grey' }}
+                onChange={(e) => setMonth(e.target.value)}
+              />
+              <span style={{ margin: '0 5px' }}>/</span>
+              <Input
+                type="number"
+                required
+                className='py-1'
+                placeholder='YYYY'
+                value={year}
+                style={{ width: '20%', border: '2px solid grey' }}
+                onChange={(e) => setYear(e.target.value)}
+              />
+            </div>
           </Form.Item>
+          <p className="align-left remove-extra t-red">{dateError}</p>
         </div>
         <Form.Item className="mt-2">
           <Button

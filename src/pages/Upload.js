@@ -1,4 +1,4 @@
-import { Button, Form, Input, DatePicker, Carousel, Modal, message } from "antd";
+import { Button, Form, Input, Carousel, Modal, message } from "antd";
 import { useEffect, useRef } from "react";
 import { useState } from "react";
 import trash from '../assets/icons/camera (1) 1.png';
@@ -14,6 +14,7 @@ import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
+import { isValidDate } from "../utils/misc/validation";
 
 const Upload = () => {
   const { t } = useTranslation()
@@ -21,7 +22,7 @@ const Upload = () => {
   const [success, setSuccess] = useState(false);
   const [imageUrl, setImageUrl] = useState(null);
   const [imageFile, setImageFile] = useState(null);
-  const [date, setDate] = useState(null);
+  // const [date, setDate] = useState(null);
   const [sample, setSample] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -31,6 +32,10 @@ const Upload = () => {
   const unlimitedCampaignId = process.env.REACT_APP_CAMPAIGN_ID;
   const localtoken = localStorage.getItem('user-token');
   const [userCart, setUserCart] = useState([])
+  const [day, setDay] = useState('');
+  const [month, setMonth] = useState('');
+  const [year, setYear] = useState('');
+  const [dateError, setDateError] = useState('');
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -48,9 +53,9 @@ const Upload = () => {
     }
   };
 
-  const onChangeDate = (date, dateString) => {
-    setDate(dateString);
-  };
+  // const onChangeDate = (date, dateString) => {
+  //   setDate(dateString);
+  // };
 
   useEffect(() => {
     const fetchCampaigns = async () => {
@@ -76,6 +81,19 @@ const Upload = () => {
     // Upload image
     try {
       setLoading(true)
+      let date
+      if (day && month && year) {
+        const formattedDate = `${year}-${month}-${day}`;
+        const validDate = isValidDate(formattedDate)
+        if (!validDate) {
+          setDateError('You have entered an invalid date')
+          setLoading(false)
+          return;
+        } else {
+          setDateError('')
+        }
+        date = new Date(formattedDate);
+      }
       const uploadImageResponse = await axiosClient.post(
         `/campaigns/${isValid ? unlimitedCampaignId : ''}/upload-image`, data,
         {
@@ -259,20 +277,39 @@ const Upload = () => {
         <h3 className="align-left">{t("Receipt Date")}</h3>
         <Form.Item
           name="receiptDate"
-          rules={[
-            {
-              required: true,
-              message: "Receipt date is required",
-            },
-          ]}
-        >
-          <DatePicker
-            onChange={onChangeDate}
-            className="mt-1 full-width receipt-date receipt-input"
-            placeholder={t("DD/MM/YYYY")}
-          // size="large"
-          />
+          style={{ justifyItems: 'left' }}
+          className='mt-1 mb-2'>
+          <div className="d-flex align-items-center">
+            <Input
+              type="number"
+              required
+              className='py-1'
+              placeholder='DD'
+              style={{ width: '20%', border: '2px solid grey' }}
+              onChange={(e) => setDay(e.target.value)}
+            />
+            <span style={{ margin: '0 5px' }}>/</span>
+            <Input
+              type="number"
+              required
+              className='py-1'
+              placeholder='MM'
+              style={{ width: '20%', border: '2px solid grey' }}
+              onChange={(e) => setMonth(e.target.value)}
+            />
+            <span style={{ margin: '0 5px' }}>/</span>
+            <Input
+              type="number"
+              required
+              className='py-1'
+              placeholder='YYYY'
+              style={{ width: '20%', border: '2px solid grey' }}
+              onChange={(e) => setYear(e.target.value)}
+            />
+            <span style={{ marginLeft: '5px' }} className="t-red">*</span>
+          </div>
         </Form.Item>
+        <p className="align-left remove-extra t-red">{dateError}</p>
         <h3 className="align-left">{t('Receipt Number')}</h3>
         <Form.Item
           name="receiptNumber"
