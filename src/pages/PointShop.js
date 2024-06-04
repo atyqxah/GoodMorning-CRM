@@ -238,7 +238,7 @@ const PointShop = () => {
                   </div>
                   <div className="d-flex justify-content-between mt-1">
                     <div>
-                      <p className="xs-t mt-2 t-grey">{t('exp')}. May 31</p>
+                      <p className="xs-t mt-2 t-grey">{t('exp')} May 31</p>
                     </div>
                     <div
                       style={{ margin: "auto 0", width: '45%' }}
