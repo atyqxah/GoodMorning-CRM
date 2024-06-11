@@ -138,7 +138,7 @@ const PointShop = () => {
   // console.log(voucher)
 
   return (
-    <div id="pointShop-page" style={{ paddingBottom: '150px' }}>
+    <div id="pointShop-page">
       <div className="d-flex justify-content-between mt-1 px-3" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
         <div className="pos-rel">
@@ -213,7 +213,10 @@ const PointShop = () => {
           </div>
         </div>
         :
-        <div className='submission-rewards px-3 pt-2' style={{ background: '#fff3ed', height: '100vh' }}>
+        <div className='submission-rewards px-3 pt-2' style={{
+          background: '#fff3ed', height: '100vh', overflowY: 'scroll',
+          paddingBottom: '150px'
+        }}>
           {voucher && voucher.length
             ? voucher.map((e, i) => {
               return (
