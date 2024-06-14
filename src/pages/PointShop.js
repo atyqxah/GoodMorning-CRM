@@ -180,7 +180,7 @@ const PointShop = () => {
               })}
             </ul>
           </div>
-          <div style={{ flexGrow: '1', height: '65vh', overflowY: 'scroll' }} className='px-2'>
+          <div style={{ flexGrow: '1', height: '65vh', overflowY: 'scroll', paddingBottom: '100px' }} className='px-2'>
             {shopItems && shopItems.length
               ? shopItems.map((e, i) => {
                 return (
