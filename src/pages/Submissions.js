@@ -54,6 +54,7 @@ const Submissions = () => {
       try {
         const res = await axiosClient.get('/points/get');
         if (res) {
+          console.log(res.data)
           setPointHistory(res.data.data);
         }
       } catch (e) {
@@ -242,7 +243,8 @@ const Submissions = () => {
           </TabPane>
           <TabPane tab={t("Points History")} key="pointHistory">
             {renderSelect()}
-            {filteredPointHistory.length && filteredPointHistory.map((transaction) => (
+            {filteredPointHistory.length && filteredPointHistory.map((transaction) =>
+            (
               <div key={transaction.id} className="mt-5 sales-container px-3">
                 <div className="box-style-3 d-flex">
                   <div className="receipt-info p-3">
@@ -253,9 +255,7 @@ const Submissions = () => {
                         year: 'numeric',
                       }).toUpperCase()}
                     </div>
-                    {/* <p className="invoice-number" style={{ marginTop: '10px' }}>
-                      {transaction.description}
-                    </p> */}
+                    <p className="align-left mt-1">{transaction.sourceType === 'ADMIN' ? transaction.description : null}</p>
                   </div>
                   <div className="text-info p-3 text-center">
                     <p className="invoice-number font-weight-bold">{transaction.operation === 'CREDIT' ? t('Points Earned') : t('Points Spent')}</p>
@@ -263,12 +263,13 @@ const Submissions = () => {
                   </div>
                 </div>
               </div>
-            ))}
+            )
+            )}
           </TabPane>
         </Tabs>
       </div>
       <BottomBar page={'history'} />
-    </div>
+    </div >
   )
 }
 
