@@ -38,7 +38,7 @@ const WhatsAppHotline = () => {
             Math.abs(data.x - x) > THRESHOLD &&
             Math.abs(data.y - y) > THRESHOLD;
           if (!wasDragged) {
-            window.open('https://wa.me/+60132687861', '_blank');
+            window.open('https://wa.me/+60176234270', '_blank');
           }
         }}
       >
