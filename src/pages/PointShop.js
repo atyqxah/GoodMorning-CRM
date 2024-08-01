@@ -185,7 +185,14 @@ const PointShop = () => {
               ? shopItems.map((e, i) => {
                 return (
                   <div key={i} className="mb-1" >
-                    <div className='d-flex px-1 py-2 reward-points' style={{ backgroundColor: 'white', borderRadius: '10px', boxShadow: '0px 0px 4px 0px #00000040' }} onClick={() => navigate('/reward/info', { state: e })}>
+                    <div className='d-flex px-1 py-2 reward-points' style={{ backgroundColor: 'white', borderRadius: '10px', boxShadow: '0px 0px 4px 0px #00000040' }} 
+                    onClick={() => {
+                      if (e.reward.qtyUsed >= e.reward.qtyMax) {
+                        alert("Item is out of stock")
+                        return
+                      }
+                      navigate('/reward/info', { state: e })
+                      }}>
                       <div>
                         <img
                           style={{
