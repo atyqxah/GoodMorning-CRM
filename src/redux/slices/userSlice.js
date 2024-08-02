@@ -53,7 +53,7 @@ const userSlice = createSlice({
       };
     },
     saveToken: (state, action) => {
-      localStorage.setItem("token", action.payload);
+      localStorage.setItem("user-token", action.payload);
       return {
         ...state,
         token: action.payload,
