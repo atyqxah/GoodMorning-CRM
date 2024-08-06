@@ -38,7 +38,8 @@ const AddAddress = () => {
       });
       if (res) {
         // console.log(res.data)
-        if (location.state.item === 'PRODUCT') {
+        console.log(location)
+        if (location.state && location.state.item === 'PRODUCT') {
           const buyItem = axiosClient
             .post('/orders', {
               currency: 'WALLET',
@@ -50,6 +51,8 @@ const AddAddress = () => {
             navigate('/success')
           }
         } else {
+          console.log("passed")
+          setDisabled(true)
           setSuccess(true);
         }
       }

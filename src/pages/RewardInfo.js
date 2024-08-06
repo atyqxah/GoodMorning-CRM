@@ -45,7 +45,8 @@ const RewardInfo = () => {
       })
       .catch((err) => {
         console.error('handleAddToCart: ', err);
-        message.error(err?.message || 'Error occur on add to cart.');
+        // message.error(err?.message || 'Error occur on add to cart.');
+        message.error("Rewards is unavailable");
       }).finally(() => setIsAddingToCart(false))
   };
 
