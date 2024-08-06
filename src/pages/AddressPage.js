@@ -127,7 +127,7 @@ const AddressPage = () => {
                     <p className="fontSize-16" style={{ color: '#64656A' }}>
                       {ele.phone}
                     </p>
-                    {/* <div
+                    <div
                       style={{ textAlign: 'right' }}
                       onClick={() => navigate('/update/address', { state: ele })}
                     >
@@ -141,7 +141,7 @@ const AddressPage = () => {
                           {t('EditAddress')}
                         </span>
                       </div>
-                    </div> */}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -190,7 +190,7 @@ const AddressPage = () => {
           );
         })}
         <div className="mt-2" style={{ marginBottom: '80px' }}>
-          {addr.length < 1 ? (
+          {addr.length < 5 ? (
             <p
               className="align-center t-orange font-weight-bold"
               onClick={() => navigate('/add/address')}
