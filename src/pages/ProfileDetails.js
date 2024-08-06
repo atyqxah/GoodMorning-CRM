@@ -152,6 +152,9 @@ const ProfileDetails = () => {
             label={<label className="form-item-label">{t('Full Name')}</label>}
             rules={[
               {
+                required: true, message: 'Please input your name!'
+              },
+              {
                 validator
               },
             ]}
@@ -164,6 +167,9 @@ const ProfileDetails = () => {
             name="email"
             label={<label className="form-item-label">{t('Email Address')}</label>}
             rules={[
+              {
+                required: true, message: 'Please input your email!'
+              },
               {
                 validator
               },
