@@ -87,7 +87,6 @@ const Verify = () => {
     } catch (error) {
       setLoading(false)
       setFail(true)
-      message.error(error.message)
     }
   }
 
