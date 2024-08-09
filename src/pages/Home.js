@@ -69,6 +69,7 @@ const Home = () => {
   }, [])
 
   useEffect(() => {
+    if(localtoken){
     const check = async () => {
       try {
         const res = await axiosClient.get('/users/details');
@@ -84,9 +85,11 @@ const Home = () => {
       }
     };
     check()
+  }
   }, [])
 
   useEffect(() => {
+    if(localtoken){
     const getShopItemsWithQueries = () => {
       const query = {
         // DEFAULT:
@@ -114,9 +117,11 @@ const Home = () => {
     };
 
     getShopItemsWithQueries();
+  }
   }, []);
 
   useEffect(() => {
+    if(localtoken){
     const fetchUserUploadReceiptCampaignEntries = async (_campaignId) => {
       const query = {
         campaignId: _campaignId,
@@ -143,9 +148,10 @@ const Home = () => {
       }
     };
     fetchUserUploadReceiptCampaignEntries('d79ffd4f-cde4-427d-b454-9a8426c2eab9')
-  }, [])
+  }}, [])
 
   useEffect(() => {
+    if(localtoken){
     const fetchuserCartSummary = () => {
       axiosClient
         .get('/carts/summary')
@@ -163,6 +169,7 @@ const Home = () => {
         });
     };
     fetchuserCartSummary()
+  };
   }, [])
 
   const handleAddToCart = (id) => {
