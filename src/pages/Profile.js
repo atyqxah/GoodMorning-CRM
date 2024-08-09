@@ -26,7 +26,7 @@ const Profile = () => {
   }, [])
 
   const logout = () => {
-    localStorage.removeItem("user-token");
+    dispatch(logoutUser());
     navigate('/login');
   }
 
