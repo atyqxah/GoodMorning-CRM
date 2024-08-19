@@ -11,6 +11,13 @@ const Language = ({ setLang, lang }) => {
   const { t } = useTranslation()
   // const [lang, setLang] = useState(localStorage.getItem('language') ? localStorage.getItem('language') : 'en');
   const navigate = useNavigate();
+  const localtoken = localStorage.getItem('user-token')
+
+  useEffect(() => {
+    if(!localtoken){
+      navigate('/landing')
+    }
+  }, [])
 
   const changeLang = (language) => {
     localStorage.setItem('language', language)

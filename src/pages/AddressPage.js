@@ -24,6 +24,7 @@ const AddressPage = () => {
   }, [])
 
   useEffect(() => {
+    if(localtoken){
     const checkUserAddr = async () => {
       try {
         const res = await axiosClient.get('/users/details');
@@ -37,6 +38,7 @@ const AddressPage = () => {
       }
     };
     checkUserAddr();
+  }
   }, []);
 
   const deleteAddress = async (item) => {
@@ -58,6 +60,7 @@ const AddressPage = () => {
   };
 
   useEffect(() => {
+    if(localtoken) {
     const fetchuserCartSummary = () => {
       axiosClient
         .get('/carts/summary')
@@ -75,6 +78,7 @@ const AddressPage = () => {
         });
     };
     fetchuserCartSummary()
+  }
   }, [])
 
   return (

@@ -19,6 +19,13 @@ const AddAddress = () => {
   const [disabled, setDisabled] = useState(false)
   const [success, setSuccess] = useState(false);
   const [userCart, setUserCart] = useState([])
+  const localtoken = localStorage.getItem('user-token')
+
+  useEffect(() => {
+    if(!localtoken){
+      navigate('/landing')
+    }
+  }, [])
 
   const onFinish = async (values) => {
     if (!values) {

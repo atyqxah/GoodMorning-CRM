@@ -26,8 +26,8 @@ const Profile = () => {
   }, [])
 
   const logout = () => {
-    dispatch(logoutUser)
-    navigate('/login')
+    dispatch(logoutUser());
+    navigate('/login');
   }
 
   useEffect(() => {

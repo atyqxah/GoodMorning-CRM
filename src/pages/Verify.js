@@ -50,6 +50,12 @@ const Verify = () => {
   };
 
   useEffect(() => {
+    if(!location.state?.phone){
+      navigate('/landing')
+    }
+  }, [])
+
+  useEffect(() => {
     if (timer > 0) {
       setTimeout(() => {
         setTimer(timer - 1)

@@ -19,6 +19,13 @@ const Referral = () => {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.user);
   const [userCart, setUserCart] = useState([]);
+  const localtoken = localStorage.getItem('user-token')
+
+  useEffect(() => {
+    if(!localtoken){
+      navigate('/landing')
+    }
+  }, [])
 
   useEffect(() => {
     const fetchuserCartSummary = () => {
