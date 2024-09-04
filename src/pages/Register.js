@@ -6,7 +6,7 @@ import UnsuccessModal from "../components/UnsuccessfulModal";
 import { checkInputFormat, isValidDate } from "../utils/misc/validation";
 import axiosClient from "../utils/axiosClient";
 import { useLocation, useNavigate } from "react-router-dom";
-import tnc from "../assets/GoodMorning CRM_ Terms & Conditions _ V2_24012024 (Approved).pdf";
+import tnc from "../assets/goodmorningTnc.pdf";
 import pdpa from "../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";

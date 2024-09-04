@@ -8,7 +8,7 @@ import prizesTable from '../assets/Screenshot 2024-01-26 155036.png'
 import prizesAnnouncement from '../assets/Screenshot 2024-01-26 155257.png'
 import skuTable from '../assets/Screenshot 2024-01-26 160117.png'
 import tierTable from '../assets/Screenshot 2024-01-26 155742.png'
-import tnc from '../assets/GoodMorning CRM_ Terms & Conditions _ V2_24012024 (Approved).pdf';
+import tnc from '../assets/goodmorningTnc.pdf';
 import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf';
 import WhatsAppHotline from "../components/HotlineButton";
 import axiosClient from "../utils/axiosClient";
