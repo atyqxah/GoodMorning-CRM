@@ -144,8 +144,8 @@ const Cart = () => {
 		setIsLoading(true);
 		setRedeem(false);
 
-    if (redeemed >= 2) {
-      alert("You have already redeemed 2 or more items for this month")
+    if (redeemed >= 3) {
+      alert("You have already redeemed 3 or more items for this month")
       setIsLoading(false);
       return;
     }
@@ -308,7 +308,7 @@ const Cart = () => {
 							)}
 
 						{/* SHOW ERROR IF ANY */}
-						{redeemed >= 2 ? (
+						{redeemed >= 3 ? (
 							<p
 								style={{
 									color: "red",
@@ -316,14 +316,14 @@ const Cart = () => {
 									marginTop: "10px"
 								}}
 							>
-								You have already redeemed <strong>2 or more</strong> items for this month.
+								You have already redeemed <strong>3 or more</strong> items for this month.
 							</p>
 						) : null}
 
 						{/* CHECKOUT */}
 						<div className="mt-5">
 							<Button
-								disabled={!isAbleToCheckout || redeemed >= 2}
+								disabled={!isAbleToCheckout || redeemed >= 3}
 								className="landing-btn"
 								onClick={() => setRedeem(true)}
 							>
