@@ -144,11 +144,11 @@ const Cart = () => {
 		setIsLoading(true);
 		setRedeem(false);
 
-    if (redeemed >= 3) {
-      alert("You have already redeemed 3 or more items for this month")
-      setIsLoading(false);
-      return;
-    }
+		if (redeemed >= 3) {
+			alert("You have already reached maximum 3 redemptions of the month");
+			setIsLoading(false);
+			return;
+		}
 
 		if (!address.length) {
 			navigate("/add/address", {
@@ -316,7 +316,7 @@ const Cart = () => {
 									marginTop: "10px"
 								}}
 							>
-								You have already redeemed <strong>3 or more</strong> items for this month.
+								You have already reached maximum 3 redemptions of the month
 							</p>
 						) : null}
 
