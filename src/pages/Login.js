@@ -3,17 +3,18 @@ import loginImg from '../assets/Group 1.png'
 import { useState } from 'react';
 import { checkInputFormat } from '../utils/misc/validation';
 import axiosClient from '../utils/axiosClient';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from 'react-i18next';
 
 const Login = () => {
   const navigate = useNavigate();
+  const location = useLocation()
   const [disabled, setDisabled] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('')
   const { t } = useTranslation()
-  const queryString = window.location.search;
+  const queryString = location.search;
   const urlParams = new URLSearchParams(queryString);
 
   const validator = async (rule, value) => {
@@ -42,14 +43,16 @@ const Login = () => {
       setLoading(false);
 
       if (res) {
+        const registeredByRetailerId = urlParams.get("retailerId") || null
+
         const data = {
           phone: 60 + values.phone,
           identity: res.data?.identity,
-          referralCode: urlParams.get('referralCode') ? urlParams.get('referralCode') : null
-          // storeId,
+          referralCode: urlParams.get('referralCode') ? urlParams.get('referralCode') : null,
+          registeredByRetailerId
         };
         localStorage.setItem('user-token', res.data.token);
-        navigate('/verify', { state: data })
+        navigate("/verify" + queryString, { state: data });
       }
 
     } catch (error) {

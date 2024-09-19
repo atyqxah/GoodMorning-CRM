@@ -31,6 +31,7 @@ const Verify = () => {
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
   const [fail, setFail] = useState(false)
+  const queryString = location.search;
 
   const inputStyle = {
     border: "none",
@@ -84,7 +85,7 @@ const Verify = () => {
         setLoading(false)
         setSuccess(true)
         if (IDENTITY === 'REGISTER') {
-          navigate('/register', { state: { ...data, referralCode: location.state?.referralCode, identity: location.state?.identity } })
+          navigate('/register' + queryString, { state: { ...location.state, ...data, referralCode: location.state?.referralCode, identity: location.state?.identity } })
         } else {
           // navigate('/home')
           dispatch(saveToken(res.data.token))

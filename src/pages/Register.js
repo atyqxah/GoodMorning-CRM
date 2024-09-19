@@ -58,7 +58,8 @@ const Register = () => {
         email: values && values.email ? values.email.toLowerCase().trim() : null,
         companyId: process.env.REACT_APP_COMPANY_ID,
         otp: location.state?.otp,
-        referralCode: location.state?.referralCode
+        referralCode: location.state?.referralCode,
+        registeredByRetailerId: location.state?.registeredByRetailerId
       };
       //console.log(register)
       const res = await axiosClient.post("/auth/register-otp", register);

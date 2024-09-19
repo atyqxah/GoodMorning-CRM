@@ -4,15 +4,16 @@ import slide1 from '../assets/Mobile login-pana 1.png'
 import slide2 from '../assets/asset 2.png'
 import slide3 from '../assets/Layer_1.png'
 import { Button } from 'antd';
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 
 const Landing = () => {
   const [slide, setSlide] = useState(1);
   const navigate = useNavigate();
+  const location = useLocation()
+  const urlQuery = location.search;
   const { t, i18n } = useTranslation();
-
   return (
     <div id="landing-page" className="pos-rel">
       <img src={topBlob} className="top-blob" alt="" />
@@ -40,7 +41,7 @@ const Landing = () => {
         <Button className="landing-btn"
           onClick={() => {
             if (slide < 3) setSlide(slide + 1);
-            else navigate('/login')
+            else navigate("/login" + urlQuery);
           }}>
           {slide < 3 ? t('Next') : t('Get Started')}
         </Button>
