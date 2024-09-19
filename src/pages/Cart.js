@@ -10,380 +10,401 @@ import { useDispatch, useSelector } from "react-redux";
 import { saveUser } from "../redux/slices/userSlice";
 
 const Cart = () => {
-	const dispatch = useDispatch();
-	const { t } = useTranslation();
-	const { user } = useSelector(state => state.user);
-	const navigate = useNavigate();
-	const [redeem, setRedeem] = useState(false);
-	const [userCart, setUserCart] = useState([]);
-	const [totalPoint, setTotalPoint] = useState(0);
-	const [isAbleToCheckout, setIsAbleToCheckout] = useState(false);
-	const [cartsSummaryErrors, setCartsSummaryErrors] = useState([]);
-	const [selectedCarts, setSelectedCarts] = useState([]);
-	const [isLoading, setIsLoading] = useState(false);
-	const [forceRenderKey, setForceRenderKey] = useState(0);
-	const localtoken = localStorage.getItem("user-token");
-	const [discountRate, setDiscountRate] = useState(null);
-	const [discountedPoints, setDiscountedPoints] = useState(0);
-	const [address, setAddress] = useState([]);
-	const [redeemed, setRedeemed] = useState(0);
+  const dispatch = useDispatch();
+  const { t } = useTranslation();
+  const { user } = useSelector(state => state.user);
+  const navigate = useNavigate();
+  const [redeem, setRedeem] = useState(false);
+  const [userCart, setUserCart] = useState([]);
+  const [totalPoint, setTotalPoint] = useState(0);
+  const [isAbleToCheckout, setIsAbleToCheckout] = useState(false);
+  const [cartsSummaryErrors, setCartsSummaryErrors] = useState([]);
+  const [selectedCarts, setSelectedCarts] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [forceRenderKey, setForceRenderKey] = useState(0);
+  const localtoken = localStorage.getItem("user-token");
+  const [discountRate, setDiscountRate] = useState(null);
+  const [discountedPoints, setDiscountedPoints] = useState(0);
+  const [address, setAddress] = useState([]);
+  const [redeemed, setRedeemed] = useState(0);
 
-	useEffect(() => {
-		if (!localtoken) navigate("/landing");
-	}, []);
+  useEffect(() => {
+    if (!localtoken) navigate("/landing");
+  }, []);
 
-	useEffect(() => {
-		const check = async () => {
-			try {
-				const res = await axiosClient.get("/users/details");
+  useEffect(() => {
+    const check = async () => {
+      try {
+        const res = await axiosClient.get("/users/details");
 
-				if (res) {
-					dispatch(saveUser(res.data.data.personalInfo));
-					setAddress(res.data.data.addressInfo);
-				}
-			} catch (error) {
-				message.error(error.message);
-			}
-		};
-		check();
-		const fetchDataForCurrentMonth = async () => {
-			try {
-				// const currentMonth = new Date().getMonth() + 1;
-				const res = await axiosClient.get("/order/get");
-				if (res) {
-					const products = res.data.checkProduct
-						.map(product => product.orderItem)
-						.flat()
-						.map(item => item.createdAt);
-					const vouchers = res.data.checkVoucher.map(voucherHistory => voucherHistory.createdAt);
+        if (res) {
+          dispatch(saveUser(res.data.data.personalInfo));
+          setAddress(res.data.data.addressInfo);
+        }
+      } catch (error) {
+        message.error(error.message);
+      }
+    };
+    check();
+    const fetchDataForCurrentMonth = async () => {
+      try {
+        // const currentMonth = new Date().getMonth() + 1;
+        const res = await axiosClient.get("/order/get");
+        if (res) {
+          const products = res.data.checkProduct
+            .map(order => order.orderItem)
+            .flat()
+            .reduce((total, orderItem) => total + parseInt(orderItem.qty), 0);
+          const vouchers = res.data.checkVoucher.filter(voucher => voucher.sourceType === "ORDER").length;
 
-					const today = new Date();
-					const firstDay = new Date(today.getFullYear(), today.getMonth(), 1, 0, 0, 0, 0);
-					const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0, 23, 59, 59, 999);
+          const totalRedeemed = products + vouchers;
 
-					const newArr = [...products, ...vouchers].filter(
-						date => new Date(date) >= firstDay && new Date(date) <= lastDay
-					);
+          // const products = res.data.checkProduct
+          // 	.map(product => product.orderItem)
+          // 	.flat()
+          // 	.map(item => item.createdAt);
+          // const vouchers = res.data.checkVoucher.map(voucherHistory => voucherHistory.createdAt);
 
-					// console.log({ products, vouchers });
-					// console.log(newArr);
-					setRedeemed(newArr.length);
-				}
-			} catch (error) {
-				console.error("Error fetching data:", error);
-				// Handle error as needed
-			}
-		};
-		fetchDataForCurrentMonth();
-	}, []);
+          // const today = new Date();
+          // const firstDay = new Date(today.getFullYear(), today.getMonth(), 1, 0, 0, 0, 0);
+          // const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0, 23, 59, 59, 999);
 
-	useEffect(() => {
-		const check = async () => {
-			try {
-				const res = await axiosClient.get("/discounts");
+          // const newArr = [...products, ...vouchers].filter(
+          // 	date => new Date(date) >= firstDay && new Date(date) <= lastDay
+          // );
 
-				if (res) {
-					// filter by type tier just to be sure
-					// check if user tierId match
-					const data = res.data.data;
-					const filterData = data.filter(e => e.type === "TIER");
-					const checkTier = filterData.filter(i => i.id === user?.tier?.id);
-					// dispatch(saveUser(res.data.data.personalInfo))
-				}
-			} catch (error) {
-				message.error(error.message);
-			}
-		};
-		check();
-	}, []);
+          // console.log({ products, vouchers });
+          // console.log(newArr);
+          setRedeemed(totalRedeemed);
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+        // Handle error as needed
+      }
+    };
+    fetchDataForCurrentMonth();
+  }, []);
 
-	useEffect(() => {
-		const fetchuserCartSummary = () => {
-			axiosClient
-				.get("/carts/summary")
-				.then(result => {
-					if (result?.data?.data) {
-						Array.isArray(result.data.data.cartItems) && setUserCart(result.data.data.cartItems);
+  useEffect(() => {
+    const check = async () => {
+      try {
+        const res = await axiosClient.get("/discounts");
 
-						(result.data.data.isAbleToCheckout !== undefined || result.data.data.isAbleToCheckout !== null) &&
-							setIsAbleToCheckout(result.data.data.isAbleToCheckout);
+        if (res) {
+          // filter by type tier just to be sure
+          // check if user tierId match
+          const data = res.data.data;
+          const filterData = data.filter(e => e.type === "TIER");
+          const checkTier = filterData.filter(i => i.id === user?.tier?.id);
+          // dispatch(saveUser(res.data.data.personalInfo))
+        }
+      } catch (error) {
+        message.error(error.message);
+      }
+    };
+    check();
+  }, []);
 
-						setTotalPoint(result.data.data.subTotal || 0);
-						setDiscountedPoints(result.data.data.totalPoints || 0);
+  useEffect(() => {
+    const fetchuserCartSummary = () => {
+      axiosClient
+        .get("/carts/summary")
+        .then(result => {
+          if (result?.data?.data) {
+            Array.isArray(result.data.data.cartItems) && setUserCart(result.data.data.cartItems);
 
-						Array.isArray(result.data.data.cartsSummaryErrors) &&
-							setCartsSummaryErrors(result.data.data.cartsSummaryErrors);
+            (result.data.data.isAbleToCheckout !== undefined || result.data.data.isAbleToCheckout !== null) &&
+              setIsAbleToCheckout(result.data.data.isAbleToCheckout);
 
-						Array.isArray(result.data.data.selectedCarts) && setSelectedCarts(result.data.data.selectedCarts);
-					} else {
-						console.error("result: ", result);
-					}
-				})
-				.catch(err => {
-					console.error("fetchuserCartSummary: ", err);
-					message.error(err?.message || "Error occur on fetching carts");
-				});
-		};
-		fetchuserCartSummary();
-	}, [forceRenderKey, discountedPoints]);
+            setTotalPoint(result.data.data.subTotal || 0);
+            setDiscountedPoints(result.data.data.totalPoints || 0);
 
-	useEffect(() => {
-		if (user?.tier?.discountRate) {
-			const userDiscountRate = user.tier.discountRate / 100;
-			setDiscountRate(userDiscountRate);
-			// setDiscountedPoints(discount)
-			// console.log(discountedPoints)
-		}
-	}, [totalPoint]);
+            Array.isArray(result.data.data.cartsSummaryErrors) &&
+              setCartsSummaryErrors(result.data.data.cartsSummaryErrors);
 
-	const productCarts = userCart.filter(_cart => _cart?.shopItem?.reward?.type === "PRODUCT");
+            Array.isArray(result.data.data.selectedCarts) && setSelectedCarts(result.data.data.selectedCarts);
+          } else {
+            console.error("result: ", result);
+          }
+        })
+        .catch(err => {
+          console.error("fetchuserCartSummary: ", err);
+          message.error(err?.message || "Error occur on fetching carts");
+        });
+    };
+    fetchuserCartSummary();
+  }, [forceRenderKey, discountedPoints]);
 
-	const voucherCarts = userCart.filter(_cart => _cart?.shopItem?.reward?.type === "VOUCHER");
+  useEffect(() => {
+    if (user?.tier?.discountRate) {
+      const userDiscountRate = user.tier.discountRate / 100;
+      setDiscountRate(userDiscountRate);
+      // setDiscountedPoints(discount)
+      // console.log(discountedPoints)
+    }
+  }, [totalPoint]);
 
-	const handleConfirm = () => {
-		setIsLoading(true);
-		setRedeem(false);
+  const productCarts = userCart.filter(_cart => _cart?.shopItem?.reward?.type === "PRODUCT");
 
-		if (redeemed >= 3) {
-			alert("You have already reached maximum 3 redemptions of the month");
-			setIsLoading(false);
-			return;
-		}
+  const voucherCarts = userCart.filter(_cart => _cart?.shopItem?.reward?.type === "VOUCHER");
 
-		if (!address.length) {
-			navigate("/add/address", {
-				state: {
-					currency: "WALLET",
-					total: !discountedPoints ? totalPoint : discountedPoints,
-					type: "WALLET_SHOP",
-					item: "PRODUCT"
-				}
-			});
-			return;
-		}
+  const handleConfirm = () => {
+    setIsLoading(true);
+    setRedeem(false);
 
-		const add = address
-			.map(function (e) {
-				return e;
-			})
-			.sort()
-			.reverse()[0];
-		axiosClient
-			.post("/orders", {
-				currency: "WALLET",
-				total: !discountedPoints ? totalPoint : discountedPoints,
-				type: "WALLET_SHOP",
-				...(add.id && { addressId: add.id })
-			})
-			.then(result => {
-				if (result?.data?.data) {
-					navigate("/success");
-				} else {
-					console.error("result: ", result);
-				}
-			})
-			.catch(err => {
-				console.error("fetchUserCartsSummary: ", err);
-				message.error(err.message);
-			})
-			.finally(() => {
-				setIsLoading(false);
-			});
-	};
+    if (
+      redeemed +
+        userCart.filter(cart => cart.isSelected).reduce((total, cartItem) => total + parseInt(cartItem.qty), 0) >
+      3
+    ) {
+      alert("You have already reached maximum 3 redemptions of the month");
+      setIsLoading(false);
+      return;
+    }
 
-	return (
-		<div id="cart-page" className="px-3">
-			<div className="d-flex mt-5" style={{ alignItems: "center" }}>
-				<img
-					style={{ marginRight: "auto" }}
-					onClick={() => navigate(-1)}
-					src={backArrow}
-					className="fit-contain"
-					alt=""
-				/>
-				<h2 style={{ marginRight: "auto" }} className="bauhaus">
-					{t("Cart")}
-				</h2>
-			</div>
-			<WhatsAppHotline />
+    if (!address.length) {
+      navigate("/add/address", {
+        state: {
+          currency: "WALLET",
+          total: !discountedPoints ? totalPoint : discountedPoints,
+          type: "WALLET_SHOP",
+          item: "PRODUCT"
+        }
+      });
+      return;
+    }
 
-			<div className="mt-2">
-				{userCart && userCart.length ? (
-					<>
-						{/* VOUCHER CART ITEMS */}
-						<div style={{ marginBottom: "10%" }}>
-							{React.Children.toArray(
-								voucherCarts.map(item => (
-									<CartItem
-										setForceRenderKey={setForceRenderKey}
-										setUserCart={setUserCart}
-										setIsLoading={setIsLoading}
-										forceRenderKey={forceRenderKey}
-										data={item}
-									/>
-								))
-							)}
-						</div>
-						{/* PRODUCT CART ITEMS */}
-						<div style={{ marginBottom: "10%" }}>
-							{React.Children.toArray(
-								productCarts.map(item => (
-									<CartItem
-										setForceRenderKey={setForceRenderKey}
-										setUserCart={setUserCart}
-										setIsLoading={setIsLoading}
-										forceRenderKey={forceRenderKey}
-										data={item}
-									/>
-								))
-							)}
-						</div>
+    const add = address
+      .map(function (e) {
+        return e;
+      })
+      .sort()
+      .reverse()[0];
+    axiosClient
+      .post("/orders", {
+        currency: "WALLET",
+        total: !discountedPoints ? totalPoint : discountedPoints,
+        type: "WALLET_SHOP",
+        ...(add.id && { addressId: add.id })
+      })
+      .then(result => {
+        if (result?.data?.data) {
+          navigate("/success");
+        } else {
+          console.error("result: ", result);
+        }
+      })
+      .catch(err => {
+        console.error("fetchUserCartsSummary: ", err);
+        message.error(err.message);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
 
-						{/* TOTAL AND POINT */}
-						{user?.tier?.id === "e135f310-4e24-4b50-9d1a-eae2a1327bd2" ? (
-							<div>
-								<div style={{ display: "flex", justifyContent: "space-between" }} className="mt-3">
-									<div>
-										<p style={{ fontSize: "20px", fontWeight: "300" }}>{t("Total")}: </p>
-									</div>
-									<div>
-										<p style={{ fontSize: "20px", fontWeight: "700" }}>
-											{totalPoint} {t("Points")}
-										</p>
-									</div>
-								</div>
-							</div>
-						) : (
-							<div>
-								<div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1">
-									<div>
-										<p style={{ fontSize: "20px", fontWeight: "300" }}>{t("Subtotal")}: </p>
-									</div>
-									<div>
-										<p style={{ fontSize: "20px" }}>
-											{totalPoint} {t("Points")}
-										</p>
-									</div>
-								</div>
-								<div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1">
-									<div>
-										<p style={{ fontWeight: "300" }}>
-											{" "}
-											{t("Discount")} (V{user?.tier?.name} -{user?.tier?.discountRate}%):{" "}
-										</p>
-									</div>
-									<div>
-										<p style={{ fontSize: "20px" }}>
-											- {totalPoint * discountRate} {t("Points")}
-										</p>
-									</div>
-								</div>
-								<div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1">
-									<div>
-										<p style={{ fontWeight: "300", fontSize: "20px" }}>{t("Total")}: </p>
-									</div>
-									<div>
-										<p style={{ fontSize: "20px", fontWeight: 700 }}>
-											{discountedPoints} {t("Points")}
-										</p>
-									</div>
-								</div>
-							</div>
-						)}
+  return (
+    <div id="cart-page" className="px-3">
+      <div className="d-flex mt-5" style={{ alignItems: "center" }}>
+        <img
+          style={{ marginRight: "auto" }}
+          onClick={() => navigate(-1)}
+          src={backArrow}
+          className="fit-contain"
+          alt=""
+        />
+        <h2 style={{ marginRight: "auto" }} className="bauhaus">
+          {t("Cart")}
+        </h2>
+      </div>
+      <WhatsAppHotline />
 
-						{/* SHOW CARTS ERROR IF ANY */}
-						{cartsSummaryErrors.length > 0 &&
-							React.Children.toArray(
-								cartsSummaryErrors.map(_err => (
-									<p
-										style={{
-											color: "red",
-											textAlign: "center",
-											marginTop: "10px"
-										}}
-									>
-										{_err}
-									</p>
-								))
-							)}
+      <div className="mt-2">
+        {userCart && userCart.length ? (
+          <>
+            {/* VOUCHER CART ITEMS */}
+            <div style={{ marginBottom: "10%" }}>
+              {React.Children.toArray(
+                voucherCarts.map(item => (
+                  <CartItem
+                    setForceRenderKey={setForceRenderKey}
+                    setUserCart={setUserCart}
+                    setIsLoading={setIsLoading}
+                    forceRenderKey={forceRenderKey}
+                    data={item}
+                  />
+                ))
+              )}
+            </div>
+            {/* PRODUCT CART ITEMS */}
+            <div style={{ marginBottom: "10%" }}>
+              {React.Children.toArray(
+                productCarts.map(item => (
+                  <CartItem
+                    setForceRenderKey={setForceRenderKey}
+                    setUserCart={setUserCart}
+                    setIsLoading={setIsLoading}
+                    forceRenderKey={forceRenderKey}
+                    data={item}
+                  />
+                ))
+              )}
+            </div>
 
-						{/* SHOW ERROR IF ANY */}
-						{redeemed >= 3 ? (
-							<p
-								style={{
-									color: "red",
-									textAlign: "center",
-									marginTop: "10px"
-								}}
-							>
-								You have already reached maximum 3 redemptions of the month
-							</p>
-						) : null}
+            {/* TOTAL AND POINT */}
+            {user?.tier?.id === "e135f310-4e24-4b50-9d1a-eae2a1327bd2" ? (
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-3">
+                  <div>
+                    <p style={{ fontSize: "20px", fontWeight: "300" }}>{t("Total")}: </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: "20px", fontWeight: "700" }}>
+                      {totalPoint} {t("Points")}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1">
+                  <div>
+                    <p style={{ fontSize: "20px", fontWeight: "300" }}>{t("Subtotal")}: </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: "20px" }}>
+                      {totalPoint} {t("Points")}
+                    </p>
+                  </div>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1">
+                  <div>
+                    <p style={{ fontWeight: "300" }}>
+                      {" "}
+                      {t("Discount")} (V{user?.tier?.name} -{user?.tier?.discountRate}%):{" "}
+                    </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: "20px" }}>
+                      - {totalPoint * discountRate} {t("Points")}
+                    </p>
+                  </div>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1">
+                  <div>
+                    <p style={{ fontWeight: "300", fontSize: "20px" }}>{t("Total")}: </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: "20px", fontWeight: 700 }}>
+                      {discountedPoints} {t("Points")}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
 
-						{/* CHECKOUT */}
-						<div className="mt-5">
-							<Button
-								disabled={!isAbleToCheckout || redeemed >= 3}
-								className="landing-btn"
-								onClick={() => setRedeem(true)}
-							>
-								{t("Checkout")}
-							</Button>
-						</div>
-					</>
-				) : (
-					<div style={{ paddingTop: "120px" }}>
-						<h1 className="t-orange text-center mt-2" style={{ fontSize: "25px" }}>
-							{t("Your Cart is Currently Empty")}
-						</h1>
-						<p className="text-center mt-2 ml-3 mr-3 fontSize-16">{t("BeforeProceed")}</p>
-						<div className="mt-5" style={{ display: "flex", justifyContent: "center" }}>
-							<Button
-								style={{
-									backgroundColor: "#f66522",
-									border: "none",
-									color: "white",
-									height: "45px",
-									width: "70%",
-									fontWeight: "700"
-								}}
-								onClick={() => navigate("/pointshop")}
-							>
-								{t("Return to Point Shop")}
-							</Button>
-						</div>
-					</div>
-				)}
-			</div>
-			<Modal
-				open={redeem}
-				cancelButtonProps={{ style: { display: "none" } }}
-				okButtonProps={{ style: { display: "none" } }}
-				centered
-				closable={false}
-				onCancel={() => setRedeem(false)}
-			>
-				<div className="align-center">
-					<h2 className="mt-2">{t("Sure?")}</h2>
-					<p className="mt-1 t-grey">{t("ConfirmRedeem")}</p>
-					<Button
-						onClick={() => setRedeem(false)}
-						className="border-btn"
-						style={{ width: "40%", borderRadius: "12px", fontWeight: "700" }}
-					>
-						{t("Cancel")}
-					</Button>
-					<Button
-						onClick={handleConfirm}
-						style={{ fontWeight: "700", width: "40%", borderRadius: "12px" }}
-						className="ml-2 landing-btn"
-					>
-						{t("Confirm")}
-					</Button>
-				</div>
-			</Modal>
-		</div>
-	);
+            {/* SHOW CARTS ERROR IF ANY */}
+            {cartsSummaryErrors.length > 0 &&
+              React.Children.toArray(
+                cartsSummaryErrors.map(_err => (
+                  <p
+                    style={{
+                      color: "red",
+                      textAlign: "center",
+                      marginTop: "10px"
+                    }}
+                  >
+                    {_err}
+                  </p>
+                ))
+              )}
+
+            {/* SHOW ERROR IF ANY */}
+            {redeemed +
+              userCart.filter(cart => cart.isSelected).reduce((total, cartItem) => total + parseInt(cartItem.qty), 0) >
+            3 ? (
+              <p
+                style={{
+                  color: "red",
+                  textAlign: "center",
+                  marginTop: "10px"
+                }}
+              >
+                You have already reached maximum 3 redemptions of the month
+              </p>
+            ) : null}
+
+            {/* CHECKOUT */}
+            <div className="mt-5">
+              <Button
+                disabled={
+                  !isAbleToCheckout ||
+                  redeemed +
+                    userCart
+                      .filter(cart => cart.isSelected)
+                      .reduce((total, cartItem) => total + parseInt(cartItem.qty), 0) >
+                    3
+                }
+                className="landing-btn"
+                onClick={() => setRedeem(true)}
+              >
+                {t("Checkout")}
+              </Button>
+            </div>
+          </>
+        ) : (
+          <div style={{ paddingTop: "120px" }}>
+            <h1 className="t-orange text-center mt-2" style={{ fontSize: "25px" }}>
+              {t("Your Cart is Currently Empty")}
+            </h1>
+            <p className="text-center mt-2 ml-3 mr-3 fontSize-16">{t("BeforeProceed")}</p>
+            <div className="mt-5" style={{ display: "flex", justifyContent: "center" }}>
+              <Button
+                style={{
+                  backgroundColor: "#f66522",
+                  border: "none",
+                  color: "white",
+                  height: "45px",
+                  width: "70%",
+                  fontWeight: "700"
+                }}
+                onClick={() => navigate("/pointshop")}
+              >
+                {t("Return to Point Shop")}
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+      <Modal
+        open={redeem}
+        cancelButtonProps={{ style: { display: "none" } }}
+        okButtonProps={{ style: { display: "none" } }}
+        centered
+        closable={false}
+        onCancel={() => setRedeem(false)}
+      >
+        <div className="align-center">
+          <h2 className="mt-2">{t("Sure?")}</h2>
+          <p className="mt-1 t-grey">{t("ConfirmRedeem")}</p>
+          <Button
+            onClick={() => setRedeem(false)}
+            className="border-btn"
+            style={{ width: "40%", borderRadius: "12px", fontWeight: "700" }}
+          >
+            {t("Cancel")}
+          </Button>
+          <Button
+            onClick={handleConfirm}
+            style={{ fontWeight: "700", width: "40%", borderRadius: "12px" }}
+            className="ml-2 landing-btn"
+          >
+            {t("Confirm")}
+          </Button>
+        </div>
+      </Modal>
+    </div>
+  );
 };
 
 export default Cart;
