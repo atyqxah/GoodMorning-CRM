@@ -135,8 +135,6 @@ const PointShop = () => {
       });
   };
 
-  // console.log(voucher)
-
   return (
     <div id="pointShop-page">
       <div className="d-flex justify-content-between mt-1 px-3" style={{ alignItems: 'center' }}>
@@ -284,63 +282,67 @@ const PointShop = () => {
             })
             : null}
           {product && product.length
-            ? product.map((e, i) => {
-              return (
-                <div key={i} className="reward-card">
-                  <div className="d-flex justify-content-between">
-                    <img
-                      style={{ width: "64px" }}
-                      className="fit-contain"
-                      src={e?.orderItem[0]?.shopItem?.reward?.imageUrl}
-                      alt=""
-                    />
-                    <div style={{ width: "80%" }} className="mr-0 ml-1">
-                      <h4 className="montserrat font-weight-bold align-left">
-                        {e?.orderItem[0]?.shopItem?.reward?.name}
-                      </h4>
-                      <p
-                        className="t-blk align-left xs-t"
-                      >
-                        The reward will be shipped within 14 working days.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="d-flex justify-content-between mt-1">
-                    <div>
-                      <p className="xs-t mt-2 t-grey">Redeemed On: {new Date(e?.orderItem[0]?.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
-                    </div>
-                    {/* <div
-                      style={{ margin: "auto 0", width: '45%' }}
-                    >
-                      <div
-                        className="px-1 py-1 center-content cursor-pointer t-white"
-                        style={{
-                          backgroundColor: "#fe5000",
-                          borderRadius: "8px",
-                        }}
-                        onClick={() => {
-                          if (e.type !== "sPay") {
-                            navigator.clipboard.writeText(e?.rewardInstance?.value);
-                            setCopyModal(true)
-                            setTimeout(() => {
-                              setCopyModal(false);
-                            }, 3000);
-                          }
-                        }}
-                      >
-                        <p style={{ marginRight: "5px", color: '#feeae0' }}>{e?.rewardInstance?.value}</p>
-                        <img
-                          src={clipboard}
-                          className="fit-contain"
-                          style={{ width: "16px" }}
-                          alt=""
-                        />
+            ? product.map((e) => 
+              e.orderItem.map((item, index) => 
+                Array.from({ length: item.qty }, (_, i) => {
+                return (
+                  <div key={`${index}-${i}`} className="reward-card">
+                    <div className="d-flex justify-content-between">
+                      <img
+                        style={{ width: "64px" }}
+                        className="fit-contain"
+                        src={item.shopItem?.reward?.imageUrl}
+                        alt=""
+                      />
+                      <div style={{ width: "80%" }} className="mr-0 ml-1">
+                        <h4 className="montserrat font-weight-bold align-left">
+                          {item.shopItem?.reward?.name}
+                        </h4>
+                        <p
+                          className="t-blk align-left xs-t"
+                        >
+                          The reward will be shipped within 14 working days.
+                        </p>
                       </div>
-                    </div> */}
+                    </div>
+                    <div className="d-flex justify-content-between mt-1">
+                      <div>
+                        <p className="xs-t mt-2 t-grey">Redeemed On: {new Date(item.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
+                      </div>
+                      {/* <div
+                        style={{ margin: "auto 0", width: '45%' }}
+                      >
+                        <div
+                          className="px-1 py-1 center-content cursor-pointer t-white"
+                          style={{
+                            backgroundColor: "#fe5000",
+                            borderRadius: "8px",
+                          }}
+                          onClick={() => {
+                            if (e.type !== "sPay") {
+                              navigator.clipboard.writeText(e?.rewardInstance?.value);
+                              setCopyModal(true)
+                              setTimeout(() => {
+                                setCopyModal(false);
+                              }, 3000);
+                            }
+                          }}
+                        >
+                          <p style={{ marginRight: "5px", color: '#feeae0' }}>{e?.rewardInstance?.value}</p>
+                          <img
+                            src={clipboard}
+                            className="fit-contain"
+                            style={{ width: "16px" }}
+                            alt=""
+                          />
+                        </div>
+                      </div> */}
+                    </div>
                   </div>
-                </div>
-              );
-            })
+                );
+              })
+              )
+            )
             : null}
         </div>
       }
