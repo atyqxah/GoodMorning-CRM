@@ -51,11 +51,22 @@ const Cart = () => {
         // const currentMonth = new Date().getMonth() + 1;
         const res = await axiosClient.get("/order/get");
         if (res) {
+          const today = new Date();
+          const firstDay = new Date(today.getFullYear(), today.getMonth(), 1, 0, 0, 0, 0);
+          const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0, 23, 59, 59, 999);
+
           const products = res.data.checkProduct
             .map(order => order.orderItem)
             .flat()
+            .filter(item => new Date(item.createdAt) >= firstDay && new Date(item.createdAt) <= lastDay)
             .reduce((total, orderItem) => total + parseInt(orderItem.qty), 0);
-          const vouchers = res.data.checkVoucher.filter(voucher => voucher.sourceType === "ORDER").length;
+
+          const vouchers = res.data.checkVoucher.filter(
+            voucher =>
+              voucher.sourceType === "ORDER" &&
+              new Date(voucher.createdAt) >= firstDay &&
+              new Date(voucher.createdAt) <= lastDay
+          ).length;
 
           const totalRedeemed = products + vouchers;
 
@@ -64,10 +75,6 @@ const Cart = () => {
           // 	.flat()
           // 	.map(item => item.createdAt);
           // const vouchers = res.data.checkVoucher.map(voucherHistory => voucherHistory.createdAt);
-
-          // const today = new Date();
-          // const firstDay = new Date(today.getFullYear(), today.getMonth(), 1, 0, 0, 0, 0);
-          // const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0, 23, 59, 59, 999);
 
           // const newArr = [...products, ...vouchers].filter(
           // 	date => new Date(date) >= firstDay && new Date(date) <= lastDay
