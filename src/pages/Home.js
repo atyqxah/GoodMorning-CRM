@@ -172,59 +172,108 @@ const Home = () => {
     }
   }, []);
 
+  // for tier bonus (same as welcome points)
   useEffect(() => {
-    const welcomeBonus = async () => {
-      if (
-        user &&
-        user.tier &&
-        user.tier.tierUpgradeBonusCampaignId &&
-        user.tier.isDefault &&
-        user.tier.isActive &&
-        parseFloat(user.totalUnitsEarnedLifetime) < 1
-      ) {
-        try {
+    try {
+      const checkTierBonus = async () => {
+        // check if user got tier
+        if (user && user.tier && user.tier.tierUpgradeBonusCampaignId) {
+          // got tier and tier upgrade bonus campaign id
+
+          // get campaign by id
           const campaignRes = await axiosClient.get(`/campaigns/${user.tier.tierUpgradeBonusCampaignId}`);
-          console.log("campaignRes");
-          // for gm partners
-          // let partnerPopup = false;
-          if (user.registeredByRetailerId) {
-            console.log("registeredByRetailerId");
-            const getCampaignByRetailerId = await axiosClient.get(
-              `/campaigns?retailerId=${user.registeredByRetailerId}&type=GENERAL`
-            );
-            if (getCampaignByRetailerId && getCampaignByRetailerId.data && getCampaignByRetailerId.data[0]) {
-              console.log("getCampaignByRetailerId");
-              const createEntryBody = {
-                campaignId: getCampaignByRetailerId.data[0].id,
-                type: getCampaignByRetailerId.data[0].type,
-                selectedRewardIds: [getCampaignByRetailerId.data[0].rewardId]
-              };
-              const entryRes = await axiosClient.post("/campaigns/entries", createEntryBody, {
-                headers: { "accept-version": "~2" }
-              });
-              console.log("createEntryBody", entryRes.data);
-              // partnerPopup = true;
+
+          if (campaignRes.data) {
+            // got campaign
+            const campaignId = campaignRes.data.id;
+
+            // check if valid for bonus
+            const campaignValidRes = await axiosClient.get(`/campaigns/${campaignId}/validity`);
+
+            if (campaignValidRes.data) {
+              const isValid = campaignValidRes.data.data.isValid;
+
+              if (isValid) {
+                // is valid for bonus
+                // create campaign entry
+                const type = campaignRes.data.type;
+                const rewardId = campaignRes.data.rewardId;
+                const selectedRewardIds = [rewardId];
+
+                const createEntryBody = {
+                  campaignId,
+                  type,
+                  selectedRewardIds
+                };
+
+                await axiosClient.post("/campaigns/entries", createEntryBody, { headers: { "accept-version": "~2" } });
+
+                const res = await axiosClient.get("/users/details");
+                dispatch(saveUser(res.data.data.personalInfo));
+              }
             }
           }
-          // for gm partners end
-          const createEntryBody = {
-            campaignId: campaignRes.data.id,
-            type: campaignRes.data.type,
-            selectedRewardIds: [campaignRes.data.rewardId]
-          };
-          await axiosClient.post("/campaigns/entries", createEntryBody, { headers: { "accept-version": "~2" } });
-          console.log("createEntryBody");
-          const res = await axiosClient.get("/users/details");
-          dispatch(saveUser(res.data.data.personalInfo));
-          console.log("dispatch");
-          setGmgPartnerPopup(true);
-        } catch (error) {
-          console.log(error);
         }
-      }
+
+        return;
+      };
+
+      checkTierBonus();
+    } catch (error) {
+      console.error(error);
       return;
-    };
-    welcomeBonus();
+    }
+  }, [user]);
+
+  // for gmg partner
+  useEffect(() => {
+    try {
+      const checkGmgWelcomeBonus = async () => {
+        if (user && user.registeredByRetailerId) {
+          // get campaign id by retailer id
+          const campaignRes = await axiosClient.get(
+            `/campaigns?retailerId=${user.registeredByRetailerId}&type=GENERAL`
+          );
+
+          if (campaignRes.data && campaignRes.data[0]) {
+            const campaign = campaignRes.data[0];
+            const campaignId = campaign.id;
+
+            const campaignValidRes = await axiosClient.get(`/campaigns/${campaignId}/validity`);
+
+            if (campaignValidRes.data) {
+              const isValid = campaignValidRes.data.data.isValid;
+
+              if (isValid) {
+                // is valid for bonus
+                // create campaign entry
+                const type = campaign.type;
+                const rewardId = campaign.rewardId;
+                const selectedRewardIds = [rewardId];
+
+                const createEntryBody = {
+                  campaignId,
+                  type,
+                  selectedRewardIds
+                };
+
+                await axiosClient.post("/campaigns/entries", createEntryBody, { headers: { "accept-version": "~2" } });
+
+                const res = await axiosClient.get("/users/details");
+                dispatch(saveUser(res.data.data.personalInfo));
+                setGmgPartnerPopup(true);
+              }
+            }
+          }
+        }
+        return;
+      };
+
+      checkGmgWelcomeBonus();
+    } catch (error) {
+      console.error(error);
+      return;
+    }
   }, [user]);
 
   const handleAddToCart = id => {
