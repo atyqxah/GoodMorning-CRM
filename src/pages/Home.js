@@ -20,7 +20,8 @@ import { objectToURLSearchParamsString } from "../utils/axiosHelper";
 import { startOfMonth } from "date-fns";
 import cardGold from "../assets/icons/Layer_1(7).png";
 import cardClassic from "../assets/icons/Layer_1(5).png";
-import welcomeImg from "../assets/goodmorningPartner.png";
+import tngLogo from "../assets/MicrosoftTeams-image (8) 1(1).png";
+import prizeHolder from "../assets/prizeholder.png";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 
@@ -537,11 +538,25 @@ const Home = () => {
         centered
       >
         <div style={{ textAlign: "center" }}>
-          <img src={welcomeImg} alt="welcome" style={{ maxWidth: "80%" }} />
+          <div style={{ position: "relative", height: "250px" }}>
+            <img src={prizeHolder} alt="holder" style={{ position: "absolute", left: 0, top: 0, width: "100%" }} />
+            <img
+              src={tngLogo}
+              alt="tng"
+              style={{
+                position: "absolute",
+                left: "50%",
+                top: "50%",
+                transform: "translate(-50%, -50%)",
+                width: "35%"
+              }}
+            />
+          </div>
+          <h3 className="m-0 p-0" style={{ fontSize: "24px", fontWeight: 700 }}>
+            Welcome Reward
+          </h3>
 
-          <h3 className="m-0 p-0 mt-2">Welcome Reward</h3>
-
-          <p className="m-0 p-0 mt-2">
+          <p className="m-0 p-0 mt-1" style={{ fontSize: "14px" }}>
             Welcome to GoodMorning Loyalty!
             <br />
             As a token of appreciation, we present
@@ -549,9 +564,19 @@ const Home = () => {
             you with
           </p>
 
-          <h2 className="m-0 p-0 mt-2">10 Points!</h2>
+          <h2 className="m-0 p-0 mt-1" style={{ fontSize: "32px", fontWeight: "bolder" }}>
+            RM5 TnG PIN!
+          </h2>
 
-          <Button type="button" className="landing-btn" onClick={() => setGmgPartnerPopup(false)}>
+          <Button
+            type="button"
+            className="landing-btn"
+            style={{ fontSize: "20px" }}
+            onClick={() => {
+              setGmgPartnerPopup(false);
+              navigate("/pointShop", { state: "reward" });
+            }}
+          >
             Claim!
           </Button>
         </div>
