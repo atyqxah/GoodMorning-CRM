@@ -33,40 +33,40 @@ const Home = () => {
   const dispatch = useDispatch();
   const [construction, setConstruction] = useState(false);
   const [allApproved, setAllApproved] = useState([]);
-  const [receipts, setReceipts] = useState([]);
+  // const [receipts, setReceipts] = useState([]);
   const [shopItems, setShopItems] = useState([]);
-  const currDate = new Date();
-  const currMonth = currDate.getMonth();
-  const allMonths = [
-    t("January"),
-    t("February"),
-    t("March"),
-    t("April"),
-    t("May"),
-    t("June"),
-    t("July"),
-    t("August"),
-    t("September"),
-    t("October"),
-    t("November"),
-    t("December")
-  ];
-  const getCurrMonth = allMonths[currMonth];
+  // const currDate = new Date();
+  // const currMonth = currDate.getMonth();
+  // const allMonths = [
+  //   t("January"),
+  //   t("February"),
+  //   t("March"),
+  //   t("April"),
+  //   t("May"),
+  //   t("June"),
+  //   t("July"),
+  //   t("August"),
+  //   t("September"),
+  //   t("October"),
+  //   t("November"),
+  //   t("December")
+  // ];
+  // const getCurrMonth = allMonths[currMonth];
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [userCart, setUserCart] = useState([]);
   const [gmgPartnerPopup, setGmgPartnerPopup] = useState(false);
 
-  const handleChange = value => {
-    const monthApproved =
-      allApproved &&
-      allApproved.length &&
-      allApproved.filter(e => {
-        const date = new Date(e.approvedAt);
-        // console.log(date.getMonth());
-        return date.getMonth() === value;
-      });
-    setReceipts(monthApproved);
-  };
+  // const handleChange = value => {
+  //   const monthApproved =
+  //     allApproved &&
+  //     allApproved.length &&
+  //     allApproved.filter(e => {
+  //       const date = new Date(e.approvedAt);
+  //       // console.log(date.getMonth());
+  //       return date.getMonth() === value;
+  //     });
+  //   setReceipts(monthApproved);
+  // };
 
   useEffect(() => {
     if (!localtoken) navigate("/landing");
@@ -135,20 +135,25 @@ const Home = () => {
         const stringQuery = objectToURLSearchParamsString(query);
 
         const res = await axiosClient.get("/campaign-entries?" + stringQuery);
+        const approvedReceipts = res.data.data.filter(
+          entry => entry.type === "RECEIPT" && entry.receipts[0].status === "APPROVED" && entry.status === "COMPLETED"
+        );
 
-        if (Array.isArray(res.data.data)) {
-          let approvedReceiptData = res.data.data.filter(e => e.receipts[0].status === "APPROVED");
-          setAllApproved(approvedReceiptData);
-          const defaultApproved = res.data.data.filter(e => {
-            const date = new Date(e.approvedAt);
-            return date.getMonth() === currMonth && e.receipts[0].status === "APPROVED";
-          });
-          setReceipts(defaultApproved);
-        } else {
-          console.error("fetchUserUploadReceiptCampaignEntries: Invalid response data");
-        }
+        setAllApproved(approvedReceipts);
+
+        // if (Array.isArray(res.data.data)) {
+        //   let approvedReceiptData = res.data.data.filter(e => e.receipts[0].status === "APPROVED");
+        //   setAllApproved(approvedReceiptData);
+        //   const defaultApproved = res.data.data.filter(e => {
+        //     const date = new Date(e.approvedAt);
+        //     return date.getMonth() === currMonth && e.receipts[0].status === "APPROVED";
+        //   });
+        //   setReceipts(defaultApproved);
+        // } else {
+        //   console.error("fetchUserUploadReceiptCampaignEntries: Invalid response data");
+        // }
       };
-      fetchUserUploadReceiptCampaignEntries("d79ffd4f-cde4-427d-b454-9a8426c2eab9");
+      fetchUserUploadReceiptCampaignEntries(process.env.REACT_APP_CAMPAIGN_ID);
     }
   }, []);
 
@@ -230,7 +235,7 @@ const Home = () => {
   useEffect(() => {
     try {
       const checkGmgWelcomeBonus = async () => {
-        if (user && user.registeredByRetailerId) {
+        if (user && user.registeredByRetailerId && allApproved.length) {
           // get campaign id by retailer id
           const campaignRes = await axiosClient.get(
             `/campaigns?retailerId=${user.registeredByRetailerId}&type=GENERAL`
@@ -275,7 +280,7 @@ const Home = () => {
       console.error(error);
       return;
     }
-  }, [user]);
+  }, [user, allApproved]);
 
   const handleAddToCart = id => {
     // Prevent multiple clicks while the action is processing
@@ -393,80 +398,7 @@ const Home = () => {
             <p>Long</p>
           </div>
         </div>
-        {/* <div className='grey-box px-3'>
-          <div className="mt-1 d-flex">
-            <h2 style={{ fontSize: '20px', fontWeight: '600' }}>{t('My Submissions')}</h2>
-            <Select
-              defaultValue={t(getCurrMonth)}
-              style={{
-                marginLeft: 'auto',
-                fontWeight: 600,
-                width: 90,
-              }}
-              virtual={false}
-              onChange={handleChange}
-              options={[
-                {
-                  value: 0,
-                  label: t('January'),
-                },
-                {
-                  value: 1,
-                  label: t('February'),
-                },
-                {
-                  value: 2,
-                  label: t('March'),
-                },
-                {
-                  value: 3,
-                  label: t('April'),
-                },
-                {
-                  value: 4,
-                  label: t('May'),
-                },
-                {
-                  value: 5,
-                  label: t('June'),
-                },
-                {
-                  value: 6,
-                  label: t('July'),
-                },
-                {
-                  value: 7,
-                  label: t('August'),
-                },
-                {
-                  value: 8,
-                  label: t('September'),
-                },
-                {
-                  value: 9,
-                  label: t('October'),
-                },
-                {
-                  value: 10,
-                  label: t('November'),
-                },
-                {
-                  value: 11,
-                  label: t('December'),
-                },
-              ]}
-            />
-          </div>
-          <div className="pb-1 d-flex mt-1 xs-t" style={{ alignItems: 'center', justifyContent: 'left' }}>
-            <span className="small-t no-wrap">{t('Get 2X Points for First 3 Purchases of the Month')}</span>
-          </div>
-          <div className="pb-2 d-flex" style={{ alignItems: 'center' }}>
-            <div className={`approved-bar ${receipts.length >= 1 ? 'highlight-bar' : ''}`}></div>
-            <div className={`approved-bar ${receipts.length >= 2 ? 'highlight-bar' : ''}`}></div>
-            <div className={`approved-bar ${receipts.length >= 3 ? 'highlight-bar' : ''}`}></div>
-            <h4 className="ml-2 t-orange">{receipts.length ? receipts.length : 0}/3</h4>
-          </div>
-        </div> */}
+
         <div className="d-flex px-2">
           <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1">
             {t("Popular Rewards")}
