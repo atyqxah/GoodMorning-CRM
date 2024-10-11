@@ -235,7 +235,7 @@ const Home = () => {
   useEffect(() => {
     try {
       const checkGmgWelcomeBonus = async () => {
-        if (user && user.registeredByRetailerId && allApproved.length) {
+        if (user && user.registeredByRetailerId) {
           // get campaign id by retailer id
           const campaignRes = await axiosClient.get(
             `/campaigns?retailerId=${user.registeredByRetailerId}&type=GENERAL`
@@ -250,8 +250,10 @@ const Home = () => {
             if (campaignValidRes.data) {
               const isValid = campaignValidRes.data.data.isValid;
 
-              if (isValid) {
-                // is valid for bonus
+              if (isValid) setGmgPartnerPopup(true);
+
+              if (isValid && allApproved.length) {
+                // is valid for bonus and got approved receipt
                 // create campaign entry
                 const type = campaign.type;
                 const rewardId = campaign.rewardId;
@@ -267,7 +269,6 @@ const Home = () => {
 
                 const res = await axiosClient.get("/users/details");
                 dispatch(saveUser(res.data.data.personalInfo));
-                setGmgPartnerPopup(true);
               }
             }
           }
