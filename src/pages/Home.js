@@ -54,7 +54,7 @@ const Home = () => {
   // const getCurrMonth = allMonths[currMonth];
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [userCart, setUserCart] = useState([]);
-  const [gmgPartnerPopup, setGmgPartnerPopup] = useState(true);
+  const [gmgPartnerPopup, setGmgPartnerPopup] = useState(false);
 
   // const handleChange = value => {
   //   const monthApproved =
