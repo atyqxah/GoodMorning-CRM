@@ -54,7 +54,7 @@ const Home = () => {
   // const getCurrMonth = allMonths[currMonth];
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [userCart, setUserCart] = useState([]);
-  const [gmgPartnerPopup, setGmgPartnerPopup] = useState(false);
+  const [gmgPartnerPopup, setGmgPartnerPopup] = useState(true);
 
   // const handleChange = value => {
   //   const monthApproved =
@@ -250,7 +250,36 @@ const Home = () => {
             if (campaignValidRes.data) {
               const isValid = campaignValidRes.data.data.isValid;
 
-              if (isValid) setGmgPartnerPopup(true);
+              if (isValid) {
+                const dateKey = "localDate";
+                const localDate = localStorage.getItem(dateKey);
+                if (!localDate) {
+                  localStorage.setItem(dateKey, new Date().toString());
+                  setGmgPartnerPopup(true);
+                } else {
+                  const previousDate = new Date(localDate);
+                  const currentDate = new Date(17);
+                  const checkHrDiff = (date1, date2) => {
+                    const startDate = new Date(date1);
+                    const endDate = new Date(date2);
+                    const ms = 1000;
+                    const s = 60;
+                    const m = 60;
+                    // const h = 24;
+
+                    const timeDiff = endDate - startDate;
+                    // const dayDiff = timeDiff / (ms * s * m * h);
+                    const hrDiff = timeDiff / (ms * s * m);
+                    return hrDiff;
+                  };
+
+                  const hourDifference = checkHrDiff(previousDate, currentDate);
+                  if (hourDifference >= 12) {
+                    localStorage.setItem(dateKey, new Date().toString());
+                    setGmgPartnerPopup(true);
+                  }
+                }
+              }
 
               if (isValid && allApproved.length) {
                 // is valid for bonus and got approved receipt
@@ -492,9 +521,7 @@ const Home = () => {
           <p className="m-0 p-0 mt-1" style={{ fontSize: "14px" }}>
             Welcome to GoodMorning Loyalty!
             <br />
-            As a token of appreciation, we present
-            <br />
-            you with
+            Complete your first submission to redeem
           </p>
 
           <h2 className="m-0 p-0 mt-1" style={{ fontSize: "32px", fontWeight: "bolder" }}>
@@ -507,7 +534,7 @@ const Home = () => {
             style={{ fontSize: "20px" }}
             onClick={() => {
               setGmgPartnerPopup(false);
-              navigate("/pointShop", { state: "reward" });
+              navigate("/upload", { state: "reward" });
             }}
           >
             Claim!

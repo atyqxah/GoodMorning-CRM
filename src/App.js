@@ -1,10 +1,10 @@
-import './App.css';
+import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Navigate } from "react-router-dom";
 
 import { Suspense, lazy, useEffect, useState } from "react";
 import "./App.css";
-import i18n from './utils/i18n.js';
+import i18n from "./utils/i18n.js";
 
 const Loading = lazy(() => import("./components/Loading.js"));
 const Landing = lazy(() => import("./pages/Landing.js"));
@@ -46,9 +46,9 @@ function App() {
   }, [language]);
 
   return (
-    <div className="App" >
+    <div className="App">
       {" "}
-      <BrowserRouter basename='/loyalty'>
+      <BrowserRouter basename="/loyalty">
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/landing" element={<Landing />} />
@@ -79,7 +79,7 @@ function App() {
           </Routes>
         </Suspense>
       </BrowserRouter>
-    </div >
+    </div>
   );
 }
 
