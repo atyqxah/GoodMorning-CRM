@@ -344,7 +344,7 @@ const Home = () => {
                   }
                   disabled={true}
                 />
-                <p style={{ marginTop: "-5px", fontWeight: "600" }} className="t-lgrey xs-t align-right">
+                <p style={{ marginTop: "-5px", fontWeight: "600", fontSize: "10px" }} className="t-lgrey xs-t align-right montserrat">
                   {user?.totalUnitsEarnedLastCycle >= 1201
                     ? ""
                     : user?.tier?.name === "Classic"
@@ -361,7 +361,7 @@ const Home = () => {
               </div>
             </div>
             <div className="d-flex mt-1">
-              <img src={personIcon} className="fit-contain" style={{ width: "12px" }} alt="" />
+              <img src={personIcon} className="fit-contain" style={{ width: "12px", alignSelf: "center"}} alt="" />
               <span className="bauhaus ml-2" style={{ fontSize: "20px", alignSelf: "center" }}>
                 {user?.referralCode}
               </span>
@@ -369,45 +369,45 @@ const Home = () => {
               <img
                 src={coin}
                 className="fit-contain"
-                style={{ alignSelf: "end", width: "32px", marginLeft: "auto" }}
+                style={{ alignSelf: "center", width: "32px", marginLeft: "auto" }}
                 alt=""
               />
-              <h1 className="ml-1 bauhaus">{user?.totalUnitsBalance}</h1>
+              <h1 className="ml-1 bauhaus" style={{fontSize: "40px", alignSelf: "center"}}>{user?.totalUnitsBalance}</h1>
             </div>
           </div>
         </div>
         <div className="d-flex px-3 justify-content-between">
           <div onClick={() => navigate("/pointShop", { state: "point" })} className="features-container px-1 py-1">
-            <img src={pointShopImg} alt="" />
+            <img src={pointShopImg} alt="point-shop" />
+          </div>
+          <div onClick={() => navigate("/referral")} className="features-container px-1 py-1">
+            <img src={referImg} alt="refer" />
           </div>
           <div onClick={() => setConstruction(true)} className="features-container px-1 py-1">
-            <img src={referImg} alt="" />
+            <img src={badgesImg} alt="badges" />
           </div>
-          <div onClick={() => setConstruction(true)} className="features-container px-1 py-1">
-            <img src={badgesImg} alt="" />
-          </div>
-          <div onClick={() => navigate("/huatlonglong")} className="features-container">
-            <img src={huatLong} style={{ width: "100%" }} alt="" />
+          <div className="features-container">
+            <img src={huatLong} style={{ width: "100%" }} alt="huatlong" />
           </div>
         </div>
-        <div style={{ marginTop: "5px" }} className="px-3 d-flex justify-content-between small-t align-center">
-          <p>{t("PointShop")}</p>
-          <p>{t("ReferEarn")}</p>
-          <p>{t("Badges")}</p>
+        <div style={{ marginTop: "5px" }} className="px-3 d-flex small-t align-center justify-content-between">
+          <p className="montserrat" style={{fontSize: "12px"}}>{t("PointShop")}</p>
+          <p className="montserrat" style={{fontSize: "12px"}}>{t("ReferEarn")}</p>
+          <p className="montserrat" style={{fontSize: "12px"}}>{t("Badges")}</p>
           <div style={{ marginRight: "5px" }}>
-            <p>Huat Long</p>
-            <p>Long</p>
+            <p className="montserrat" style={{fontSize: "12px"}}>Huat Long</p>
+            <p className="montserrat" style={{fontSize: "12px"}}>Long</p>
           </div>
         </div>
 
         <div className="d-flex px-2">
-          <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1">
+          <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1 montserrat">
             {t("Popular Rewards")}
           </h2>
           <span
             onClick={() => navigate("/pointShop")}
-            className="cursor-pointer t-lgrey xs-t mt-2"
-            style={{ marginLeft: "auto" }}
+            className="cursor-pointer t-lgrey xs-t mt-2 montserrat"
+            style={{ marginLeft: "auto", fontSize: "10px"}}
           >
             {t("View All")}
           </span>
@@ -429,7 +429,7 @@ const Home = () => {
                           alt=""
                         />
                       </div>
-                      <p className="align-left font-weight-bold small-t">{e.name}</p>
+                      <p className="align-left font-weight-bold small-t montserrat" style={{fontSize: "12px"}}>{e.name}</p>
                       <p
                         className="align-left font-weight-boldish t-grey mb-1"
                         style={{ marginTop: "5px", fontSize: "10px" }}
@@ -437,7 +437,7 @@ const Home = () => {
                         {e.reward.description}
                       </p>
                       <div className="d-flex justify-content-between">
-                        <span className="align-left xs-t">
+                        <span className="align-left xs-t montserrat" style={{fontSize: "10px"}}>
                           {e.reward.rewardValue} {t("pts")}
                         </span>
                         <div

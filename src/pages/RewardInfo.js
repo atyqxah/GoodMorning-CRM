@@ -1,4 +1,4 @@
-import { Button, Modal, message } from 'antd';
+import { Button, Modal, message, Tabs} from 'antd';
 import React, { useEffect, useState } from 'react';
 import {
   useNavigate,
@@ -21,10 +21,91 @@ const RewardInfo = () => {
   const [tncPopup, setTncPopup] = useState(false)
   const product = location.state.reward.category[0] === 'Product' || location.state.reward.category[0] === 'Refill Pack'
   const localtoken = localStorage.getItem('user-token');
+  const [activeKey, setActiveKey] = useState('2');
+  const tabItems = [
+    {
+      key: '1',
+      label: <p
+        style={{
+          color: 'black',
+          fontWeight: '600',
+        }}
+        className="fontSize-16 montserrat-16"
+        >
+        {t('ProductInfo')}
+        </p>,
+      children:  <div>
+      <ol
+        className='t-grey montserrat-14'
+        style={{
+          color: '#424242',
+          padding: '0 20px',
+          fontSize: '14px',
+          textAlign: 'justify',
+          textJustify: 'auto',
+          fontWeight: '400',
+          marginBottom: '60px',
+        }}
+      >
+        <li className="my-1">
+          {t('Go to your shopping cart and select your purchases to "Check Out".')}
+        </li>
+        <li className="my-1">{t('At the Checkout page.')}</li>
+        <li className="my-1">
+          {t('Enter your promotion code on the Gift Card in the "Enter Voucher Code" field and tap on the "Apply" button to redeem your Gift Card.')}
+        </li>
+        <li className="my-1">
+          {t('Once applied, continue to check out by tapping on the "Proceed to Checkout" button for the website or "Place Order" button to continue the payment and complete the purchase.')}
+        </li>
+      </ol>
+    </div>,
+    },
+    {
+      key: '2',
+      label: <p
+      style={{ fontWeight: '500' }}
+      className="montserrat-16 t-lgrey"
+    >
+      {t('T&C')}
+    </p>,
+      children:  <div>
+      <h4 className='t-grey mt-1 align-left'>{t('Terms and Conditions')}</h4>
+      <ul
+        className='t-grey px-2 small-t montserrat-14'
+        style={{
+          color: '#424242',
+          textAlign: 'justify',
+          textJustify: 'auto',
+          fontWeight: '400',
+          marginBottom: '60px',
+        }}
+      >
+        <li className="my-1">
+          {t('Only ONE (1) Reload PIN Reward can be used per reload')}.
+        </li>
+        <li className="my-1">{t('To utilize the Reload Pin, log in on the microsite. At "Rewards", tap on the "View Now" button under your rewards. Then, tap on the copy icon next to the Voucher Code of the respective rewards and follow the steps provided')}.</li>
+        <li className="my-1">
+          {t('Used Reload Pin Reward are non-reversible. Once used, the amount is not exchangeable nor refundable for credits, cash or such replacement in part or in full.')}
+        </li>
+        <li className="my-1">
+          {t('TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign.')}
+        </li>
+        <li className="my-1">
+          {t('Reload Pin will be expired on')} <span className="t-red">31 May 2023.</span>
+        </li>
+      </ul>
+    </div>,
+    },
+
+  ];
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
   }, [])
+
+  const handleChange = (key) => {
+    setActiveKey(key);
+};
 
 
   const handleAddToCart = () => {
@@ -74,14 +155,14 @@ const RewardInfo = () => {
         boxShadow: ' 0px 0px 4px 0px rgba(0, 0, 0, 0.25)',
       }}>
         <h1
-          className="mt-2 align-left"
+          className="mt-2 align-left montserrat"
           style={{ fontSize: '24px' }}
         >
           {product ? `GoodMorning® ${location.state.name}` : location?.state?.name}
         </h1>
         {product ? <img src={pickupAvailable} className='fit-contain half-width align-left d-block my-1' alt="" />
           : null}
-        <div className="mt-1">
+        {product ? <div className="mt-1">
           <div style={{ justifyContent: 'space-between', display: 'flex' }}>
             <div>
               <p
@@ -89,50 +170,15 @@ const RewardInfo = () => {
                   color: product ? 'black' : '#777',
                   fontWeight: '600',
                 }}
-                className="fontSize-16"
+                className="fontSize-16 montserrat-16"
               // onClick={() => handleToggleType('Product')}
               >
                 {t('ProductInfo')}
               </p>
             </div>
-            {product ? null :
-              <p
-                style={{ fontWeight: '500' }}
-                className="montserrat t-lgrey"
-                onClick={() => setTncPopup(true)}
-              >
-                {t('T&C')}
-              </p>
-            }
           </div>
-          {product ? <div className='mt-1'><p className='align-left t-grey'>Plant-Based Complete Nutrition Beverage, 18 Multi-grains, 28 Vitamins and Minerals, Protein + CaHMB, High Dietary Fibre, Omega 3 & 6, Lutein, Prebiotics FOS, Low GI, Gluten Free, Lactose Free, Cholesterol Free, No 1 Multi-Grain Beverage Brand in Malaysia</p></div> : (
-            <div>
-              <ol
-                className='t-grey'
-                style={{
-                  color: '#424242',
-                  padding: '0 20px',
-                  fontSize: '14px',
-                  textAlign: 'justify',
-                  textJustify: 'auto',
-                  fontWeight: '400',
-                  marginBottom: '60px',
-                }}
-              >
-                <li className="my-1">
-                  {t('Go to your shopping cart and select your purchases to "Check Out".')}
-                </li>
-                <li className="my-1">{t('At the Checkout page.')}</li>
-                <li className="my-1">
-                  {t('Enter your promotion code on the Gift Card in the "Enter Voucher Code" field and tap on the "Apply" button to redeem your Gift Card.')}
-                </li>
-                <li className="my-1">
-                  {t('Once applied, continue to check out by tapping on the "Proceed to Checkout" button for the website or "Place Order" button to continue the payment and complete the purchase.')}
-                </li>
-              </ol>
-            </div>
-          )}
-        </div>
+          {product ? <div className='mt-1'><p className='align-left t-grey montserrat-14'>Plant-Based Complete Nutrition Beverage, 18 Multi-grains, 28 Vitamins and Minerals, Protein + CaHMB, High Dietary Fibre, Omega 3 & 6, Lutein, Prebiotics FOS, Low GI, Gluten Free, Lactose Free, Cholesterol Free, No 1 Multi-Grain Beverage Brand in Malaysia</p></div> : null}
+        </div> :  <Tabs activeKey={activeKey} items={tabItems} onChange={handleChange} />}
       </div>
 
       <div className="add-to-cart-container">
@@ -145,15 +191,15 @@ const RewardInfo = () => {
           }}
         >
           <div className="ml-3">
-            <span className='bauhaus font-weight-bold' style={{ fontSize: '48px' }}>
+            <span className='montserrat font-weight-bold' style={{ fontSize: '48px' }}>
               {location?.state?.reward?.rewardValue}
             </span>
             <span
-              className='bauhaus'
+              className='montserrat'
               style={{
                 fontWeight: 'none',
                 marginLeft: '5px',
-                fontSize: '24px',
+                fontSize: '32px',
               }}
             >
               {t('pts')}
@@ -189,7 +235,7 @@ const RewardInfo = () => {
                   borderRadius: '5px',
                   fontWeight: '500',
                 }}
-                className="align-center t-orange"
+                className="align-center t-orange montserrat-16"
                 onClick={() => {
                   setIsAddingToCart(true);
                   handleAddToCart();
@@ -228,7 +274,7 @@ const RewardInfo = () => {
         <div>
           <h4 className='t-grey mt-1 align-left'>{t('Terms and Conditions')}</h4>
           <ul
-            className='t-grey px-2 small-t'
+            className='t-grey px-2 small-t montserrat-14'
             style={{
               color: '#424242',
               textAlign: 'justify',

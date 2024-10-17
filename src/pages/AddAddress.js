@@ -45,7 +45,6 @@ const AddAddress = () => {
       });
       if (res) {
         // console.log(res.data)
-        console.log(location)
         if (location.state && location.state.item === 'PRODUCT') {
           const buyItem = axiosClient
             .post('/orders', {
@@ -58,7 +57,6 @@ const AddAddress = () => {
             navigate('/success')
           }
         } else {
-          console.log("passed")
           setDisabled(true)
           setSuccess(true);
         }
@@ -102,7 +100,7 @@ const AddAddress = () => {
     <div className="px-3" style={{ paddingBottom: '80px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 className="bauhaus">{t("Delivery Details")}</h2>
+        <h2 className="bauhaus" style={{fontSize: "27px"}}>{t("Delivery Details")}</h2>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -110,7 +108,7 @@ const AddAddress = () => {
       </div>
       <WhatsAppHotline />
 
-      <p className="align-left mt-2">{t('DeliveryAddress')}</p>
+      <p className="align-left mt-2 montserrat" style={{fontSize: "16px"}}>{t('DeliveryAddress')}</p>
       <Form
         layout="vertical"
         name="add_update_address"
@@ -123,7 +121,7 @@ const AddAddress = () => {
             <Form.Item
               name="name"
               label={
-                <label className="form-item-label">{t('Name')}</label>
+                <label className="form-item-label montserrat-14">{t('Name')}</label>
               }
               rules={[
                 { validator },
@@ -135,9 +133,10 @@ const AddAddress = () => {
               ]}
             >
               <Input
-                className="receipt-input"
+                className="receipt-input montserrat"
                 type="text"
                 placeholder={t('Enter your name')}
+                style={{fontSize: "12px"}}
                 required
               // onChange={isName}
               />
@@ -145,7 +144,7 @@ const AddAddress = () => {
             <Form.Item
               name="number"
               label={
-                <label className="form-item-label">
+                <label className="form-item-label montserrat-14">
                   {t('MobileNumber')}
                 </label>
               }
@@ -158,9 +157,10 @@ const AddAddress = () => {
               ]}
             >
               <Input
-                className="receipt-input"
+                className="receipt-input montserrat"
                 // type="number"
                 placeholder={t("Enter your mobile number")}
+                style={{fontSize: "12px"}}
                 required
               // onChange={isNumber}
               />
@@ -168,7 +168,7 @@ const AddAddress = () => {
             <Form.Item
               name="line1"
               label={
-                <label className="form-item-label">{t('Line1')}</label>
+                <label className="form-item-label montserrat-14">{t('Line1')}</label>
               }
               rules={[
                 {
@@ -179,15 +179,16 @@ const AddAddress = () => {
               style={{ color: 'red' }}
             >
               <Input
-                className="receipt-input"
+                className="receipt-input montserrat"
                 type="text"
                 placeholder={t('EnterLine1')}
                 required
+                style={{fontSize: "12px"}}
               />
             </Form.Item>
             <Form.Item name="line2"
               label={
-                <label className="form-item-label">{t("Line2")}</label>
+                <label className="form-item-label montserrat-14">{t("Line2")}</label>
               }
               rules={[
                 {
@@ -197,9 +198,10 @@ const AddAddress = () => {
               ]}
             >
               <Input
-                className="receipt-input"
+                className="receipt-input montserrat"
                 type="text"
                 placeholder={t('EnterLine2')}
+                style={{fontSize: "12px"}}
               />
             </Form.Item>
 
@@ -210,7 +212,7 @@ const AddAddress = () => {
               <Form.Item
                 name="city"
                 label={
-                  <label className="form-item-label">{t('City')}</label>
+                  <label className="form-item-label montserrat-14">{t('City')}</label>
                 }
                 rules={[
                   {
@@ -222,10 +224,11 @@ const AddAddress = () => {
                 className="w-100 ms-2"
               >
                 <Input
-                  className="receipt-input"
+                  className="receipt-input montserrat"
                   type="text"
                   placeholder={t("City")}
                   required
+                  style={{fontSize: "12px"}}
                 // onChange={isCity}
                 />
               </Form.Item>
@@ -233,7 +236,7 @@ const AddAddress = () => {
               <Form.Item
                 name="postcode"
                 label={
-                  <label className="form-item-label">
+                  <label className="form-item-label montserrat-14">
                     {t('ZIP / Postcode')}
                   </label>
                 }
@@ -246,10 +249,11 @@ const AddAddress = () => {
                 ]}
               >
                 <Input
-                  className="receipt-input"
+                  className="receipt-input montserrat"
                   type="number"
                   placeholder={t('Postcode')}
                   required
+                  style={{fontSize: "12px"}}
                 // onChange={isPostcode}
                 />
               </Form.Item>
@@ -259,7 +263,8 @@ const AddAddress = () => {
             disabled={disabled}
             loading={loading}
             htmlType="submit"
-            className="landing-btn"
+            className="landing-btn montserrat"
+            style={{fontSize: "18px"}}
           >
             {t('Save')}
           </Button>

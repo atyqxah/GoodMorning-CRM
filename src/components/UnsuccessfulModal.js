@@ -17,8 +17,8 @@ const UnsuccessModal = ({ unsuccess, setUnsuccess }) => {
         <div className="align-center pos-rel pt-2">
           <img src={failImg} className="pos-abs d-block" style={{ top: '-32%', left: '40%' }} alt="" />
           <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">{t('Unsuccessful')}</h2>
-          <p>{t("AlreadyRegister")}</p>
-          <Button onClick={() => setUnsuccess(false)} className='landing-btn'>
+          <p className="montserrat-14">{t("AlreadyRegister")}</p>
+          <Button onClick={() => setUnsuccess(false)} className='landing-btn montserrat' style={{fontSize: "18px"}}>
             {t('Done')}
           </Button>
         </div>

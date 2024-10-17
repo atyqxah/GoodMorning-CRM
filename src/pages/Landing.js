@@ -21,24 +21,25 @@ const Landing = () => {
         {slide === 1 ?
           <>
             <img src={slide1} alt="" />
-            <p className="bauhaus" style={{ fontSize: '34px' }}>{t("Welcome")}</p>
-            <p className="mt-2 small-t">{t("Landing1")}​</p>
+            <p className="bauhaus" style={{ fontSize: '36px' }}>{t("Welcome")}</p>
+            <p className="mt-2 small-t montserrat" style={{fontSize: "14px", width: "90%", margin: "0 auto"}}>{t("Landing1")}​</p>
           </> : null}
         <WhatsAppHotline />
 
         {slide === 2 ?
           <>
             <img style={{ width: '72%', marginTop: '10%' }} src={slide2} alt="" />
-            <p className="bauhaus" style={{ fontSize: '34px' }}>{t("Upload Receipt")}</p>
-            <p className="mt-2 small-t">{t("Landing2")}​</p>
+            <p className="bauhaus" style={{ fontSize: '36px' }}>{t("Upload Receipt")}</p>
+            <p className="mt-2 small- montserrat" style={{fontSize: '14px'}}>{t("Landing2")}​</p>
           </> : null}
         {slide === 3 ?
           <>
             <img style={{ width: '72%', marginTop: '10%' }} src={slide3} alt="" />
-            <p className="bauhaus" style={{ fontSize: '34px' }}>{t('Collect Points')}</p>
-            <p className="mt-2 small-t">{t("Landing3")}​</p>
+            <p className="bauhaus" style={{ fontSize: '36px' }}>{t('Collect Points')}</p>
+            <p className="mt-2 small-t montserrat" style={{fontSize: "14px"}}>{t("Landing3")}​</p>
           </> : null}
-        <Button className="landing-btn"
+        <Button className="landing-btn montserrat"
+         style={{fontSize: slide < 3 ? "16px" : "18px"}}
           onClick={() => {
             if (slide < 3) setSlide(slide + 1);
             else navigate("/login" + urlQuery);

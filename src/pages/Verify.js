@@ -32,6 +32,7 @@ const Verify = () => {
   const [loading, setLoading] = useState(false);
   const [fail, setFail] = useState(false)
   const queryString = location.search;
+  const [registerParams, setRegisterParams] = useState(null)
 
   const inputStyle = {
     border: "none",
@@ -85,7 +86,7 @@ const Verify = () => {
         setLoading(false)
         setSuccess(true)
         if (IDENTITY === 'REGISTER') {
-          navigate('/register' + queryString, { state: { ...location.state, ...data, referralCode: location.state?.referralCode, identity: location.state?.identity } })
+          setRegisterParams({ ...location.state, ...data, referralCode: location.state?.referralCode, identity: location.state?.identity })
         } else {
           // navigate('/home')
           dispatch(saveToken(res.data.token))
@@ -123,9 +124,9 @@ const Verify = () => {
 
   return (
     <div className="px-2">
-      <h3 className='bauhaus mt-5'>{t('OTP Verification')}</h3>
-      <img src={verifyImg} className='mt-5 half-width fit-contain' alt="" />
-      <p className='px-3 small-t align-center mt-3'>{t('Please enter the verification code that was sent to')} <span className="font-weight-bold">{location.state?.phone}</span>.</p>
+      <h3 className='bauhaus mt-5' style={{fontSize: "27px"}}>{t('OTP Verification')}</h3>
+      <img src={verifyImg} className='mt-5 fit-contain' style={{width: "234px", height: "234px"}} alt="" />
+      <p className='px-3 small-t align-center mt-3 montserrat' style={{fontSize: "16px"}}>{t('Please enter the verification code that was sent to')} <span className="font-weight-bold">{location.state?.phone}</span>.</p>
       <WhatsAppHotline />
 
       <div className="login-input-container mt-5">
@@ -142,8 +143,8 @@ const Verify = () => {
           inputStyle={inputStyle}
         />
       </div>
-      <p className="t-red mt-5 mb-3 pb-2" onClick={resendOtp} style={{ marginBottom: '-20px' }}>{timer === 0 ? `${t("Resend Code")}` : `${t('Resend Code in')} ${timer}`}</p>
-      {loading ? <Spin /> : <Button htmlType="submit" onClick={verifyUser} className='landing-btn mt-1' style={{ marginTop: '0' }} disabled={otp.length !== 4}>{t('Verify')}</Button>}
+      <p className="t-red mt-5 mb-3 pb-2 montserrat" onClick={resendOtp} style={{ marginBottom: '-20px', fontSize: "16px" }}>{timer === 0 ? `${t("Resend Code")}` : `${t('Resend Code in')} ${timer}`}</p>
+      {loading ? <Spin /> : <Button htmlType="submit" onClick={verifyUser} className='landing-btn mt-1 montserrat' style={{ marginTop: '0', fontSize: "18px" }} disabled={otp.length !== 4}>{t('Verify')}</Button>}
       <Modal
         open={resendModal}
         okButtonProps={{ style: { display: 'none' } }}
@@ -154,11 +155,11 @@ const Verify = () => {
         <div className="align-center pos-rel pt-2">
           <img src={successImg} className="pos-abs d-block" style={{ top: '-32%', left: '40%' }} alt="" />
           <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">{t("Success")}!</h2>
-          <p>New one-time PIN sent.</p>
-          <p>Please check your phone for the code.</p>
+          <p className="montserrat-14" >New one-time PIN sent.</p>
+          <p className="montserrat-14">Please check your phone for the code.</p>
           <Button onClick={() => {
             setResendModal(false);
-          }} className='landing-btn'>
+          }} className='landing-btn montserrat' style={{fontSize: "18px"}}>
             {t('Done')}
           </Button>
         </div>
@@ -173,13 +174,13 @@ const Verify = () => {
         <div className="align-center pos-rel pt-2">
           <img src={failImg} className="pos-abs d-block" style={{ top: '-32%', left: '40%' }} alt="" />
           <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">{t("Unsuccessful")}</h2>
-          <p>{t('It seems like the one-time PIN you entered is incorrect. Please try again with the correct code.')}</p>
-          <Button onClick={() => setFail(false)} className='landing-btn'>
+          <p className="montserrat-14">{t('It seems like the one-time PIN you entered is incorrect. Please try again with the correct code.')}</p>
+          <Button onClick={() => setFail(false)} className='landing-btn montserrat' style={{fontSize: "18px"}}>
             {t("Done")}
           </Button>
         </div>
       </Modal>
-      <SuccessModal success={success} setSuccess={setSuccess} message={t('Your number has been verified!')} />
+      <SuccessModal success={success} setSuccess={setSuccess} message={t('Your number has been verified!')} registerParams={registerParams} />
     </div>
   )
 }

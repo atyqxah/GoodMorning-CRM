@@ -69,7 +69,7 @@ const Referral = () => {
       <div className='orange-overlay px-3'>
         <div className="d-flex justify-content-between pt-5" style={{ alignItems: 'center' }}>
           <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-          <h2 className="bauhaus">{t('Refer & Earn')}</h2>
+          <h2 className="bauhaus" style={{fontSize: "27px"}}>{t('Refer & Earn')}</h2>
           <div className="pos-rel">
             <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
             {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -80,9 +80,9 @@ const Referral = () => {
           <img src={coin} style={{ width: '15%', height: '5%' }} alt="" />
           <h1 className='ml-1 bauhaus t-orange' style={{ display: 'inline' }}>10</h1>
         </div>
-        <p className='small-t my-1 t-grey'>{t('Refer friends, get EXTRA points!')}</p>
+        <p className='small-t my-1 t-grey montserrat' style={{fontSize: "13px"}}>{t('Refer friends, get EXTRA points!')}</p>
         <div className="refer-link-container">
-          <p className='xs-t t-orange'>https://goodmorning.com.my/loyalty/login?referralCode={user?.referralCode}</p>
+          <p className='xs-t t-orange montserrat' style={{fontSize: "12px"}}>https://goodmorning.com.my/loyalty/login?referralCode={user?.referralCode}</p>
           <div
             className="px-1 center-content cursor-pointer t-white"
             style={{
@@ -96,12 +96,44 @@ const Referral = () => {
               message.success("Copied!")
             }}
           >
-            <p style={{ color: '#feeae0' }}>
+            <p style={{ color: '#feeae0', fontSize: "14px"}} className="montserrat">
               {t('Copy')}</p>
           </div>
         </div>
       </div>
-      <img src={howToEarn} className='py-3 px-3 full-width fit-contain' alt="" />
+      <div style={{display: "flex", flexDirection: "column", gap: "10px", alignItems: "flex-start", width: "70%", height: "290px", margin: "30px auto", position: "relative", wordBreak: "break-word"}}>
+        <div style={{display: "flex", justifyContent: "center", alignItems: "center", gap: "10px"}}>
+          <div className="montserrat-12" style={{background: "#FB854E", width: "18px", height: "18px", textAlign:"center", borderRadius: "50%", fontWeight: "600", display: "flex",justifyContent: "center", alignItems: "center", position: "absolute", left: "-3.5%"}}>i</div>
+        <h4 className="montserrat" style={{fontSize: "18px", color: "#300F00", fontWeight: "500", paddingLeft: "20px"}}>How does it work?</h4>
+        </div>
+        
+        <div style={{display: "flex", flexDirection: "column", borderLeft: "2px dashed #FB854E", position: "relative", width: "99%", height: "80%", marginLeft: "auto", justifyContent: "space-between"}}>
+        <div style={{display: "flex", gap: "10px"}}>
+        <div className="montserrat-12" style={{background: "#FB854E", width: "24px", height: "24px", textAlign:"center", borderRadius: "50%", fontWeight: "600", display: "flex",justifyContent: "center", alignItems: "center", position:"absolute", left:"-4.5%", padding: "10px"}}>1</div>
+        <div style={{display: "flex", flexDirection: "column",alignItems: "flex-start", paddingLeft: "20px"}}>
+        <p className="montserrat-16 pl-2" style={{color: "#300F00", fontWeight: "500"}}>Invite Your Friends</p>
+        <p className="montserrat-14 pl-2" style={{color: "#7D2700"}}>Share your referral link.</p>
+        </div>
+        </div>
+
+        <div style={{display: "flex", gap: "10px"}}>
+        <div className="montserrat-12" style={{background: "#FB854E", width: "24px", height: "24px", textAlign:"center", borderRadius: "50%", fontWeight: "600", display: "flex",justifyContent: "center", alignItems: "center", position:"absolute", left:"-4.5%"}}>2</div>
+        <div style={{display: "flex", flexDirection: "column",alignItems: "flex-start", paddingLeft: "20px"}}>
+        <p className="montserrat-16 pl-2" style={{color: "#300F00", fontWeight: "500", textAlign:"left",}}>They earn 10 points.</p>
+        <p className="montserrat-14 pl-2" style={{color: "#7D2700", textAlign:"left",}}>Your friend will earn 10 points for using your link.</p>
+        </div>
+        </div>
+
+        <div className="last-referral" style={{display: "flex", gap: "10px", position: "relative"}}>
+        <div className="montserrat-12" style={{background: "#FB854E", width: "24px", height: "24px", textAlign:"center", borderRadius: "50%", fontWeight: "600", display: "flex",justifyContent: "center", alignItems: "center", position:"absolute", left:"-4.5%"}}>3</div>
+        <div style={{display: "flex", flexDirection: "column",alignItems: "flex-start", paddingLeft: "20px"}}>
+          <p className="montserrat-16 pl-2" style={{color: "#300F00", fontWeight: "500", textAlign:"left",}}>You earn too!</p>
+          <p className="montserrat-14 pl-2" style={{color: "#7D2700", textAlign:"left",}}>For each referral you get 10 points!</p>
+        </div>
+        </div>
+        </div>
+        </div>
+      {/* <img src={howToEarn} className='py-3 px-3 full-width fit-contain' alt="" /> */}
       <WhatsAppHotline />
       <BottomBar />
     </div>

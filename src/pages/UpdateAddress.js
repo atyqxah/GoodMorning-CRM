@@ -29,7 +29,7 @@ const UpdateAddress = () => {
     if (location.state) {
       form.setFieldsValue({
         name: location.state?.name,
-        phone: location.state?.phone,
+        number: location.state?.phone,
         line1: location.state?.line1,
         line2: location.state?.line2,
         city: location.state?.city,
@@ -86,10 +86,10 @@ const UpdateAddress = () => {
   }, [])
 
   return (
-    <div className="px-3">
+    <div className="px-3" style={{marginBottom: "74px"}}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 className="bauhaus">{t('Delivery Details')}</h2>
+        <h2 className="bauhaus" style={{fontSize: "27px"}}>{t('Delivery Details')}</h2>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -97,7 +97,7 @@ const UpdateAddress = () => {
       </div>
       <WhatsAppHotline />
 
-      <p className="align-left mt-2">{t("DeliveryAddress")}</p>
+      <p className="align-left mt-2 montserrat" style={{fontSize: "16px"}}>{t("DeliveryAddress")}</p>
       <Form
         layout="vertical"
         name="add_update_address"
@@ -110,7 +110,7 @@ const UpdateAddress = () => {
             <Form.Item
               name="name"
               label={
-                <label className="form-item-label">{t('Name')}</label>
+                <label className="form-item-label montserrat-14">{t('Name')}</label>
               }
               rules={[
                 { validator },
@@ -122,9 +122,10 @@ const UpdateAddress = () => {
               ]}
             >
               <Input
-                className="receipt-input"
+                className="receipt-input montserrat"
                 type="text"
                 placeholder={t('Enter your name')}
+                style={{fontSize: "12px"}}
                 required
               // onChange={isName}
               />
@@ -148,7 +149,7 @@ const UpdateAddress = () => {
             <Form.Item
               name="number"
               label={
-                <label className="form-item-label">
+                <label className="form-item-label montserrat-14">
                   {t('MobileNumber')}
                 </label>
               }
@@ -161,10 +162,11 @@ const UpdateAddress = () => {
               ]}
             >
               <Input
-                className="receipt-input"
+                className="receipt-input montserrat"
                 // type="number"
                 placeholder={t("Enter your mobile number")}
                 required
+                style={{fontSize: "12px"}}
               // onChange={isNumber}
               />
             </Form.Item>
@@ -187,7 +189,7 @@ const UpdateAddress = () => {
             <Form.Item
               name="line1"
               label={
-                <label className="form-item-label">{t('Line1')}</label>
+                <label className="form-item-label montserrat-14">{t('Line1')}</label>
               }
               rules={[
                 {
@@ -198,15 +200,16 @@ const UpdateAddress = () => {
               style={{ color: 'red' }}
             >
               <Input
-                className="receipt-input"
+                className="receipt-input montserrat"
                 type="text"
                 placeholder={t('EnterLine1')}
+                style={{fontSize: "12px"}}
                 required
               />
             </Form.Item>
             <Form.Item name="line2"
               label={
-                <label className="form-item-label">{t('Line2')}</label>
+                <label className="form-item-label montserrat-14">{t('Line2')}</label>
               }
               rules={[
                 {
@@ -216,9 +219,10 @@ const UpdateAddress = () => {
               ]}
             >
               <Input
-                className="receipt-input"
+                className="receipt-input montserrat"
                 type="text"
                 placeholder={t('EnterLine2')}
+                style={{fontSize: "12px"}}
               />
             </Form.Item>
 
@@ -229,7 +233,7 @@ const UpdateAddress = () => {
               <Form.Item
                 name="city"
                 label={
-                  <label className="form-item-label">{t('City')}</label>
+                  <label className="form-item-label montserrat-14">{t('City')}</label>
                 }
                 rules={[
                   {
@@ -241,7 +245,8 @@ const UpdateAddress = () => {
                 className="w-100 ms-2"
               >
                 <Input
-                  className="receipt-input"
+                  className="receipt-input montserrat"
+                  style={{fontSize: "12px"}}
                   type="text"
                   placeholder="City"
                   required
@@ -252,7 +257,7 @@ const UpdateAddress = () => {
               <Form.Item
                 name="postcode"
                 label={
-                  <label className="form-item-label">
+                  <label className="form-item-label montserrat-14">
                     {t("ZIP / Postcode")}
                   </label>
                 }
@@ -265,10 +270,11 @@ const UpdateAddress = () => {
                 ]}
               >
                 <Input
-                  className="receipt-input"
+                  className="receipt-input montserrat"
                   type="number"
                   placeholder='Postcode'
                   required
+                  style={{fontSize: "12px"}}
                 // onChange={isPostcode}
                 />
               </Form.Item>
@@ -288,7 +294,8 @@ const UpdateAddress = () => {
             disabled={disabled}
             loading={loading}
             htmlType="submit"
-            className="landing-btn"
+            className="landing-btn montserrat"
+            style={{fontSize: "18px"}}
           >
             {t('Save')}
           </Button>

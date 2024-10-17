@@ -85,7 +85,7 @@ const AddressPage = () => {
     <div id='address-page' className='px-2'>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 className="bauhaus">{t('Delivery Details')}</h2>
+        <h2 className="bauhaus" style={{fontSize: "27px"}}>{t('Delivery Details')}</h2>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -104,7 +104,7 @@ const AddressPage = () => {
                 <div className="address-card">
                   <div className='align-left'>
                     <div className="d-flex justify-content-between">
-                      <p style={{ fontSize: '18px' }} className="font-weight-bold">{ele?.name || 'N/A'}</p>
+                      <p style={{ fontSize: '18px' }} className="font-weight-bold montserrat">{ele?.name || 'N/A'}</p>
                       <div
                         style={{ textAlign: 'right' }}
                         onClick={() => setIsDelete(true)}
@@ -122,13 +122,13 @@ const AddressPage = () => {
                       </div>
                     </div>
                     <p
-                      className="full-width"
-                      style={{ color: '#64656A' }}
+                      className="full-width montserrat"
+                      style={{ color: '#64656A', fontSize: "16px" }}
                     >
                       {ele.line1} {ele.line2},<br />
                       {ele.postcode}, {ele.city}
                     </p>
-                    <p className="fontSize-16" style={{ color: '#64656A' }}>
+                    <p className="fontSize-16 montserrat" style={{ color: '#64656A', fontSize: "16px" }}>
                       {ele.phone}
                     </p>
                     <div
@@ -140,7 +140,8 @@ const AddressPage = () => {
                       >
                         <FormOutlined />
                         <span
-                          style={{ marginLeft: '5px', fontWeight: '500' }}
+                          style={{ marginLeft: '5px', fontWeight: '500', fontSize: "14px"}}
+                          className="montserrat"
                         >
                           {t('EditAddress')}
                         </span>

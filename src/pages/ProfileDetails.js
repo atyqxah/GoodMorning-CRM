@@ -130,7 +130,7 @@ const ProfileDetails = () => {
     <div className="mx-4">
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img onClick={() => navigate(-1)} src={backArrow} className="fit-contain" alt="" />
-        <h3 className="bauhaus">{t('Personal Details')}</h3>
+        <h3 className="bauhaus" style={{fontSize: "27px"}}>{t('Personal Details')}</h3>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -145,11 +145,12 @@ const ProfileDetails = () => {
         name="register"
         onFinish={onFinish}
         autoComplete="off"
+        style={{marginTop: "24px", marginBottom: "74px", overflow: "auto"}}
       >
         <div className='mt-2'>
           <Form.Item
             name="name"
-            label={<label className="form-item-label">{t('Full Name')}</label>}
+            label={<label className="form-item-label montserrat" style={{fontSize: "16px"}}>{t('Full Name')}</label>}
             rules={[
               {
                 required: true, message: 'Please input your name!'
@@ -161,11 +162,11 @@ const ProfileDetails = () => {
 
           >
             <Input
-              className='receipt-input' type="text" placeholder={t('Full Name')} />
+              className='receipt-input montserrat-14' type="text" placeholder={t('Full Name')} style={{fontWeight: "500"}} />
           </Form.Item>
           <Form.Item
             name="email"
-            label={<label className="form-item-label">{t('Email Address')}</label>}
+            label={<label className="form-item-label montserrat" style={{fontSize: "16px"}}>{t('Email Address')}</label>}
             rules={[
               {
                 required: true, message: 'Please input your email!'
@@ -177,52 +178,60 @@ const ProfileDetails = () => {
             style={{ color: 'red' }}
           >
             <Input
-              className='receipt-input' type="email" placeholder={t("Email")} />
+              className='receipt-input montserrat-14' type="email" placeholder={t("Email")} style={{fontWeight: "500"}} />
           </Form.Item>
           <Form.Item
-            style={{ justifyItems: 'left' }}
-            className='mt-1 mb-2'
-            label={<label className="form-item-label">{t('Date of Birth')}</label>}
+            label={<label className="form-item-label montserrat" style={{fontSize: "16px"}}>{t('Phone Number')}</label>}
+            style={{ color: 'red' }}
+          >
+            <Input
+              className='phonenumber receipt-input montserrat-14' type="email" placeholder={userData?.phone} style={{fontWeight: "500"}} disabled/>
+          </Form.Item>
+          <Form.Item
+            style={{ justifyItems: 'left'}}
+            label={<label className="form-item-label montserrat" style={{fontSize: "16px"}}>{t('Date of Birth')}</label>}
           >
             <div className="d-flex align-items-center">
               <Input
                 type="number"
                 required
-                className='py-1'
+                className='py-1 montserrat-14'
                 placeholder='DD'
                 value={day}
-                style={{ width: '20%', border: '2px solid grey' }}
+                style={{ width: '20%', border: '2px solid grey', fontWeight: "300" }}
                 onChange={(e) => setDay(e.target.value)}
               />
               <span style={{ margin: '0 5px' }}>/</span>
               <Input
                 type="number"
                 required
-                className='py-1'
+                className='py-1 montserrat-14'
                 placeholder='MM'
                 value={month}
-                style={{ width: '20%', border: '2px solid grey' }}
+                style={{ width: '20%', border: '2px solid grey', fontWeight: "300" }}
                 onChange={(e) => setMonth(e.target.value)}
               />
               <span style={{ margin: '0 5px' }}>/</span>
               <Input
                 type="number"
                 required
-                className='py-1'
+                className='py-1 montserrat-14'
                 placeholder='YYYY'
                 value={year}
-                style={{ width: '20%', border: '2px solid grey' }}
+                style={{ width: '20%', border: '2px solid grey', fontWeight: "300" }}
                 onChange={(e) => setYear(e.target.value)}
               />
             </div>
+            
+          <span className="align-left remove-extra t-red" style={{minHeight: "24px"}}>{dateError}</span>
           </Form.Item>
-          <p className="align-left remove-extra t-red">{dateError}</p>
         </div>
-        <Form.Item className="mt-2">
+        <Form.Item>
           <Button
             loading={loading}
             htmlType="submit"
-            className="landing-btn"
+            className="landing-btn montserrat"
+            style={{marginTop: "10px", width: "100%", fontSize: "18px"}}
           >
             {t('Save')}
           </Button>
