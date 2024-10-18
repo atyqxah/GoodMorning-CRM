@@ -147,7 +147,7 @@ const CartItem = ({ data: _cartItem, setIsLoading, setUserCart, setForceRenderKe
               style={{
                 lineHeight: '30px',
               }}
-              className="ml-2 align-left full-width"
+              className="ml-2 align-left full-width montserrat"
             >
               <p
                 style={{

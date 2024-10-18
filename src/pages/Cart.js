@@ -220,7 +220,7 @@ const Cart = () => {
           className="fit-contain"
           alt=""
         />
-        <h2 style={{ marginRight: "auto" }} className="bauhaus">
+        <h2 style={{ marginRight: "auto", fontSize: "27px"}} className="bauhaus">
           {t("Cart")}
         </h2>
       </div>
@@ -261,7 +261,7 @@ const Cart = () => {
             {/* TOTAL AND POINT */}
             {user?.tier?.id === "e135f310-4e24-4b50-9d1a-eae2a1327bd2" ? (
               <div>
-                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-3">
+                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-3 montserrat">
                   <div>
                     <p style={{ fontSize: "20px", fontWeight: "300" }}>{t("Total")}: </p>
                   </div>
@@ -274,19 +274,19 @@ const Cart = () => {
               </div>
             ) : (
               <div>
-                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1">
+                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1 montserrat">
                   <div>
                     <p style={{ fontSize: "20px", fontWeight: "300" }}>{t("Subtotal")}: </p>
                   </div>
                   <div>
-                    <p style={{ fontSize: "20px" }}>
+                    <p style={{ fontSize: "20px", fontWeight: 700 }}>
                       {totalPoint} {t("Points")}
                     </p>
                   </div>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1">
-                  <div>
-                    <p style={{ fontWeight: "300" }}>
+                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1 montserrat">
+                  <div style={{display: "flex", flexDirection: "column", gap: "5px"}}>
+                    <p style={{ fontSize: "15px", fontWeight: "300" }}>
                       {" "}
                       {t("Discount")} (V{user?.tier?.name} -{user?.tier?.discountRate}%):{" "}
                     </p>
@@ -297,7 +297,7 @@ const Cart = () => {
                     </p>
                   </div>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1">
+                <div style={{ display: "flex", justifyContent: "space-between" }} className="mt-1 montserrat">
                   <div>
                     <p style={{ fontWeight: "300", fontSize: "20px" }}>{t("Total")}: </p>
                   </div>
@@ -352,8 +352,9 @@ const Cart = () => {
                       .reduce((total, cartItem) => total + parseInt(cartItem.qty), 0) >
                     3
                 }
-                className="landing-btn"
+                className="landing-btn montserrat"
                 onClick={() => setRedeem(true)}
+                style={{fontSize: "18px"}}
               >
                 {t("Checkout")}
               </Button>
@@ -392,19 +393,19 @@ const Cart = () => {
         onCancel={() => setRedeem(false)}
       >
         <div className="align-center">
-          <h2 className="mt-2">{t("Sure?")}</h2>
-          <p className="mt-1 t-grey">{t("ConfirmRedeem")}</p>
+          <h2 className="mt-2 montserrat" style={{fontSize: "20px"}}>{t("Redeem Reward")}</h2>
+          <p className="mt-1 t-grey montserrat-14">{t("ConfirmRedeem")}</p>
           <Button
             onClick={() => setRedeem(false)}
-            className="border-btn"
-            style={{ width: "40%", borderRadius: "12px", fontWeight: "700" }}
+            className="border-btn montserrat"
+            style={{ width: "40%", borderRadius: "12px", fontWeight: "700", fontSize: "18px" }}
           >
             {t("Cancel")}
           </Button>
           <Button
             onClick={handleConfirm}
-            style={{ fontWeight: "700", width: "40%", borderRadius: "12px" }}
-            className="ml-2 landing-btn"
+            style={{ fontWeight: "700", width: "40%", borderRadius: "12px", fontSize: "18px" }}
+            className="ml-2 landing-btn montserrat"
           >
             {t("Confirm")}
           </Button>

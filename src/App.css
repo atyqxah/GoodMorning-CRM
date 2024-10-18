@@ -8,8 +8,38 @@
   font-family: Bauhaus;
 }
 
+.bauhaus-27 {
+  font-family: Bauhaus;
+  font-size: 27px;
+}
+
 .montserrat {
   font-family: 'Montserrat', sans-serif;
+}
+
+.font-weight-500 {
+   font-weight: 500;
+}
+
+.montserrat-14 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+}
+
+.montserrat-16 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+}
+
+.montserrat-12 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+}
+
+.montserrat-15 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .orange-bubble-nav {
@@ -49,11 +79,12 @@
   display: flex;
   justify-content: space-evenly;
   padding: 0 20px;
-  align-items: center;
+  align-items: flex-end;
   background-color: white;
   z-index: 1000;
   object-fit: contain;
   color: #febc9e;  
+  padding-bottom: 10px;
 }
 
 #loading-container {
@@ -166,8 +197,11 @@
   box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.25);
   border-radius: 10px;
   height: fit-content;
-  max-width: 72px;
-  max-height: 72px;
+  height: 72px;
+  width: 72px;
+  display:flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .line {
@@ -630,7 +664,7 @@ input[type=number] {
   box-shadow: 0 0 0 1px #fe5000;
   width: 18px;
   height: 18px;
-  top: -5%;
+  top: -50%;
   cursor: default;
 }
 
@@ -639,7 +673,7 @@ input[type=number] {
 }
 
 .ant-input:disabled {
-  color: black;
+  color: rgba(0, 0, 0, 0.88);
 }
 
 .ant-checkbox-checked .ant-checkbox-inner {
@@ -664,7 +698,7 @@ input[type=number] {
 }
 
 .ant-select-selector {
-  font-size: 13px !important;
+  font-size: 12px !important;
   border-radius: 15px !important;
   border: 1px solid #feb695 !important;
 }
@@ -768,10 +802,43 @@ input[type=number] {
   display: none;
 }
 
+.datebox {
+  max-width: 60px;
+}
+
+.phonenumber.ant-input[disabled] {
+  background-color: transparent;
+  border: 1px solid black;
+}
+
+.phonenumber::placeholder {
+  color: rgba(0, 0, 0, 0.88);
+}
+
+.last-referral::before {
+  content: "";
+  width: 20px;
+  height: 100%;
+  border: 10px solid white;
+  position: absolute;
+  left: -3px;
+}
+
+.white-blank-slate {
+  width: 100%;
+  background-color: white;
+  position: absolute;
+  height: 100%;
+  z-index: 1;
+  bottom: 0;
+}
+
+.non-white-blank-slate {
+  position: relative;
+  z-index: 2;
+}
+
 @media screen and (max-height: 780px) {
-  .details-card {
-    transform: translateY(-0%);
-  }
   .bottom-blob {
     bottom: -11%;
   }

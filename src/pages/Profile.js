@@ -81,7 +81,7 @@ const Profile = () => {
     <div id="profile-page" className="px-3" style={{ paddingBottom: '120px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 className="bauhaus">{t('Profile')}</h2>
+        <h2 className="bauhaus" style={{fontSize: "27px"}}>{t('Profile')}</h2>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -95,59 +95,59 @@ const Profile = () => {
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>{t('Personal Details')}</p>
+        <p className="montserrat-14" style={{ fontWeight: '600' }}>{t('Personal Details')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/allAddress')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>{t('Delivery Details')}</p>
+        <p className="montserrat-14" style={{ fontWeight: '600' }}>{t('Delivery Details')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/referral')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>{t('Refer a Friend')}</p>
+        <p className="montserrat-14" style={{ fontWeight: '600' }}>{t('Refer a Friend')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/tiers')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>{t('Tiering')}</p>
+        <p className="montserrat-14" style={{ fontWeight: '600' }}>{t('Tiering')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => setConstruction(true)} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>{t('Badges')}</p>
+        <p className="montserrat-14" style={{ fontWeight: '600' }}>{t('Badges')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/language')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>{t('Language')}</p>
+        <p className="montserrat-14" style={{ fontWeight: '600' }}>{t('Language')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/helpCenter')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>{t('Help')}</p>
+        <p className="montserrat-14" style={{ fontWeight: '600' }}>{t('Help')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
       <div onClick={() => navigate('/preferences')} className="d-flex mt-2 justify-content-between px-1 py-2" style={{
         boxShadow: '0px 0px 7px 0px rgba(0, 0, 0, 0.2)',
         borderRadius: '20px'
       }}>
-        <p style={{ fontWeight: '600' }}>{t('Preferences')}</p>
+        <p className="montserrat-14" style={{ fontWeight: '600' }}>{t('Preferences')}</p>
         <img src={backArrow} className="fit-contain" style={{ rotate: '180deg' }} alt="" />
       </div>
-      <Button className="landing-btn" onClick={logout}>{t('Logout')}</Button>
+      <Button className="landing-btn montserrat" style={{fontSize: "18px"}} onClick={logout}>{t('Logout')}</Button>
       <ConstructionModal construction={construction} setConstruction={setConstruction} />
     </div>
   )

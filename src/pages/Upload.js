@@ -14,7 +14,7 @@ import cart from '../assets/icons/Vector.png'
 import { useNavigate } from "react-router-dom";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
-import { isValidDate } from "../utils/misc/validation";
+import { checkInputFormat, isValidDate } from "../utils/misc/validation";
 
 const Upload = () => {
   const { t } = useTranslation()
@@ -36,6 +36,8 @@ const Upload = () => {
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
   const [dateError, setDateError] = useState('');
+  const [disabled, setDisabled] = useState(true)
+  const [form] = Form.useForm();
 
   useEffect(() => {
     if (!localtoken) navigate('/landing')
@@ -53,9 +55,15 @@ const Upload = () => {
     }
   };
 
-  // const onChangeDate = (date, dateString) => {
-  //   setDate(dateString);
-  // };
+const onValuesChange = async (changedValues) => {
+  try {
+    await form.validateFields({ validateOnly: true });
+    setDisabled(false)
+  } catch (errorInfo) {
+    setDisabled(true)
+  }
+};
+
 
   useEffect(() => {
     const fetchCampaigns = async () => {
@@ -76,7 +84,12 @@ const Upload = () => {
 
   const uploadReceipt = async (values) => {
     const data = new FormData();
-    data.append("image", imageFile);
+    if(imageFile) {
+      data.append("image", imageFile);
+    } else {
+      message.error("Please upload receipt image!")
+      return
+    }
 
     // Upload image
     try {
@@ -171,7 +184,7 @@ const Upload = () => {
     <div id="upload-page" className="px-3" style={{ paddingBottom: '70px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         < img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h3 className="bauhaus">{t('Upload Receipt')}</h3>
+        <h3 className="bauhaus" style={{fontSize: "27px"}}>{t('Upload Receipt')}</h3>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -215,11 +228,11 @@ const Upload = () => {
                 className="m-auto fit-contain cursor-pointer"
                 src={uploadIcon}
               />
-              <p className="t-white">{t("UploadPhoto")}</p>
+              <p className="t-white montserrat-14">{t("UploadPhoto")}</p>
               {error ? <span className="t-red">{error}</span> : null}
             </div>
             <img
-              style={{ width: '26px', right: '3%', bottom: '5%' }}
+              style={{ width: '23px', height: '23px', right: '3%', bottom: '5%' }}
               onClick={() => setSample(true)}
               className="align-right pos-abs d-block info cursor-pointer"
               src={info}
@@ -237,8 +250,8 @@ const Upload = () => {
           required
         />
       </div>
-      <Form onFinish={uploadReceipt}>
-        <h3 className="align-left">{t("Receipt Amount")}</h3>
+      <Form form={form} onFinish={uploadReceipt} onChange={onValuesChange}>
+        <h3 className="align-left montserrat" style={{fontSize: "18px"}}>{t("Receipt Amount")}</h3>
         <Form.Item
           name="receiptAmount"
           rules={[
@@ -274,12 +287,34 @@ const Upload = () => {
             step={0.01}
           />
         </Form.Item>
-        <h3 className="align-left">{t("Receipt Date")}</h3>
+        <h3 className="align-left montserrat" style={{fontSize: "18px"}}>{t("Receipt Date")}</h3>
         <Form.Item
           name="receiptDate"
           style={{ justifyItems: 'left' }}
-          className='mt-1 mb-2'>
+          className='mt-1 mb-2'
+          rules={[
+            {
+              required: true,
+              message: "Receipt date is required",
+            },
+            {
+              validator: () => {
+                const test = form.getFieldValue()
+                const {day, month, year} = test
+                if (day && month && year ) {
+                  return Promise.resolve();
+                } else {
+                  return Promise.reject(
+                    new Error(
+                      "All date field need to be filled"
+                    )
+                  );
+                }
+              },
+            },
+          ]}>
           <div className="d-flex align-items-center">
+            <Form.Item name="day" noStyle>
             <Input
               type="number"
               required
@@ -288,7 +323,9 @@ const Upload = () => {
               style={{ width: '20%', border: '2px solid grey' }}
               onChange={(e) => setDay(e.target.value)}
             />
+            </Form.Item>
             <span style={{ margin: '0 5px' }}>/</span>
+            <Form.Item name="month" noStyle>
             <Input
               type="number"
               required
@@ -297,7 +334,9 @@ const Upload = () => {
               style={{ width: '20%', border: '2px solid grey' }}
               onChange={(e) => setMonth(e.target.value)}
             />
+            </Form.Item>
             <span style={{ margin: '0 5px' }}>/</span>
+            <Form.Item name="year" noStyle>
             <Input
               type="number"
               required
@@ -306,11 +345,12 @@ const Upload = () => {
               style={{ width: '20%', border: '2px solid grey' }}
               onChange={(e) => setYear(e.target.value)}
             />
+          </Form.Item>
             <span style={{ marginLeft: '5px' }} className="t-red">*</span>
           </div>
         </Form.Item>
-        <p className="align-left remove-extra t-red">{dateError}</p>
-        <h3 className="align-left">{t('Receipt Number')}</h3>
+        <span className="align-left remove-extra t-red">{dateError}</span>
+        <h3 className="align-left montserrat " style={{fontSize: "18px"}}>{t('Receipt Number')}</h3>
         <Form.Item
           name="receiptNumber"
           rules={[
@@ -333,10 +373,13 @@ const Upload = () => {
         <Button
           style={{
             marginTop: "auto",
+            fontSize: "18px",
+            width: "100%"
           }}
           loading={loading}
           htmlType="submit"
-          className='my-1 mt-3 form-submit-btn landing-btn'
+          className='my-1 mt-3 form-submit-btn landing-btn montserrat'
+          disabled={disabled}
         >
           {t('Submit')}
         </Button>
@@ -355,13 +398,13 @@ const Upload = () => {
           // autoplay
           >
             <div className="mt-5">
-              <h2 className="align-center">{t('Receipt Sample')}</h2>
-              <p className="align-center">{t('Sample')}</p>
+              <h2 className="align-center montserrat" style={{fontSize: "27px"}}>{t('Receipt Sample')}</h2>
+              <p className="align-center montserrat-14">{t('Sample')}</p>
               <img className="mt-2 full-width" src={physicalSample} alt="" />
             </div>
             <div className="mt-5">
-              <h2 className="align-center">{t('Receipt Sample')}</h2>
-              <p className="align-center">{t('ESample')}</p>
+              <h2 className="align-center montserrat" style={{fontSize: "27px"}}>{t('Receipt Sample')}</h2>
+              <p className="align-center montserrat-14">{t('ESample')}</p>
               <img src={onlineSample} style={{ maxHeight: '330px' }} className="mt-2 full-width fit-contain" alt="" />
             </div>
           </Carousel>
@@ -376,14 +419,14 @@ const Upload = () => {
         onCancel={() => setConfirm(false)}
       >
         <div className="align-center">
-          <h2 className="mt-2">{t('Sure?')}</h2>
-          <p className="mt-1 t-grey">{t('DeleteSure')}</p>
-          <Button onClick={() => setConfirm(false)} className="border-btn" style={{ width: '40%', borderRadius: '12px', fontWeight: '700' }}>{t('Cancel')}</Button>
+          <h2 className="mt-2 montserrat" style={{fontSize: "20px"}}>{t('Sure?')}</h2>
+          <p className="mt-1 t-grey montserrat-14">{t('DeleteSure')}</p>
+          <Button onClick={() => setConfirm(false)} className="border-btn montserrat" style={{ width: '40%', borderRadius: '12px', fontWeight: '700', fontSize: "18px" }}>{t('Cancel')}</Button>
           <Button onClick={() => {
             setImageUrl(null);
             setConfirm(false)
           }}
-            style={{ fontWeight: '700', width: '40%', borderRadius: '12px' }} className="ml-2 landing-btn">
+            style={{ fontWeight: '700', width: '40%', borderRadius: '12px', fontSize: "18px" }} className="ml-2 landing-btn montserrat">
             {t('Delete')}
           </Button>
         </div>

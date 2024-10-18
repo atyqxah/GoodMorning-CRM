@@ -65,9 +65,9 @@ const Login = () => {
 
   return (
     <div id='login-page' className='px-2'>
-      <h3 className='bauhaus mt-5'>{t("Log In")}</h3>
-      <img src={loginImg} className='mt-5 half-width fit-contain' alt="" />
-      <p className='small-t align-left mt-3'>{t('LoginText')}</p>
+      <h3 className='bauhaus mt-5' style={{fontSize: "27px"}}>{t("Log In")}</h3>
+      <img src={loginImg} className='mt-5 fit-contain' style={{height: "234px", width: "234px"}} alt="" />
+      <p className='montserrat small-t align-left mt-3' style={{fontSize: "14px"}}>{t('LoginText')}</p>
       <WhatsAppHotline />
 
       <Form onFinish={handleSubmit}>
@@ -95,7 +95,7 @@ const Login = () => {
           </div>
         </Form.Item>
         <Form.Item>
-          <Button loading={loading} htmlType='submit' disabled={disabled} style={{ width: '100%' }} className='mt-5 landing-btn'>
+          <Button loading={loading} htmlType='submit' disabled={disabled} style={{ width: '100%', fontSize: "18px" }} className='montserrat mt-5 landing-btn'>
             {t('Login')}
           </Button>
         </Form.Item>

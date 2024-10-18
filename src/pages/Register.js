@@ -61,7 +61,6 @@ const Register = () => {
         referralCode: location.state?.referralCode,
         registeredByRetailerId: location.state?.registeredByRetailerId
       };
-      //console.log(register)
       const res = await axiosClient.post("/auth/register-otp", register);
       if (res) {
         localStorage.setItem("user-token", res.data.token);
@@ -86,10 +85,10 @@ const Register = () => {
   };
 
   return (
-    <div id="register-page" className="px-2">
-      <h3 className="bauhaus mt-5">{t("Registration")}</h3>
-      <img src={registerImg} className="mt-5 half-width fit-contain" alt="" />
-      <p className="mt-3 ">{t("CompleteForm")}</p>
+    <div id="register-page" className="px-2 mb-2" style={{overflow: "auto"}}>
+      <h3 className="bauhaus mt-5" style={{fontSize: "27px"}}>{t("Registration")}</h3>
+      <img src={registerImg} className="mt-5 fit-contain" style={{width: "234px", height: "234px"}} alt="" />
+      <p className="mt-3 montserrat" style={{fontSize: "16px"}}>{t("CompleteForm")}</p>
       <WhatsAppHotline />
       <Form onFinish={handleSubmit}>
         <Form.Item
@@ -121,8 +120,8 @@ const Register = () => {
           //     message: "Date of birth is required"
           //   }
           // ]}
-          style={{ justifyItems: 'left' }}
-          className='mt-1 mb-2'>
+          style={{ justifyItems: 'left', marginBottom: "0"}}
+          className='mt-1'>
           <div className="d-flex align-items-center">
             <Input
               type="number"
@@ -150,21 +149,22 @@ const Register = () => {
               style={{ width: '20%', border: '2px solid grey' }}
               onChange={(e) => setYear(e.target.value)}
             />
-            <span style={{ marginLeft: '5px' }} className="t-red">*</span>
+            <span style={{ marginLeft: '5px', position: "relative", }} className="t-red">*</span>
           </div>
           {/* <DatePicker
             placeholder={t('Date of Birth')}
             disabledDate={(current) => current.isAfter(moment())}
           /> */}
+          <span className="align-left remove-extra t-red">{dateError}</span>
         </Form.Item>
-        <p className="align-left remove-extra t-red">{dateError}</p>
-        <Form.Item name="email" rules={[{ validator }]} className="mt-1">
+        <Form.Item name="email" rules={[{ validator }]} className="mt-2">
           <Input className="py-1" placeholder={t("Email")} style={{ width: "100%", border: "2px solid grey" }} />
         </Form.Item>
         <div className="d-flex justify-content-between">
           <Checkbox required />
-          <p style={{ marginLeft: "10px", lineHeight: "16px" }} className="align-left">
+          <p style={{ marginLeft: "10px", lineHeight: "16px" }} className="align-left montserrat-14">
             {t("I Agree")}
+            {" "}
             <a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">
               {t("Terms & Conditions")}
             </a>{" "}
@@ -177,7 +177,7 @@ const Register = () => {
         </div>
         <div className="d-flex justify-content-between mt-1">
           <Checkbox required />
-          <span style={{ marginLeft: "10px", lineHeight: "16px" }} className="align-left">
+          <span style={{ marginLeft: "10px", lineHeight: "16px" }} className="align-left montserrat-14">
             {t("I Authorize")}
           </span>
         </div>
@@ -186,19 +186,19 @@ const Register = () => {
             htmlType="submit"
             loading={loading}
             disabled={disabled}
-            style={{ width: "100%" }}
-            className="mt-5 landing-btn"
+            style={{ width: "100%", fontSize: "18px" }}
+            className="landing-btn montserrat"
           >
             {t("Submit")}
           </Button>
+          <p className="montserrat-14 mt-1">
+            {t("HaveAccount")}
+            <span className="t-orange" onClick={() => navigate("/login")}>
+            {t("Login Here")}
+          </span>
+      </p>
         </Form.Item>
       </Form>
-      <p>
-        {t("HaveAccount")}
-        <span className="t-orange" onClick={() => navigate("/login")}>
-          {t("Login Here")}
-        </span>
-      </p>
       <SuccessModal success={success} setSuccess={setSuccess} message={t("SuccessRegister")} />
       <UnsuccessModal unsuccess={unsuccess} setUnsuccess={setUnsuccess} />
     </div>

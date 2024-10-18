@@ -14,10 +14,10 @@ const ConstructionModal = ({ construction, setConstruction }) => {
     >
       <div style={{ display: 'grid', placeItems: 'center' }}>
         <img src={blockerImg} style={{ width: '90%' }} className="fit-contain" alt="" />
-        <h1 className="mt-1">{t('Coming Soon')}</h1>
-        <p className="align-center px-2">{t("workingOn")} </p>
-        <p>{t('Check Back')}</p>
-        <Button onClick={() => setConstruction(false)} className='landing-btn m-0'>{t('Close')}</Button>
+        <h1 className="mt-1 montserrat" style={{fontSize: "24px"}}>{t('Coming Soon')}</h1>
+        <p className="align-center px-2 montserrat-14">{t("workingOn")} </p>
+        <p className="montserrat-14">{t('Check Back')}</p>
+        <Button onClick={() => setConstruction(false)} className='landing-btn m-0 montserrat' style={{fontSize: "18px"}}>{t('Close')}</Button>
       </div>
     </Modal>
   )

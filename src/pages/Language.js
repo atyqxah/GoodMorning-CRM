@@ -28,23 +28,23 @@ const Language = ({ setLang, lang }) => {
     <div id="language-page" className='px-2'>
       <div className="d-flex mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 style={{ marginLeft: '85px' }} className=" bauhaus">{t('Language')}</h2>
+        <h2 style={{ marginLeft: '85px' }} className=" bauhaus-27">{t('Language')}</h2>
       </div>
       <WhatsAppHotline />
       <div onClick={() => changeLang('en')} className='d-flex justify-content-between cursor-pointer py-1 mt-3' style={{ borderBottom: '1px solid #dfdfdf' }}>
-        <span>English</span>
+        <span className="montserrat" style={{fontSize: "18px"}}>English</span>
         {lang === 'en' ? <img src={selectedLanguageTick}
           style={{ width: '20px' }}
           className='fit-contain' alt="" /> : null}
       </div>
       <div onClick={() => changeLang('bm')} className='d-flex justify-content-between cursor-pointer py-1 mt-1' style={{ borderBottom: '1px solid #dfdfdf' }}>
-        <span>Bahasa Melayu</span>
+        <span className="montserrat" style={{fontSize: "18px"}}>Bahasa Melayu</span>
         {lang === 'bm' ? <img src={selectedLanguageTick}
           style={{ width: '20px' }}
           className='fit-contain' alt="" /> : null}
       </div>
       <div onClick={() => changeLang('cn')} className='d-flex justify-content-between cursor-pointer py-1 mt-1' style={{ borderBottom: '1px solid #dfdfdf' }}>
-        <span>中文</span>
+        <span className="montserrat" style={{fontSize: "18px"}}>中文</span>
         {lang === 'cn' ? <img src={selectedLanguageTick}
           style={{ width: '20px' }}
           className='fit-contain' alt="" /> : null}

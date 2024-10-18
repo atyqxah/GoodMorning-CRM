@@ -51,7 +51,7 @@ const HelpCenter = () => {
     <div id="help-page" className="px-3" style={{ paddingBottom: '200px' }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
         <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-        <h2 className="bauhaus">{t('Help')}</h2>
+        <h2 className="bauhaus-27">{t('Help')}</h2>
         <div className="pos-rel">
           <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
           {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -60,12 +60,12 @@ const HelpCenter = () => {
       <WhatsAppHotline />
 
       <div className="mt-2 d-flex justify-content-between">
-        <div onClick={() => setTab('faq')} className={`help-btn ${tab === 'faq' ? 'active' : 'inactive'}`}>{t('FAQ')}</div>
-        <div onClick={() => setTab('tnc')} className={`help-btn ${tab === 'tnc' ? 'active' : 'inactive'}`}> <a href={tnc} className="no-underline" style={{ color: '#feb695' }} target="_blank" rel="noreferrer">{t('Terms & Conditions')}</a></div>
-        <div onClick={() => setTab('pp')} className={`help-btn ${tab === 'pp' ? 'active' : 'inactive'}`}> <a href={pdpa} className="no-underline" style={{ color: '#feb695' }} target="_blank" rel="noreferrer">{t('Privacy Policy')}</a></div>
+        <div onClick={() => setTab('faq')} className={`montserrat-12 help-btn ${tab === 'faq' ? 'active' : 'inactive'}`}>{t('FAQ')}</div>
+        <div onClick={() => setTab('tnc')} className={`montserrat-12 help-btn ${tab === 'tnc' ? 'active' : 'inactive'}`}> <a href={tnc} className="no-underline" style={{ color: '#feb695' }} target="_blank" rel="noreferrer">{t('Terms & Conditions')}</a></div>
+        <div onClick={() => setTab('pp')} className={`montserrat-12 help-btn ${tab === 'pp' ? 'active' : 'inactive'}`}> <a href={pdpa} className="no-underline" style={{ color: '#feb695' }} target="_blank" rel="noreferrer">{t('Privacy Policy')}</a></div>
       </div>
       {tab === 'faq' ? <>
-        <h4 className="my-2 align-left">GoodMorning Huat Long Long (1 {t('February')} - 30 {t('April')})</h4>
+        <h4 className="my-2 align-left montserrat-16">GoodMorning Huat Long Long (1 {t('February')} - 30 {t('April')})</h4>
         <Collapse
           style={{
             backgroundColor: "rgba(0,0,0,0.0)",
@@ -78,7 +78,7 @@ const HelpCenter = () => {
         >
           <Panel
             key="1"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='What is Huat Long Long?'
 
           >
@@ -91,7 +91,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="2"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='What are the participating brands and products? '
           >
             <p>
@@ -99,7 +99,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="3"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='How long is the duration of the campaign?'
           >
             <p>
@@ -107,7 +107,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="4"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='How many times can I participate in the campaign?'
           >
             <p>
@@ -118,7 +118,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="5"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='How do I participate and be entitled to the entry of campaign?'
           >
             <p>
@@ -132,7 +132,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="6"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='Where can I send my enquiries or feedback?'
           >
             <p>
@@ -141,14 +141,14 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="5"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='What are the campaign rewards and prizes?'
           >
             <img className="fit-contain full-width" src={prizesTable} alt="" />
           </Panel>
           <Panel
             key="5"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='When is the announcement of Bi-Weekly Prizes?'
           >
             <img className="fit-contain full-width" src={prizesAnnouncement} alt="" />
@@ -157,14 +157,14 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="5"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='When will the Prizes be delivered? '
           >
             <p>Fulfillment of bi-weekly prizes will all be fulfilled after campaign ended. Organizer will then contact the Winners via WhatsApp 013-911 1818 GoodMorning Customer Hotline regarding the fulfillment of prizes.
             </p>
           </Panel>
         </Collapse>
-        <h4 className="my-2 align-left">GoodMorning Loyalty</h4>
+        <h4 className="my-2 align-left montserrat-16">GoodMorning Loyalty</h4>
         <Collapse
           style={{
             backgroundColor: "rgba(0,0,0,0.0)",
@@ -177,7 +177,7 @@ const HelpCenter = () => {
         >
           <Panel
             key="1"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='What is GoodMorning Loyalty?'
 
           >
@@ -187,7 +187,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="2"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='What is the tiering of the Program?'
           >
             <p>
@@ -195,7 +195,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="3"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='What are the participating brands and products? 
 '
           >
@@ -205,7 +205,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="4"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header=' How long is the duration of the campaign?
 '
           >
@@ -214,7 +214,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="5"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='How do I participate and be entitled to the GoodMorning Loyalty Points?'
           >
             <p>
@@ -229,7 +229,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="6"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='Where can I send my enquiries or feedback?'
           >
             <p>
@@ -238,7 +238,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="7"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='What are the items available for redemption with the points earned?'
           >
             <p>
@@ -247,7 +247,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="8"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='When will the Item be delivered?'
           >
             <p>
@@ -256,7 +256,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="9"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='Is a handwritten receipt acceptable?'
           >
             <p>
@@ -265,7 +265,7 @@ const HelpCenter = () => {
           </Panel>
           <Panel
             key="10"
-            className="collapse-line"
+            className="collapse-line montserrat-15"
             header='If the receipt includes other items (not GoodMorning products)?'
           >
             <p>

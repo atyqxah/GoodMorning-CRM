@@ -109,12 +109,14 @@ const Submissions = () => {
       return (
         <Select
           defaultValue={t("All")}
+          className="montserrat"
           style={{
             fontWeight: 600,
             width: '130px',
             top: `${filteredReceipts && filteredReceipts.length > 2 ? '0%' : '3%'}`,
             right: '5%',
-            position: 'absolute'
+            position: 'absolute',
+            fontSize: "12px"
           }}
           onChange={onSubmissionChange}
           options={[
@@ -212,7 +214,7 @@ const Submissions = () => {
       <div id="help-page" className="pos-rel">
         <div className="px-3 d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
           <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-          <h2 className="bauhaus">{t('History')}</h2>
+          <h2 className="bauhaus" style={{fontSize: "27px"}}>{t('History')}</h2>
           <div className="pos-rel">
             <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
             {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -226,14 +228,14 @@ const Submissions = () => {
             <div className="sales-container px-3 mt-5">
               {filteredReceipts && filteredReceipts.length ? filteredReceipts.map((receipt) => (
                 <div key={receipt.getSubmissionInfo.id} className="box-style-3 d-flex">
-                  <div className="receipt-info p-3">
+                  <div className="receipt-info p-3" style={{display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "25%"}}>
                     <img src={receipt.imageUrl} alt="Receipt" style={{ width: '80px', borderRadius: '6px', maxHeight: '75px' }} />
-                    <p className="date">{new Date(receipt.getSubmissionInfo.createdAt).toLocaleDateString('en-GB')}</p>
+                    <p className="date montserrat" style={{fontSize: "16px"}}>{new Date(receipt.getSubmissionInfo.createdAt).toLocaleDateString('en-GB')}</p>
                   </div>
-                  <div className="text-info p-3 text-center" style={{ width: '50%' }}>
-                    <p className="invoice-number">{receipt.getSubmissionInfo.receipts[0].invoiceNo}</p>
-                    <div className="amount">RM {parseFloat(receipt.getSubmissionInfo.receipts[0].amount).toFixed(2)}</div>
-                    <div className={`attendance-status-${getStatusColor(receipt.getSubmissionInfo.status)}`}>
+                  <div className="text-info p-3 text-center" style={{ width: '60%' }}>
+                    <p className="invoice-number montserrat" style={{fontSize: "16px"}}>{receipt.getSubmissionInfo.receipts[0].invoiceNo}</p>
+                    <div className="amount montserrat" style={{fontSize: "32px"}}>RM {parseFloat(receipt.getSubmissionInfo.receipts[0].amount).toFixed(2)}</div>
+                    <div style={{fontSize: "24px"}} className={`montserrat attendance-status-${getStatusColor(receipt.getSubmissionInfo.status)}`}>
                       {getStatusText(receipt.getSubmissionInfo.status)}
                     </div>
                   </div>
@@ -248,7 +250,7 @@ const Submissions = () => {
               <div key={transaction.id} className="mt-5 sales-container px-3">
                 <div className="box-style-3 d-flex">
                   <div className="receipt-info p-3">
-                    <div className="invoice-number font-weight-bold">
+                    <div className="invoice-number font-weight-bold montserrat" style={{fontSize: "16px"}}>
                       {new Date(transaction.updatedAt).toLocaleDateString('en-GB', {
                         day: 'numeric',
                         month: 'short',
@@ -258,8 +260,8 @@ const Submissions = () => {
                     <p className="align-left mt-1">{transaction.sourceType === 'ADMIN' ? transaction.description : null}</p>
                   </div>
                   <div className="text-info p-3 text-center">
-                    <p className="invoice-number font-weight-bold">{transaction.operation === 'CREDIT' ? t('Points Earned') : t('Points Spent')}</p>
-                    <h2 className="amount">{transaction.value} {t('pts')}</h2>
+                    <p className="invoice-number font-weight-bold montserrat" style={{fontSize: "16px"}}>{transaction.operation === 'CREDIT' ? t('Points Earned') : t('Points Spent')}</p>
+                    <h2 className="amount montserrat" style={{fontSize: "32px"}}>{transaction.value} {t('pts')}</h2>
                   </div>
                 </div>
               </div>

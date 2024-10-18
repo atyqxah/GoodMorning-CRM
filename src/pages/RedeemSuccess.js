@@ -20,9 +20,9 @@ const RedeemSuccess = () => {
         <img src={successImg} style={{ paddingTop: '80px' }} className="half-width" alt="" />
         <WhatsAppHotline />
 
-        <h2 className='t-orange mt-1'>Success.</h2>
-        <p className='font-weight-bold my-2'>You have successfully completed your redemption.</p>
-        <Button className='landing-btn' style={{ marginTop: '150px' }} onClick={() => navigate('/pointShop')}>
+        <h2 className='t-orange mt-1 montserrat' style={{fontSize: "32px"}}>Success.</h2>
+        <p className='font-weight-bold my-2 montserrat-16'>You have successfully completed your redemption.</p>
+        <Button className='landing-btn montserrat' style={{ marginTop: '150px', fontSize: "18px" }} onClick={() => navigate('/pointShop')}>
           Go to Rewards
         </Button>
         <BottomBar page={'pointShop'} />

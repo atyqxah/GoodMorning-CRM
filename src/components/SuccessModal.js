@@ -3,7 +3,9 @@ import successImg from '../assets/icons/Group 38257.png'
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-const SuccessModal = ({ success, setSuccess, message }) => {
+
+
+const SuccessModal = ({ success, setSuccess, message, registerParams = null }) => {
   const navigate = useNavigate();
   const { t } = useTranslation()
 
@@ -19,14 +21,14 @@ const SuccessModal = ({ success, setSuccess, message }) => {
         <div className="align-center pos-rel pt-2">
           <img src={successImg} className="pos-abs d-block" style={{ top: '-32%', left: '40%' }} alt="" />
           <h2 style={{ fontSize: '24px' }} className="mb-1 montserrat">{t('Success')}</h2>
-          <p>{message}</p>
+          <p className="montserrat-14">{message}</p>
           <Button onClick={() => {
             setSuccess(false);
-            navigate('/home')
+            registerParams ? navigate("/register", {state: registerParams}) : navigate('/home')
             setTimeout(() => {
-              navigate('/home')
+              registerParams ? navigate("/register", {state: registerParams}) : navigate('/home')
             }, 3000);
-          }} className='landing-btn'>
+          }} className='landing-btn montserrat' style={{fontSize: "18px"}}>
             {t('Done')}
           </Button>
         </div>

@@ -108,7 +108,7 @@ const Preferences = () => {
         <>
           <div className="d-flex justify-content-between mt-5" style={{ alignItems: 'center' }}>
             <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
-            <h2 className="bauhaus">{t('Preferences')}</h2>
+            <h2 className="bauhaus-27">{t('Preferences')}</h2>
             <div className="pos-rel">
               <img src={cart} style={{ width: '24px' }} onClick={() => navigate('/cart')} className="fit-contain" alt="" />
               {userCart && userCart.length ? <div className="orange-bubble">{userCart.length}</div> : null}
@@ -116,14 +116,14 @@ const Preferences = () => {
           </div>
           <WhatsAppHotline />
 
-          <p className="mt-2 align-justify">{t('I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, member offers and other information. Contact GoodMorning Global for any questions. For further reading, please read')} “<span className="t-orange"><a href={pdpa} className="no-underline t-orange" target="_blank" rel="noreferrer">{t('Privacy Policy')}</a></span>”.</p>
-          <div className="d-flex justify-content-between my-3">
+          <p className="mt-2 align-justify montserrat-14">{t('I would like to receive communication from GoodMorning Global about nutritional information, member benefits, latest products updates, member offers and other information. Contact GoodMorning Global for any questions. For further reading, please read')} “<span className="t-orange"><a href={pdpa} className="no-underline t-orange" target="_blank" rel="noreferrer">{t('Privacy Policy')}</a></span>”.</p>
+          <div className="d-flex justify-content-between my-3 align-items-center">
             <Checkbox
               onChange={() => { setDirectMail(prevMail => !prevMail) }}
               checked={directMail}
               className="pref-check"
             />
-            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left montserrat-14">
               {t('Direct Mail')}
             </p>
             <Checkbox
@@ -131,7 +131,7 @@ const Preferences = () => {
               checked={email}
               className="pref-check"
             />
-            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left montserrat-14">
               {t('Email')}
             </p>
             <Checkbox
@@ -139,17 +139,17 @@ const Preferences = () => {
               checked={sms}
               className="pref-check"
             />
-            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left montserrat-14">
               {t('SMS')}
             </p>
           </div>
-          <div style={{ width: '65%' }} className="d-flex my-3 justify-content-between">
+          <div style={{ width: '65%' }} className="d-flex my-3 justify-content-between align-items-center">
             <Checkbox
               onChange={() => { setPhoneCall(prevMail => !prevMail) }}
               checked={phoneCall}
               className="pref-check"
             />
-            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left montserrat-14">
               {t("Phone Call")}
             </p>
             <Checkbox
@@ -157,20 +157,20 @@ const Preferences = () => {
               checked={call}
               className="pref-check"
             />
-            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left montserrat-14">
               {t("Call")}
             </p>
           </div>
-          <p className="align-justify">
+          <p className="align-justify montserrat-14">
             {t("I would like to receive communication on product updates, promotions & loyalty program from GoodMorning Global. You can unsubscribe at any time by updating this page.")}
           </p>
-          <div className="d-flex my-3">
+          <div className="d-flex my-3 align-items-center">
             <Checkbox
               onChange={() => { setGeneralEmail(prevMail => !prevMail); }}
               checked={generalEmail}
               className="pref-check"
             />
-            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left">
+            <p style={{ marginLeft: '10px', lineHeight: '16px' }} className="align-left montserrat-14">
               {t("Email")}
             </p>
           </div>
