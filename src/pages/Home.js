@@ -373,7 +373,10 @@ const Home = () => {
                   }
                   disabled={true}
                 />
-                <p style={{ marginTop: "-5px", fontWeight: "600", fontSize: "10px" }} className="t-lgrey xs-t align-right montserrat">
+                <p
+                  style={{ marginTop: "-5px", fontWeight: "600", fontSize: "10px" }}
+                  className="t-lgrey xs-t align-right montserrat"
+                >
                   {user?.totalUnitsEarnedLastCycle >= 1201
                     ? ""
                     : user?.tier?.name === "Classic"
@@ -390,7 +393,7 @@ const Home = () => {
               </div>
             </div>
             <div className="d-flex mt-1">
-              <img src={personIcon} className="fit-contain" style={{ width: "12px", alignSelf: "center"}} alt="" />
+              <img src={personIcon} className="fit-contain" style={{ width: "12px", alignSelf: "center" }} alt="" />
               <span className="bauhaus ml-2" style={{ fontSize: "20px", alignSelf: "center" }}>
                 {user?.referralCode}
               </span>
@@ -401,7 +404,9 @@ const Home = () => {
                 style={{ alignSelf: "center", width: "32px", marginLeft: "auto" }}
                 alt=""
               />
-              <h1 className="ml-1 bauhaus" style={{fontSize: "40px", alignSelf: "center"}}>{user?.totalUnitsBalance}</h1>
+              <h1 className="ml-1 bauhaus" style={{ fontSize: "40px", alignSelf: "center" }}>
+                {user?.totalUnitsBalance}
+              </h1>
             </div>
           </div>
         </div>
@@ -420,12 +425,22 @@ const Home = () => {
           </div>
         </div>
         <div style={{ marginTop: "5px" }} className="px-3 d-flex small-t align-center justify-content-between">
-          <p className="montserrat" style={{fontSize: "12px"}}>{t("PointShop")}</p>
-          <p className="montserrat" style={{fontSize: "12px"}}>{t("ReferEarn")}</p>
-          <p className="montserrat" style={{fontSize: "12px"}}>{t("Badges")}</p>
+          <p className="montserrat" style={{ fontSize: "12px" }}>
+            {t("PointShop")}
+          </p>
+          <p className="montserrat" style={{ fontSize: "12px" }}>
+            {t("ReferEarn")}
+          </p>
+          <p className="montserrat" style={{ fontSize: "12px" }}>
+            {t("Badges")}
+          </p>
           <div style={{ marginRight: "5px" }}>
-            <p className="montserrat" style={{fontSize: "12px"}}>Huat Long</p>
-            <p className="montserrat" style={{fontSize: "12px"}}>Long</p>
+            <p className="montserrat" style={{ fontSize: "12px" }}>
+              Huat Long
+            </p>
+            <p className="montserrat" style={{ fontSize: "12px" }}>
+              Long
+            </p>
           </div>
         </div>
 
@@ -436,7 +451,7 @@ const Home = () => {
           <span
             onClick={() => navigate("/pointShop")}
             className="cursor-pointer t-lgrey xs-t mt-2 montserrat"
-            style={{ marginLeft: "auto", fontSize: "10px"}}
+            style={{ marginLeft: "auto", fontSize: "10px" }}
           >
             {t("View All")}
           </span>
@@ -444,6 +459,7 @@ const Home = () => {
         <div className="x-scrolling d-flex px-2 mt-2" style={{ paddingBottom: "100px" }}>
           {shopItems && shopItems.length
             ? shopItems.map((e, i) => {
+                console.log(e);
                 return (
                   <div key={i} className="mr-1 mt-1">
                     <div className="reward">
@@ -458,7 +474,9 @@ const Home = () => {
                           alt=""
                         />
                       </div>
-                      <p className="align-left font-weight-bold small-t montserrat" style={{fontSize: "12px"}}>{e.name}</p>
+                      <p className="align-left font-weight-bold small-t montserrat" style={{ fontSize: "12px" }}>
+                        {e.name}
+                      </p>
                       <p
                         className="align-left font-weight-boldish t-grey mb-1"
                         style={{ marginTop: "5px", fontSize: "10px" }}
@@ -466,8 +484,8 @@ const Home = () => {
                         {e.reward.description}
                       </p>
                       <div className="d-flex justify-content-between">
-                        <span className="align-left xs-t montserrat" style={{fontSize: "10px"}}>
-                          {e.reward.rewardValue} {t("pts")}
+                        <span className="align-left xs-t montserrat" style={{ fontSize: "10px" }}>
+                          {e.priceValue} {t("pts")}
                         </span>
                         <div
                           className="plus-btn"

@@ -1,16 +1,13 @@
-import { Button, Modal, message, Tabs} from 'antd';
-import React, { useEffect, useState } from 'react';
-import {
-  useNavigate,
-  useLocation
-} from 'react-router-dom';
-import BottomBar from '../components/BottomBar';
-import backArrow from '../assets/icons/Combined Shape(1).png'
-import axiosClient from '../utils/axiosClient';
-import pickupAvailable from '../assets/Screenshot 2024-01-27 232447.png';
+import { Button, Modal, message, Tabs } from "antd";
+import React, { useEffect, useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import BottomBar from "../components/BottomBar";
+import backArrow from "../assets/icons/Combined Shape(1).png";
+import axiosClient from "../utils/axiosClient";
+import pickupAvailable from "../assets/Screenshot 2024-01-27 232447.png";
 import WhatsAppHotline from "../components/HotlineButton";
-import { useTranslation } from 'react-i18next';
-import { useSelector } from 'react-redux';
+import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 
 const RewardInfo = () => {
   const { t } = useTranslation();
@@ -18,95 +15,108 @@ const RewardInfo = () => {
   const location = useLocation();
   const [showMsg, setShowMsg] = useState(false);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
-  const [tncPopup, setTncPopup] = useState(false)
-  const product = location.state.reward.category[0] === 'Product' || location.state.reward.category[0] === 'Refill Pack'
-  const localtoken = localStorage.getItem('user-token');
-  const [activeKey, setActiveKey] = useState('2');
+  const [tncPopup, setTncPopup] = useState(false);
+  const product =
+    location.state.reward.category[0] === "Product" || location.state.reward.category[0] === "Refill Pack";
+  const localtoken = localStorage.getItem("user-token");
+  const [activeKey, setActiveKey] = useState("2");
   const tabItems = [
     {
-      key: '1',
-      label: <p
-        style={{
-          color: 'black',
-          fontWeight: '600',
-        }}
-        className="fontSize-16 montserrat-16"
+      key: "1",
+      label: (
+        <p
+          style={{
+            color: "black",
+            fontWeight: "600"
+          }}
+          className="fontSize-16 montserrat-16"
         >
-        {t('ProductInfo')}
-        </p>,
-      children:  <div>
-      <ol
-        className='t-grey montserrat-14'
-        style={{
-          color: '#424242',
-          padding: '0 20px',
-          fontSize: '14px',
-          textAlign: 'justify',
-          textJustify: 'auto',
-          fontWeight: '400',
-          marginBottom: '60px',
-        }}
-      >
-        <li className="my-1">
-          {t('Go to your shopping cart and select your purchases to "Check Out".')}
-        </li>
-        <li className="my-1">{t('At the Checkout page.')}</li>
-        <li className="my-1">
-          {t('Enter your promotion code on the Gift Card in the "Enter Voucher Code" field and tap on the "Apply" button to redeem your Gift Card.')}
-        </li>
-        <li className="my-1">
-          {t('Once applied, continue to check out by tapping on the "Proceed to Checkout" button for the website or "Place Order" button to continue the payment and complete the purchase.')}
-        </li>
-      </ol>
-    </div>,
+          {t("ProductInfo")}
+        </p>
+      ),
+      children: (
+        <div>
+          <ol
+            className="t-grey montserrat-14"
+            style={{
+              color: "#424242",
+              padding: "0 20px",
+              fontSize: "14px",
+              textAlign: "justify",
+              textJustify: "auto",
+              fontWeight: "400",
+              marginBottom: "60px"
+            }}
+          >
+            <li className="my-1">{t('Go to your shopping cart and select your purchases to "Check Out".')}</li>
+            <li className="my-1">{t("At the Checkout page.")}</li>
+            <li className="my-1">
+              {t(
+                'Enter your promotion code on the Gift Card in the "Enter Voucher Code" field and tap on the "Apply" button to redeem your Gift Card.'
+              )}
+            </li>
+            <li className="my-1">
+              {t(
+                'Once applied, continue to check out by tapping on the "Proceed to Checkout" button for the website or "Place Order" button to continue the payment and complete the purchase.'
+              )}
+            </li>
+          </ol>
+        </div>
+      )
     },
     {
-      key: '2',
-      label: <p
-      style={{ fontWeight: '500' }}
-      className="montserrat-16 t-lgrey"
-    >
-      {t('T&C')}
-    </p>,
-      children:  <div>
-      <h4 className='t-grey mt-1 align-left'>{t('Terms and Conditions')}</h4>
-      <ul
-        className='t-grey px-2 small-t montserrat-14'
-        style={{
-          color: '#424242',
-          textAlign: 'justify',
-          textJustify: 'auto',
-          fontWeight: '400',
-          marginBottom: '60px',
-        }}
-      >
-        <li className="my-1">
-          {t('Only ONE (1) Reload PIN Reward can be used per reload')}.
-        </li>
-        <li className="my-1">{t('To utilize the Reload Pin, log in on the microsite. At "Rewards", tap on the "View Now" button under your rewards. Then, tap on the copy icon next to the Voucher Code of the respective rewards and follow the steps provided')}.</li>
-        <li className="my-1">
-          {t('Used Reload Pin Reward are non-reversible. Once used, the amount is not exchangeable nor refundable for credits, cash or such replacement in part or in full.')}
-        </li>
-        <li className="my-1">
-          {t('TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign.')}
-        </li>
-        <li className="my-1">
-          {t('Reload Pin will be expired on')} <span className="t-red">31 May 2023.</span>
-        </li>
-      </ul>
-    </div>,
-    },
-
+      key: "2",
+      label: (
+        <p style={{ fontWeight: "500" }} className="montserrat-16 t-lgrey">
+          {t("T&C")}
+        </p>
+      ),
+      children: (
+        <div>
+          <h4 className="t-grey mt-1 align-left">{t("Terms and Conditions")}</h4>
+          <ul
+            className="t-grey px-2 small-t montserrat-14"
+            style={{
+              color: "#424242",
+              textAlign: "justify",
+              textJustify: "auto",
+              fontWeight: "400",
+              marginBottom: "60px"
+            }}
+          >
+            <li className="my-1">{t("Only ONE (1) Reload PIN Reward can be used per reload")}.</li>
+            <li className="my-1">
+              {t(
+                'To utilize the Reload Pin, log in on the microsite. At "Rewards", tap on the "View Now" button under your rewards. Then, tap on the copy icon next to the Voucher Code of the respective rewards and follow the steps provided'
+              )}
+              .
+            </li>
+            <li className="my-1">
+              {t(
+                "Used Reload Pin Reward are non-reversible. Once used, the amount is not exchangeable nor refundable for credits, cash or such replacement in part or in full."
+              )}
+            </li>
+            <li className="my-1">
+              {t(
+                "TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign."
+              )}
+            </li>
+            <li className="my-1">
+              {t("Reload Pin will be expired on")} <span className="t-red">31 May 2023.</span>
+            </li>
+          </ul>
+        </div>
+      )
+    }
   ];
 
   useEffect(() => {
-    if (!localtoken) navigate('/landing')
-  }, [])
+    if (!localtoken) navigate("/landing");
+  }, []);
 
-  const handleChange = (key) => {
+  const handleChange = key => {
     setActiveKey(key);
-};
-
+  };
 
   const handleAddToCart = () => {
     // Prevent multiple clicks while the action is processing
@@ -116,19 +126,20 @@ const RewardInfo = () => {
 
     const params = {
       shopItemId: location.state.id,
-      qty: 1,
+      qty: 1
     };
 
     axiosClient
-      .post('/carts', params)
-      .then((res) => {
-        navigate('/cart');
+      .post("/carts", params)
+      .then(res => {
+        navigate("/cart");
       })
-      .catch((err) => {
-        console.error('handleAddToCart: ', err);
+      .catch(err => {
+        console.error("handleAddToCart: ", err);
         // message.error(err?.message || 'Error occur on add to cart.');
         message.error("Rewards is unavailable");
-      }).finally(() => setIsAddingToCart(false))
+      })
+      .finally(() => setIsAddingToCart(false));
   };
 
   return (
@@ -136,104 +147,117 @@ const RewardInfo = () => {
       <div
       // className="mt-3"
       >
-        <div style={{
-          paddingBottom: '10px', paddingTop: '80px'
-        }}>
-          <img className='d-block ml-4 cursor-pointer' onClick={() => navigate(-1)} src={backArrow} alt="" />
-          <img
-            className='fit-contain'
-            src={location?.state?.reward?.imageUrl}
-            alt=""
-            style={{ width: '200px' }}
-          />
+        <div
+          style={{
+            paddingBottom: "10px",
+            paddingTop: "80px"
+          }}
+        >
+          <img className="d-block ml-4 cursor-pointer" onClick={() => navigate(-1)} src={backArrow} alt="" />
+          <img className="fit-contain" src={location?.state?.reward?.imageUrl} alt="" style={{ width: "200px" }} />
         </div>
       </div>
       <WhatsAppHotline />
 
-      <div className="px-2 pt-2 mt-2" style={{
-        paddingBottom: '200px',
-        boxShadow: ' 0px 0px 4px 0px rgba(0, 0, 0, 0.25)',
-      }}>
-        <h1
-          className="mt-2 align-left montserrat"
-          style={{ fontSize: '24px' }}
-        >
+      <div
+        className="px-2 pt-2 mt-2"
+        style={{
+          paddingBottom: "200px",
+          boxShadow: " 0px 0px 4px 0px rgba(0, 0, 0, 0.25)"
+        }}
+      >
+        <h1 className="mt-2 align-left montserrat" style={{ fontSize: "24px" }}>
           {product ? `GoodMorning® ${location.state.name}` : location?.state?.name}
         </h1>
-        {product ? <img src={pickupAvailable} className='fit-contain half-width align-left d-block my-1' alt="" />
-          : null}
-        {product ? <div className="mt-1">
-          <div style={{ justifyContent: 'space-between', display: 'flex' }}>
-            <div>
-              <p
-                style={{
-                  color: product ? 'black' : '#777',
-                  fontWeight: '600',
-                }}
-                className="fontSize-16 montserrat-16"
-              // onClick={() => handleToggleType('Product')}
-              >
-                {t('ProductInfo')}
-              </p>
+        {product ? (
+          <img src={pickupAvailable} className="fit-contain half-width align-left d-block my-1" alt="" />
+        ) : null}
+        {product ? (
+          <div className="mt-1">
+            <div style={{ justifyContent: "space-between", display: "flex" }}>
+              <div>
+                <p
+                  style={{
+                    color: product ? "black" : "#777",
+                    fontWeight: "600"
+                  }}
+                  className="fontSize-16 montserrat-16"
+                  // onClick={() => handleToggleType('Product')}
+                >
+                  {t("ProductInfo")}
+                </p>
+              </div>
             </div>
+            {product ? (
+              <div className="mt-1">
+                <p className="align-left t-grey montserrat-14">
+                  Plant-Based Complete Nutrition Beverage, 18 Multi-grains, 28 Vitamins and Minerals, Protein + CaHMB,
+                  High Dietary Fibre, Omega 3 & 6, Lutein, Prebiotics FOS, Low GI, Gluten Free, Lactose Free,
+                  Cholesterol Free, No 1 Multi-Grain Beverage Brand in Malaysia
+                </p>
+              </div>
+            ) : null}
           </div>
-          {product ? <div className='mt-1'><p className='align-left t-grey montserrat-14'>Plant-Based Complete Nutrition Beverage, 18 Multi-grains, 28 Vitamins and Minerals, Protein + CaHMB, High Dietary Fibre, Omega 3 & 6, Lutein, Prebiotics FOS, Low GI, Gluten Free, Lactose Free, Cholesterol Free, No 1 Multi-Grain Beverage Brand in Malaysia</p></div> : null}
-        </div> :  <Tabs activeKey={activeKey} items={tabItems} onChange={handleChange} />}
+        ) : (
+          <Tabs activeKey={activeKey} items={tabItems} onChange={handleChange} />
+        )}
       </div>
 
       <div className="add-to-cart-container">
         <div
           style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginTop: '20px',
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginTop: "20px"
           }}
         >
           <div className="ml-3">
-            <span className='montserrat font-weight-bold' style={{ fontSize: '48px' }}>
-              {location?.state?.reward?.rewardValue}
+            <span className="montserrat font-weight-bold" style={{ fontSize: "48px" }}>
+              {location?.state?.priceValue}
             </span>
             <span
-              className='montserrat'
+              className="montserrat"
               style={{
-                fontWeight: 'none',
-                marginLeft: '5px',
-                fontSize: '32px',
+                fontWeight: "none",
+                marginLeft: "5px",
+                fontSize: "32px"
               }}
             >
-              {t('pts')}
+              {t("pts")}
             </span>
           </div>
-          {product ? <div className="mr-2 mt-1">
-            <Button
-              onClick={() => {
-                setIsAddingToCart(true);
-                handleAddToCart();
-              }}
-              // disabled={true}
-              style={{
-                height: '40px',
-                backgroundColor: 'white',
-                border: 'none',
-                borderRadius: '5px',
-                fontWeight: '600',
-              }}
-              className="align-center t-orange cart-btn"
-            >
-              Redeem
-              {/* {t('Coming Soon')} */}
-            </Button>
-          </div> :
+          {product ? (
+            <div className="mr-2 mt-1">
+              <Button
+                onClick={() => {
+                  setIsAddingToCart(true);
+                  handleAddToCart();
+                }}
+                // disabled={true}
+                style={{
+                  height: "40px",
+                  backgroundColor: "white",
+                  border: "none",
+                  borderRadius: "5px",
+                  fontWeight: "600"
+                }}
+                className="align-center t-orange cart-btn"
+              >
+                Redeem
+                {/* {t('Coming Soon')} */}
+              </Button>
+            </div>
+          ) : (
             <div className="mr-2 mt-1">
               <Button
                 loading={isAddingToCart}
                 style={{
-                  height: '40px',
-                  backgroundColor: 'white',
-                  border: 'none',
-                  borderRadius: '5px',
-                  fontWeight: '500',
+                  height: "40px",
+                  backgroundColor: "white",
+                  border: "none",
+                  borderRadius: "5px",
+                  fontWeight: "500"
                 }}
                 className="align-center t-orange montserrat-16"
                 onClick={() => {
@@ -241,24 +265,25 @@ const RewardInfo = () => {
                   handleAddToCart();
                 }}
               >
-                {t('Add To Cart')}
+                {t("Add To Cart")}
               </Button>
-            </div>}
+            </div>
+          )}
         </div>
       </div>
       {showMsg && (
         <div
           style={{
-            position: 'fixed',
-            bottom: '170px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            padding: '8px 20px',
-            backgroundColor: '#ABEA9A',
-            color: '#2B7218',
-            borderRadius: '22px',
-            boxShadow: '0px 2px 12px 0px rgba(0, 0, 0, 0.12)',
-            textAlign: 'center',
+            position: "fixed",
+            bottom: "170px",
+            left: "50%",
+            transform: "translateX(-50%)",
+            padding: "8px 20px",
+            backgroundColor: "#ABEA9A",
+            color: "#2B7218",
+            borderRadius: "22px",
+            boxShadow: "0px 2px 12px 0px rgba(0, 0, 0, 0.12)",
+            textAlign: "center"
           }}
           className="add-to-cart-width"
         >
@@ -267,38 +292,46 @@ const RewardInfo = () => {
       )}
       <Modal
         open={tncPopup}
-        cancelButtonProps={{ style: { display: 'none' } }}
-        okButtonProps={{ style: { display: 'none' } }}
+        cancelButtonProps={{ style: { display: "none" } }}
+        okButtonProps={{ style: { display: "none" } }}
         onCancel={() => setTncPopup(false)}
       >
         <div>
-          <h4 className='t-grey mt-1 align-left'>{t('Terms and Conditions')}</h4>
+          <h4 className="t-grey mt-1 align-left">{t("Terms and Conditions")}</h4>
           <ul
-            className='t-grey px-2 small-t montserrat-14'
+            className="t-grey px-2 small-t montserrat-14"
             style={{
-              color: '#424242',
-              textAlign: 'justify',
-              textJustify: 'auto',
-              fontWeight: '400',
-              marginBottom: '60px',
+              color: "#424242",
+              textAlign: "justify",
+              textJustify: "auto",
+              fontWeight: "400",
+              marginBottom: "60px"
             }}
           >
+            <li className="my-1">{t("Only ONE (1) Reload PIN Reward can be used per reload")}.</li>
             <li className="my-1">
-              {t('Only ONE (1) Reload PIN Reward can be used per reload')}.
-            </li>
-            <li className="my-1">{t('To utilize the Reload Pin, log in on the microsite. At "Rewards", tap on the "View Now" button under your rewards. Then, tap on the copy icon next to the Voucher Code of the respective rewards and follow the steps provided')}.</li>
-            <li className="my-1">
-              {t('Used Reload Pin Reward are non-reversible. Once used, the amount is not exchangeable nor refundable for credits, cash or such replacement in part or in full.')}
-            </li>
-            <li className="my-1">
-              {t('TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign.')}
+              {t(
+                'To utilize the Reload Pin, log in on the microsite. At "Rewards", tap on the "View Now" button under your rewards. Then, tap on the copy icon next to the Voucher Code of the respective rewards and follow the steps provided'
+              )}
+              .
             </li>
             <li className="my-1">
-              {t('Reload Pin will be expired on')} <span className="t-red">31 May 2023.</span>
+              {t(
+                "Used Reload Pin Reward are non-reversible. Once used, the amount is not exchangeable nor refundable for credits, cash or such replacement in part or in full."
+              )}
+            </li>
+            <li className="my-1">
+              {t(
+                "TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign."
+              )}
+            </li>
+            <li className="my-1">
+              {t("Reload Pin will be expired on")} <span className="t-red">31 May 2023.</span>
             </li>
           </ul>
-        </div>      </Modal>
-      <BottomBar page={'pointShop'} />
+        </div>{" "}
+      </Modal>
+      <BottomBar page={"pointShop"} />
     </div>
   );
 };
