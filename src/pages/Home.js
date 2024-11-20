@@ -17,7 +17,7 @@ import axiosClient from "../utils/axiosClient";
 import { useDispatch, useSelector } from "react-redux";
 import { saveUser } from "../redux/slices/userSlice";
 import { objectToURLSearchParamsString } from "../utils/axiosHelper";
-import { startOfMonth } from "date-fns";
+// import { startOfMonth } from "date-fns";
 import cardGold from "../assets/icons/Layer_1(7).png";
 import cardClassic from "../assets/icons/Layer_1(5).png";
 import tngLogo from "../assets/MicrosoftTeams-image (8) 1(1).png";
@@ -32,7 +32,7 @@ const Home = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [construction, setConstruction] = useState(false);
-  const [allApproved, setAllApproved] = useState([]);
+  // const [allApproved, setAllApproved] = useState([]);
   // const [receipts, setReceipts] = useState([]);
   const [shopItems, setShopItems] = useState([]);
   // const currDate = new Date();
@@ -52,7 +52,7 @@ const Home = () => {
   //   t("December")
   // ];
   // const getCurrMonth = allMonths[currMonth];
-  const [isAddingToCart, setIsAddingToCart] = useState(false);
+  // const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [userCart, setUserCart] = useState([]);
   const [gmgPartnerPopup, setGmgPartnerPopup] = useState(false);
 
@@ -123,39 +123,39 @@ const Home = () => {
     }
   }, []);
 
-  useEffect(() => {
-    if (localtoken) {
-      const fetchUserUploadReceiptCampaignEntries = async _campaignId => {
-        const query = {
-          campaignId: _campaignId,
-          isActive: true, // isActive:false are previous rejected resubmissions
-          createdAt: startOfMonth(new Date())
-        };
+  // useEffect(() => {
+  //   if (localtoken) {
+  //     const fetchUserUploadReceiptCampaignEntries = async _campaignId => {
+  //       const query = {
+  //         campaignId: _campaignId,
+  //         isActive: true, // isActive:false are previous rejected resubmissions
+  //         createdAt: startOfMonth(new Date())
+  //       };
 
-        const stringQuery = objectToURLSearchParamsString(query);
+  //       const stringQuery = objectToURLSearchParamsString(query);
 
-        const res = await axiosClient.get("/campaign-entries?" + stringQuery);
-        const approvedReceipts = res.data.data.filter(
-          entry => entry.type === "RECEIPT" && entry.receipts[0].status === "APPROVED" && entry.status === "COMPLETED"
-        );
+  //       const res = await axiosClient.get("/campaign-entries?" + stringQuery);
+  //       const approvedReceipts = res.data.data.filter(
+  //         entry => entry.type === "RECEIPT" && entry.receipts[0].status === "APPROVED" && entry.status === "COMPLETED"
+  //       );
 
-        setAllApproved(approvedReceipts);
+  //       // setAllApproved(approvedReceipts);
 
-        // if (Array.isArray(res.data.data)) {
-        //   let approvedReceiptData = res.data.data.filter(e => e.receipts[0].status === "APPROVED");
-        //   setAllApproved(approvedReceiptData);
-        //   const defaultApproved = res.data.data.filter(e => {
-        //     const date = new Date(e.approvedAt);
-        //     return date.getMonth() === currMonth && e.receipts[0].status === "APPROVED";
-        //   });
-        //   setReceipts(defaultApproved);
-        // } else {
-        //   console.error("fetchUserUploadReceiptCampaignEntries: Invalid response data");
-        // }
-      };
-      fetchUserUploadReceiptCampaignEntries(process.env.REACT_APP_CAMPAIGN_ID);
-    }
-  }, []);
+  //       // if (Array.isArray(res.data.data)) {
+  //       //   let approvedReceiptData = res.data.data.filter(e => e.receipts[0].status === "APPROVED");
+  //       //   setAllApproved(approvedReceiptData);
+  //       //   const defaultApproved = res.data.data.filter(e => {
+  //       //     const date = new Date(e.approvedAt);
+  //       //     return date.getMonth() === currMonth && e.receipts[0].status === "APPROVED";
+  //       //   });
+  //       //   setReceipts(defaultApproved);
+  //       // } else {
+  //       //   console.error("fetchUserUploadReceiptCampaignEntries: Invalid response data");
+  //       // }
+  //     };
+  //     fetchUserUploadReceiptCampaignEntries(process.env.REACT_APP_CAMPAIGN_ID);
+  //   }
+  // }, []);
 
   useEffect(() => {
     if (localtoken) {
@@ -238,7 +238,7 @@ const Home = () => {
         if (user && user.registeredByRetailerId) {
           // get campaign id by retailer id
           const campaignRes = await axiosClient.get(
-            `/campaigns?retailerId=${user.registeredByRetailerId}&type=GENERAL`
+            `/campaigns?retailerId=${user.registeredByRetailerId}&type=RECEIPT`
           );
 
           if (campaignRes.data && campaignRes.data[0]) {
@@ -281,24 +281,24 @@ const Home = () => {
                 }
               }
 
-              if (isValid && allApproved.length) {
-                // is valid for bonus and got approved receipt
-                // create campaign entry
-                const type = campaign.type;
-                const rewardId = campaign.rewardId;
-                const selectedRewardIds = [rewardId];
+              // if (isValid && allApproved.length) {
+              //   // is valid for bonus and got approved receipt
+              //   // create campaign entry
+              //   const type = campaign.type;
+              //   const rewardId = campaign.rewardId;
+              //   const selectedRewardIds = [rewardId];
 
-                const createEntryBody = {
-                  campaignId,
-                  type,
-                  selectedRewardIds
-                };
+              //   const createEntryBody = {
+              //     campaignId,
+              //     type,
+              //     selectedRewardIds
+              //   };
 
-                await axiosClient.post("/campaigns/entries", createEntryBody, { headers: { "accept-version": "~2" } });
+              //   await axiosClient.post("/campaigns/entries", createEntryBody, { headers: { "accept-version": "~2" } });
 
-                const res = await axiosClient.get("/users/details");
-                dispatch(saveUser(res.data.data.personalInfo));
-              }
+              //   const res = await axiosClient.get("/users/details");
+              //   dispatch(saveUser(res.data.data.personalInfo));
+              // }
             }
           }
         }
@@ -310,30 +310,30 @@ const Home = () => {
       console.error(error);
       return;
     }
-  }, [user, allApproved]);
+  }, [user]);
 
-  const handleAddToCart = id => {
-    // Prevent multiple clicks while the action is processing
-    if (isAddingToCart) {
-      return;
-    }
+  // const handleAddToCart = id => {
+  //   // Prevent multiple clicks while the action is processing
+  //   if (isAddingToCart) {
+  //     return;
+  //   }
 
-    const params = {
-      shopItemId: id,
-      qty: 1
-    };
+  //   const params = {
+  //     shopItemId: id,
+  //     qty: 1
+  //   };
 
-    axiosClient
-      .post("/carts", params)
-      .then(res => {
-        navigate("/cart");
-      })
-      .catch(err => {
-        console.error("handleAddToCart: ", err);
-        message.error(err?.message || "Error occur on add to cart.");
-      })
-      .finally(() => setIsAddingToCart(false));
-  };
+  //   axiosClient
+  //     .post("/carts", params)
+  //     .then(res => {
+  //       navigate("/cart");
+  //     })
+  //     .catch(err => {
+  //       console.error("handleAddToCart: ", err);
+  //       message.error(err?.message || "Error occur on add to cart.");
+  //     })
+  //     .finally(() => setIsAddingToCart(false));
+  // };
 
   return (
     <div id="home-page" style={{ overflowY: "scroll" }}>
@@ -459,7 +459,6 @@ const Home = () => {
         <div className="x-scrolling d-flex px-2 mt-2" style={{ paddingBottom: "100px" }}>
           {shopItems && shopItems.length
             ? shopItems.map((e, i) => {
-                console.log(e);
                 return (
                   <div key={i} className="mr-1 mt-1">
                     <div className="reward">
