@@ -6,7 +6,7 @@ import coin from "../assets/icons/Group 21(1).png";
 import pointShopImg from "../assets/icons/Group 38249.png";
 import referImg from "../assets/icons/Group 38248.png";
 import badgesImg from "../assets/icons/Group 38247.png";
-import huatLong from "../assets/Latest Huat Long Long_OL-01 1.png";
+// import huatLong from "../assets/Latest Huat Long Long_OL-01 1.png";
 import cart from "../assets/icons/Vector.png";
 import loyaltyImg from "../assets/Layer_1(4).png";
 import BottomBar from "../components/BottomBar";
@@ -420,9 +420,9 @@ const Home = () => {
           <div onClick={() => setConstruction(true)} className="features-container px-1 py-1">
             <img src={badgesImg} alt="badges" />
           </div>
-          <div className="features-container">
+          {/* <div className="features-container">
             <img src={huatLong} style={{ width: "100%" }} alt="huatlong" />
-          </div>
+          </div> */}
         </div>
         <div style={{ marginTop: "5px" }} className="px-3 d-flex small-t align-center justify-content-between">
           <p className="montserrat" style={{ fontSize: "12px" }}>
@@ -434,14 +434,14 @@ const Home = () => {
           <p className="montserrat" style={{ fontSize: "12px" }}>
             {t("Badges")}
           </p>
-          <div style={{ marginRight: "5px" }}>
+          {/* <div style={{ marginRight: "5px" }}>
             <p className="montserrat" style={{ fontSize: "12px" }}>
               Huat Long
             </p>
             <p className="montserrat" style={{ fontSize: "12px" }}>
               Long
             </p>
-          </div>
+          </div> */}
         </div>
 
         <div className="d-flex px-2">
