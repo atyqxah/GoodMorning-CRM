@@ -86,7 +86,7 @@ const Verify = () => {
         setLoading(false)
         setSuccess(true)
         if (IDENTITY === 'REGISTER') {
-          setRegisterParams({ ...location.state, ...data, referralCode: location.state?.referralCode, identity: location.state?.identity })
+          setRegisterParams({ ...location.state, ...data, referralCode: location.state?.referralCode, identity: location.state?.identity, queryString: queryString })
         } else {
           // navigate('/home')
           dispatch(saveToken(res.data.token))

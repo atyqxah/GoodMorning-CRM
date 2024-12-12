@@ -63,9 +63,9 @@ const Submissions = () => {
         }
 
         const queryString = `?campaignIds=${campaignIds.join("&campaignIds=")}`;
-        console.log(queryString);
+        // console.log(queryString);
         const res = await axiosClient.get(`/submissions${queryString}`);
-        console.log(res.data);
+        // console.log(res.data);
         if (res.data && res.data.getFinalSubmissionInfo && res.data.getFinalSubmissionInfo.length)
           dispatch(
             saveReceipts(res.data.getFinalSubmissionInfo.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt)))
@@ -91,7 +91,7 @@ const Submissions = () => {
       try {
         const res = await axiosClient.get("/points/get");
         if (res) {
-          console.log(res.data);
+          // console.log(res.data);
           setPointHistory(res.data.data);
         }
       } catch (e) {

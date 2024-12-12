@@ -57,7 +57,7 @@ const PointShop = () => {
         // const currentMonth = new Date().getMonth() + 1;
         const res = await axiosClient.get("/order/get");
         if (res) {
-          console.log(res.data);
+          // console.log(res.data);
           setProduct(res.data.checkProduct);
           setVoucher(res.data.checkVoucher);
           // console.log(res.data.checkVoucher)

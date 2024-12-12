@@ -10,7 +10,8 @@ const initialState = {
   vouchers: [],
   points: null,
   user: null,
-  spinData: null
+  spinData: null,
+  referrer: null
 };
 
 const userSlice = createSlice({
@@ -59,6 +60,12 @@ const userSlice = createSlice({
         token: action.payload,
       };
     },
+    saveReferrer: (state, action) => {
+      return {
+        ...state,
+        referrer: action.payload,
+      }
+    }
   },
 });
 
@@ -70,6 +77,7 @@ export const {
   saveToken,
   saveStores,
   saveReceipts,
-  saveVouchers
+  saveVouchers,
+  saveReferrer
 } = userSlice.actions;
 export default userSlice.reducer;
