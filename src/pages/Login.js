@@ -27,12 +27,17 @@ const Login = () => {
   useEffect(() => {
     if(!referrer && retailerId) {
       (async() => {
+        try {
         const res = await axiosClient.get("public/retailers?id=" + retailerId);
         if(res) {
           console.log("getRefferer")
           const val = res?.data[0]?.name
           dispatch(saveReferrer(val))
         }
+      }catch(error) {
+        alert("Failed to Identify Event Referrer")
+        console.error("Failed to Identify Event Referrer")
+      }
       })()
     }
   }, [])
