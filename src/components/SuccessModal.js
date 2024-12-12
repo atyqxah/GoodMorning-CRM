@@ -24,9 +24,9 @@ const SuccessModal = ({ success, setSuccess, message, registerParams = null }) =
           <p className="montserrat-14">{message}</p>
           <Button onClick={() => {
             setSuccess(false);
-            registerParams ? navigate("/register", {state: registerParams}) : navigate('/home')
+            registerParams ? navigate("/register" + (registerParams.queryString ? registerParams.queryString : ''), {state: registerParams}) : navigate('/home')
             setTimeout(() => {
-              registerParams ? navigate("/register", {state: registerParams}) : navigate('/home')
+              registerParams ? navigate("/register" + (registerParams.queryString ? registerParams.queryString : ''), {state: registerParams}) : navigate('/home')
             }, 3000);
           }} className='landing-btn montserrat' style={{fontSize: "18px"}}>
             {t('Done')}

@@ -1,6 +1,6 @@
 import { Form, Input, Button, Checkbox } from "antd";
 import registerImg from "../assets/Group 1(1).png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SuccessModal from "../components/SuccessModal";
 import UnsuccessModal from "../components/UnsuccessfulModal";
 import { checkInputFormat, isValidDate } from "../utils/misc/validation";
@@ -10,6 +10,8 @@ import tnc from "../assets/goodmorningTnc.pdf";
 import pdpa from "../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 11012024 (Approved).pdf";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from "react-redux";
+import { saveReferrer } from "../redux/slices/userSlice";
 
 const Register = () => {
   const location = useLocation();
@@ -25,6 +27,24 @@ const Register = () => {
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
   const [dateError, setDateError] = useState('');
+
+  const searchParams = new URLSearchParams(location.search);
+  const retailerId = searchParams.get("retailerId");
+  const {referrer} = useSelector((state) => state.user);
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    if(!referrer && retailerId) {
+      (async() => {
+        const res = await axiosClient.get("public/retailers?id=" + retailerId);
+        if(res) {
+          console.log("getRefferer")
+          const val = res?.data[0]?.name
+          dispatch(saveReferrer(val))
+        }
+      })()
+    }
+  }, [])
 
   const validator = async (rule, value) => {
     const { result, message } = checkInputFormat({ [rule.field]: value });
@@ -160,6 +180,7 @@ const Register = () => {
         <Form.Item name="email" rules={[{ validator }]} className="mt-2">
           <Input className="py-1" placeholder={t("Email")} style={{ width: "100%", border: "2px solid grey" }} />
         </Form.Item>
+        {referrer && (<p className='montserrat-14 mb-2'>Referrer: {referrer}</p>)}
         <div className="d-flex justify-content-between">
           <Checkbox required />
           <p style={{ marginLeft: "10px", lineHeight: "16px" }} className="align-left montserrat-14">
