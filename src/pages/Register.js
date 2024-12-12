@@ -51,6 +51,7 @@ const Register = () => {
     }
   }, [])
 
+
   const validator = async (rule, value) => {
     const { result, message } = checkInputFormat({ [rule.field]: value });
     if (!result) {
@@ -154,7 +155,7 @@ const Register = () => {
               className='py-1'
               placeholder='DD'
               style={{ width: '20%', border: '2px solid grey' }}
-              onChange={(e) => setDay(e.target.value)}
+              onChange={(e) => setDay(e?.target?.value.length === 1 ? "0" + e?.target?.value : e?.target?.value )}
             />
             <span style={{ margin: '0 5px' }}>/</span>
             <Input
@@ -163,7 +164,7 @@ const Register = () => {
               className='py-1'
               placeholder='MM'
               style={{ width: '20%', border: '2px solid grey' }}
-              onChange={(e) => setMonth(e.target.value)}
+              onChange={(e) => setMonth(e?.target?.value.length === 1 ? "0" + e?.target?.value : e?.target?.value)}
             />
             <span style={{ margin: '0 5px' }}>/</span>
             <Input
@@ -172,7 +173,7 @@ const Register = () => {
               className='py-1'
               placeholder='YYYY'
               style={{ width: '20%', border: '2px solid grey' }}
-              onChange={(e) => setYear(e.target.value)}
+              onChange={(e) => setYear(e?.target?.value)}
             />
             <span style={{ marginLeft: '5px', position: "relative", }} className="t-red">*</span>
           </div>

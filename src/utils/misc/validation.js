@@ -70,7 +70,7 @@ const checkInputFormat = (data) => {
 
 const isValidDate = (dateString) => {
   // Regular expression for yyyy-mm-dd format with minimum 2 digits for day and month
-  const dateRegex = /^\d{4}-([1-9]|1[0-2])-([1-9]|[12][0-9]|3[01])$/;
+  const dateRegex = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/;
 
   if (!dateRegex.test(dateString)) {
     return false; // Date format doesn't match
