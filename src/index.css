@@ -475,3 +475,7 @@ body {
 .uppercase {
   text-transform: uppercase;
 }
+
+.phone-input::placeholder {
+  color: black;
+}

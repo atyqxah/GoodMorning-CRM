@@ -104,7 +104,7 @@ const Login = () => {
           className='mt-2'>
           <div>
             <Input
-              className='py-1'
+              className='phone-input py-1'
               style={{ marginRight: '17px', width: '16%', backgroundColor: 'white', border: '2px solid grey' }}
               disabled
               placeholder='+60' />
