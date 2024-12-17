@@ -112,7 +112,7 @@ const Register = () => {
         setSuccess(true);
       }
     } catch (err) {
-      setUnsuccess(true);
+      setUnsuccess(err.response?.data?.message || error.message);
       setLoading(false);
       console.log(err);
       setError(err.response.data.message);
