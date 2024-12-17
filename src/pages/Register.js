@@ -23,34 +23,41 @@ const Register = () => {
   const [error, setError] = useState("");
   const [inputFilled, setInputFilled] = useState(false);
   const { t } = useTranslation();
-  const [day, setDay] = useState('');
-  const [month, setMonth] = useState('');
-  const [year, setYear] = useState('');
-  const [dateError, setDateError] = useState('');
+  const [day, setDay] = useState("");
+  const [month, setMonth] = useState("");
+  const [year, setYear] = useState("");
+  const [dateError, setDateError] = useState("");
 
   const searchParams = new URLSearchParams(location.search);
   const retailerId = searchParams.get("retailerId");
-  const {referrer} = useSelector((state) => state.user);
-  const dispatch = useDispatch()
+  const { referrer } = useSelector(state => state.user);
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    if(!referrer && retailerId) {
-      (async() => {
-        try {
-        const res = await axiosClient.get("public/retailers?id=" + retailerId);
-        if(res) {
-          console.log("getRefferer")
-          const val = res?.data[0]?.name
-          dispatch(saveReferrer(val))
-        }
-      }catch(error) {
-          alert("Failed to Identify Event Referrer")
-          console.error("Failed to Identify Event Referrer")
-        }
-      })()
+    let path = "/landing";
+    if (retailerId) path += `?retailerId=${retailerId}`;
+    if (!location.state || !location.state.phone || !location.state.otp) {
+      navigate(path);
     }
-  }, [])
+  }, []);
 
+  useEffect(() => {
+    if (!referrer && retailerId) {
+      (async () => {
+        try {
+          const res = await axiosClient.get("public/retailers?id=" + retailerId);
+          if (res) {
+            console.log("getRefferer");
+            const val = res?.data[0]?.name;
+            dispatch(saveReferrer(val));
+          }
+        } catch (error) {
+          alert("Failed to Identify Event Referrer");
+          console.error("Failed to Identify Event Referrer");
+        }
+      })();
+    }
+  }, []);
 
   const validator = async (rule, value) => {
     const { result, message } = checkInputFormat({ [rule.field]: value });
@@ -65,16 +72,16 @@ const Register = () => {
   const handleSubmit = async values => {
     setLoading(true);
     try {
-      let date
+      let date;
       if (day && month && year) {
         const formattedDate = `${year}-${month}-${day}`;
-        const validDate = isValidDate(formattedDate)
+        const validDate = isValidDate(formattedDate);
         if (!validDate) {
-          setDateError('You have entered an invalid date')
-          setLoading(false)
+          setDateError("You have entered an invalid date");
+          setLoading(false);
           return;
         } else {
-          setDateError('')
+          setDateError("");
         }
         date = new Date(formattedDate);
       }
@@ -85,21 +92,23 @@ const Register = () => {
         companyId: process.env.REACT_APP_COMPANY_ID,
         otp: location.state?.otp,
         referralCode: location.state?.referralCode,
-        registeredByRetailerId: location.state?.registeredByRetailerId
+        registeredByRetailerId: location.state?.registeredByRetailerId,
+        dob: date
       };
+      console.log(register);
       const res = await axiosClient.post("/auth/register-otp", register);
       if (res) {
         localStorage.setItem("user-token", res.data.token);
-        const profileUpdate = {
-          name: values.name,
-          email: values && values.email ? values.email.toLowerCase().trim() : null,
-          phone: location.state?.phone,
-          dob: date
-        };
-        await axiosClient.post("/profile/update", {
-          values: profileUpdate,
-          configNoti: null
-        });
+        // const profileUpdate = {
+        //   name: values.name,
+        //   email: values && values.email ? values.email.toLowerCase().trim() : null,
+        //   phone: location.state?.phone,
+        //   dob: date
+        // };
+        // await axiosClient.post("/profile/update", {
+        //   values: profileUpdate,
+        //   configNoti: null
+        // });
         setSuccess(true);
       }
     } catch (err) {
@@ -111,10 +120,14 @@ const Register = () => {
   };
 
   return (
-    <div id="register-page" className="px-2 mb-2" style={{overflow: "auto"}}>
-      <h3 className="bauhaus mt-5" style={{fontSize: "27px"}}>{t("Registration")}</h3>
-      <img src={registerImg} className="mt-5 fit-contain" style={{width: "234px", height: "234px"}} alt="" />
-      <p className="mt-3 montserrat" style={{fontSize: "16px"}}>{t("CompleteForm")}</p>
+    <div id="register-page" className="px-2 mb-2" style={{ overflow: "auto" }}>
+      <h3 className="bauhaus mt-5" style={{ fontSize: "27px" }}>
+        {t("Registration")}
+      </h3>
+      <img src={registerImg} className="mt-5 fit-contain" style={{ width: "234px", height: "234px" }} alt="" />
+      <p className="mt-3 montserrat" style={{ fontSize: "16px" }}>
+        {t("CompleteForm")}
+      </p>
       <WhatsAppHotline />
       <Form onFinish={handleSubmit}>
         <Form.Item
@@ -146,36 +159,39 @@ const Register = () => {
           //     message: "Date of birth is required"
           //   }
           // ]}
-          style={{ justifyItems: 'left', marginBottom: "0"}}
-          className='mt-1'>
+          style={{ justifyItems: "left", marginBottom: "0" }}
+          className="mt-1"
+        >
           <div className="d-flex align-items-center">
             <Input
               type="number"
               required
-              className='py-1'
-              placeholder='DD'
-              style={{ width: '20%', border: '2px solid grey' }}
-              onChange={(e) => setDay(e?.target?.value.length === 1 ? "0" + e?.target?.value : e?.target?.value )}
+              className="py-1"
+              placeholder="DD"
+              style={{ width: "20%", border: "2px solid grey" }}
+              onChange={e => setDay(e?.target?.value.length === 1 ? "0" + e?.target?.value : e?.target?.value)}
             />
-            <span style={{ margin: '0 5px' }}>/</span>
+            <span style={{ margin: "0 5px" }}>/</span>
             <Input
               type="number"
               required
-              className='py-1'
-              placeholder='MM'
-              style={{ width: '20%', border: '2px solid grey' }}
-              onChange={(e) => setMonth(e?.target?.value.length === 1 ? "0" + e?.target?.value : e?.target?.value)}
+              className="py-1"
+              placeholder="MM"
+              style={{ width: "20%", border: "2px solid grey" }}
+              onChange={e => setMonth(e?.target?.value.length === 1 ? "0" + e?.target?.value : e?.target?.value)}
             />
-            <span style={{ margin: '0 5px' }}>/</span>
+            <span style={{ margin: "0 5px" }}>/</span>
             <Input
               type="number"
               required
-              className='py-1'
-              placeholder='YYYY'
-              style={{ width: '20%', border: '2px solid grey' }}
-              onChange={(e) => setYear(e?.target?.value)}
+              className="py-1"
+              placeholder="YYYY"
+              style={{ width: "20%", border: "2px solid grey" }}
+              onChange={e => setYear(e?.target?.value)}
             />
-            <span style={{ marginLeft: '5px', position: "relative", }} className="t-red">*</span>
+            <span style={{ marginLeft: "5px", position: "relative" }} className="t-red">
+              *
+            </span>
           </div>
           {/* <DatePicker
             placeholder={t('Date of Birth')}
@@ -186,12 +202,11 @@ const Register = () => {
         <Form.Item name="email" rules={[{ validator }]} className="mt-2">
           <Input className="py-1" placeholder={t("Email")} style={{ width: "100%", border: "2px solid grey" }} />
         </Form.Item>
-        {referrer && (<p className='montserrat-14 mb-2'>Referrer: {referrer}</p>)}
+        {referrer && <p className="montserrat-14 mb-2">Referrer: {referrer}</p>}
         <div className="d-flex justify-content-between">
           <Checkbox required />
           <p style={{ marginLeft: "10px", lineHeight: "16px" }} className="align-left montserrat-14">
-            {t("I Agree")}
-            {" "}
+            {t("I Agree")}{" "}
             <a href={tnc} className="t-orange t-underline" target="_blank" rel="noreferrer">
               {t("Terms & Conditions")}
             </a>{" "}
@@ -221,9 +236,9 @@ const Register = () => {
           <p className="montserrat-14 mt-1">
             {t("HaveAccount")}
             <span className="t-orange" onClick={() => navigate("/login")}>
-            {t("Login Here")}
-          </span>
-      </p>
+              {t("Login Here")}
+            </span>
+          </p>
         </Form.Item>
       </Form>
       <SuccessModal success={success} setSuccess={setSuccess} message={t("SuccessRegister")} />
