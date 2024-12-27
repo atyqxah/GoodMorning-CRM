@@ -107,7 +107,12 @@ const Submissions = () => {
   }, [pointHistory]);
 
   useEffect(() => {
-    setFilteredReceipts(receipts);
+    if (receipts && receipts.length) {
+      const filtered = receipts.filter(
+        e => e.getSubmissionInfo.type === "RECEIPT" && e.getSubmissionInfo.receipts.length
+      );
+      setFilteredReceipts(filtered);
+    }
   }, [receipts]);
 
   const getStatusColor = status => {
