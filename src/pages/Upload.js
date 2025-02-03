@@ -1,4 +1,4 @@
-import { Button, Form, Input, Carousel, Modal, message } from "antd";
+import { Button, Form, Modal, message, Carousel } from "antd";
 import { useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import trash from "../assets/icons/camera (1) 1.png";
@@ -14,7 +14,6 @@ import cart from "../assets/icons/Vector.png";
 import { useNavigate } from "react-router-dom";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
-import { checkInputFormat, isValidDate } from "../utils/misc/validation";
 import { saveUser } from "../redux/slices/userSlice";
 
 const Upload = () => {
@@ -25,22 +24,13 @@ const Upload = () => {
   const [success, setSuccess] = useState(false);
   const [imageUrl, setImageUrl] = useState(null);
   const [imageFile, setImageFile] = useState(null);
-  // const [date, setDate] = useState(null);
   const [sample, setSample] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
-  // const [isValid, setIsValid] = useState(null);
-  // const [error, setError] = useState('');
   const uploadref = useRef();
   const unlimitedCampaignId = process.env.REACT_APP_CAMPAIGN_ID;
   const localtoken = localStorage.getItem("user-token");
   const [userCart, setUserCart] = useState([]);
-  const [day, setDay] = useState("");
-  const [month, setMonth] = useState("");
-  const [year, setYear] = useState("");
-  const [dateError, setDateError] = useState("");
-  const [disabled, setDisabled] = useState(true);
-  const [form] = Form.useForm();
   const [campaignId, setCampaignId] = useState("");
   const [rewardIds, setRewardIds] = useState([]);
 
@@ -53,11 +43,8 @@ const Upload = () => {
       const check = async () => {
         try {
           const res = await axiosClient.get("/users/details");
-
           if (res) {
             dispatch(saveUser(res.data.data.personalInfo));
-
-            // console.log(res.data)
           }
         } catch (error) {
           message.error(error.message);
@@ -79,54 +66,36 @@ const Upload = () => {
     }
   };
 
-  const onValuesChange = async changedValues => {
-    try {
-      await form.validateFields({ validateOnly: true });
-      setDisabled(false);
-    } catch (errorInfo) {
-      setDisabled(true);
-    }
-  };
-
   useEffect(() => {
     const fetchCampaigns = async () => {
       try {
-        // check this user got registeredByRetailerId
         if (user && user.registeredByRetailerId) {
-          // got registeredByRetailerId
-          // find campaign by retailerId and is RECEIPT type
           const campaignRes = await axiosClient.get(
             `/campaigns?retailerId=${user.registeredByRetailerId}&type=RECEIPT`
           );
 
           if (campaignRes.data && campaignRes.data[0]) {
-            // if found campaign
             const campaign = campaignRes.data[0];
             const campaignId = campaign.id;
 
-            // check user eligibility
             const campaignValidRes = await axiosClient.get(`/campaigns/${campaignId}/validity`);
 
             if (campaignValidRes.data && campaignValidRes.data.data && campaignValidRes.data.data.isValid) {
-              // if is valid for this campaign
               setCampaignId(campaignId);
               setRewardIds(campaign.rewardOptionIds || []);
             } else {
-              // user is not valid for this campaign
               const unlimitedValidity = await axiosClient.get(`/campaigns/${unlimitedCampaignId}/validity`);
               if (unlimitedValidity.data && unlimitedValidity.data && unlimitedValidity.data.data.isValid) {
                 setCampaignId(unlimitedCampaignId);
               }
             }
           } else {
-            // if campaign is not found
             const unlimitedValidity = await axiosClient.get(`/campaigns/${unlimitedCampaignId}/validity`);
             if (unlimitedValidity.data && unlimitedValidity.data && unlimitedValidity.data.data.isValid) {
               setCampaignId(unlimitedCampaignId);
             }
           }
         } else {
-          // not from gmgpartner (no retailer id)
           const unlimitedValidity = await axiosClient.get(`/campaigns/${unlimitedCampaignId}/validity`);
           if (unlimitedValidity.data && unlimitedValidity.data && unlimitedValidity.data.data.isValid) {
             setCampaignId(unlimitedCampaignId);
@@ -140,7 +109,7 @@ const Upload = () => {
     fetchCampaigns();
   }, [user]);
 
-  const uploadReceipt = async values => {
+  const uploadReceipt = async () => {
     const data = new FormData();
     if (imageFile) {
       data.append("image", imageFile);
@@ -149,52 +118,28 @@ const Upload = () => {
       return;
     }
 
-    // Upload image
     try {
       setLoading(true);
-      let date;
-      if (day && month && year) {
-        const formattedDate = `${year}-${month}-${day}`;
-        const validDate = isValidDate(formattedDate);
-        if (!validDate) {
-          setDateError("You have entered an invalid date");
-          setLoading(false);
-          return;
-        } else {
-          setDateError("");
-        }
-        date = new Date(formattedDate);
-      }
       const uploadImageResponse = await axiosClient.post(`/campaigns/${campaignId}/upload-image`, data, {
         headers: { "Content-Type": "multipart/form-data" }
       });
       if (uploadImageResponse.data.data.url && uploadImageResponse.data.data.key) {
-        // Update entry data with image data
         let entryData = {
           campaignId,
           type: "RECEIPT",
           selectedRewardIds: rewardIds,
-          // key: 'accept-version',
-          // value: 2,
           data: {
             imageData: {
               url: uploadImageResponse.data.data.url,
               key: uploadImageResponse.data.data.key
-            },
-            receiptData: {
-              amount: values.receiptAmount,
-              date,
-              invoiceNo: values.receiptNumber
             }
           }
         };
-        // Create entry
         const entryResponse = await axiosClient.post(`campaigns/entries`, entryData, {
           headers: { "accept-version": "~2" }
         });
         if (entryResponse.data.id) {
           setLoading(false);
-          // Set upload success
           setSuccess(true);
         }
       } else {
@@ -280,10 +225,9 @@ const Upload = () => {
                 src={uploadIcon}
               />
               <p className="t-white montserrat-14">{t("UploadPhoto")}</p>
-              {/* {error ? <span className="t-red">{error}</span> : null} */}
             </div>
             <img
-              style={{ width: "23px", height: "23px", right: "3%", bottom: "5%" }}
+              style={{ width: "23px", height: "23px", right: "3%", top: "20%" }}
               onClick={() => setSample(true)}
               className="align-right pos-abs d-block info cursor-pointer"
               src={info}
@@ -301,141 +245,21 @@ const Upload = () => {
           required
         />
       </div>
-      <Form form={form} onFinish={uploadReceipt} onChange={onValuesChange}>
-        <h3 className="align-left montserrat" style={{ fontSize: "18px" }}>
-          {t("Receipt Amount")}
-        </h3>
-        <Form.Item
-          name="receiptAmount"
-          rules={[
-            {
-              required: true,
-              message: "Receipt amount is required"
-            },
-            {
-              validator: (_, value) => {
-                let regNumber = /^\d{0,8}(\.\d{0,2})?$/;
-                if (!regNumber.test(value)) {
-                  return Promise.reject(new Error("Invalid price format. Supported price format is 'XX.XX' OR 'XX'"));
-                } else {
-                  return Promise.resolve();
-                }
-              }
-            }
-          ]}
-        >
-          <Input
-            type="number"
-            style={{
-              paddingTop: "8px",
-              paddingBottom: "8px"
-            }}
-            className="mt-1 receipt-input"
-            placeholder={t("EnterAmount")}
-            // min={50}
-            step={0.01}
-          />
-        </Form.Item>
-        <h3 className="align-left montserrat" style={{ fontSize: "18px" }}>
-          {t("Receipt Date")}
-        </h3>
-        <Form.Item
-          name="receiptDate"
-          style={{ justifyItems: "left" }}
-          className="mt-1 mb-2"
-          rules={[
-            {
-              required: true,
-              message: "Receipt date is required"
-            },
-            {
-              validator: () => {
-                const test = form.getFieldValue();
-                const { day, month, year } = test;
-                if (day && month && year) {
-                  return Promise.resolve();
-                } else {
-                  return Promise.reject(new Error("All date field need to be filled"));
-                }
-              }
-            }
-          ]}
-        >
-          <div className="d-flex align-items-center">
-            <Form.Item name="day" noStyle>
-              <Input
-                type="number"
-                required
-                className="py-1"
-                placeholder="DD"
-                style={{ width: "20%", border: "2px solid grey" }}
-                onChange={e => setDay(e.target.value)}
-              />
-            </Form.Item>
-            <span style={{ margin: "0 5px" }}>/</span>
-            <Form.Item name="month" noStyle>
-              <Input
-                type="number"
-                required
-                className="py-1"
-                placeholder="MM"
-                style={{ width: "20%", border: "2px solid grey" }}
-                onChange={e => setMonth(e.target.value)}
-              />
-            </Form.Item>
-            <span style={{ margin: "0 5px" }}>/</span>
-            <Form.Item name="year" noStyle>
-              <Input
-                type="number"
-                required
-                className="py-1"
-                placeholder="YYYY"
-                style={{ width: "20%", border: "2px solid grey" }}
-                onChange={e => setYear(e.target.value)}
-              />
-            </Form.Item>
-            <span style={{ marginLeft: "5px" }} className="t-red">
-              *
-            </span>
-          </div>
-        </Form.Item>
-        <span className="align-left remove-extra t-red">{dateError}</span>
-        <h3 className="align-left montserrat " style={{ fontSize: "18px" }}>
-          {t("Receipt Number")}
-        </h3>
-        <Form.Item
-          name="receiptNumber"
-          rules={[
-            {
-              required: true,
-              message: "Receipt number is required"
-            }
-          ]}
-        >
-          <Input
-            style={{
-              paddingTop: "8px",
-              paddingBottom: "8px"
-            }}
-            className="mt-1 receipt-input"
-            placeholder={t("EnterNumber")}
-          />
-        </Form.Item>
 
-        <Button
-          style={{
-            marginTop: "auto",
-            fontSize: "18px",
-            width: "100%"
-          }}
-          loading={loading}
-          htmlType="submit"
-          className="my-1 mt-3 form-submit-btn landing-btn montserrat"
-          disabled={disabled}
-        >
-          {t("Submit")}
-        </Button>
-      </Form>
+      <Button
+        style={{
+          marginTop: "auto",
+          fontSize: "18px",
+          width: "100%"
+        }}
+        loading={loading}
+        onClick={uploadReceipt}
+        className="my-1 mt-3 form-submit-btn landing-btn montserrat"
+        disabled={!imageFile}
+      >
+        {t("Submit")}
+      </Button>
+
       <BottomBar page={"upload"} />
       <Modal
         open={sample}
@@ -446,9 +270,7 @@ const Upload = () => {
         onCancel={() => setSample(false)}
       >
         <div className="carousel-container">
-          <Carousel
-          // autoplay
-          >
+          <Carousel>
             <div className="mt-5">
               <h2 className="align-center montserrat" style={{ fontSize: "27px" }}>
                 {t("Receipt Sample")}
@@ -489,6 +311,7 @@ const Upload = () => {
           <Button
             onClick={() => {
               setImageUrl(null);
+              setImageFile(null);
               setConfirm(false);
             }}
             style={{ fontWeight: "700", width: "40%", borderRadius: "12px", fontSize: "18px" }}
