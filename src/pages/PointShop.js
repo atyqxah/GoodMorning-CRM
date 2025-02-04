@@ -13,7 +13,8 @@ import backArrow from "../assets/icons/Combined Shape(1).png";
 import cart from "../assets/icons/Vector.png";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
-import {addMonths} from 'date-fns';
+import { addMonths } from "date-fns";
+import outOfStock from "../assets/outOfStock.png";
 
 const PointShop = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -21,7 +22,7 @@ const PointShop = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const { user } = useSelector(state => state.user);
+  const { user } = useSelector((state) => state.user);
   const [tab, setTab] = useState(location.state ? location.state : "point");
   const [error, setError] = useState("");
   const [copyModal, setCopyModal] = useState(false);
@@ -78,7 +79,7 @@ const PointShop = () => {
     const fetchuserCartSummary = () => {
       axiosClient
         .get("/carts/summary")
-        .then(result => {
+        .then((result) => {
           if (result?.data?.data) {
             Array.isArray(result.data.data.cartItems) && setUserCart(result.data.data.cartItems);
 
@@ -87,7 +88,7 @@ const PointShop = () => {
             console.error("result: ", result);
           }
         })
-        .catch(err => {
+        .catch((err) => {
           console.error("fetchuserCartSummary: ", err);
           message.error(err?.message || "Error occur on fetching carts");
         });
@@ -97,11 +98,11 @@ const PointShop = () => {
   // console.log(userCart)
   // console.log(totalPoint)
 
-  const handleOnSelectCategory = _cate => {
+  const handleOnSelectCategory = (_cate) => {
     setSelectedCategory(_cate);
   };
 
-  const getShopItemsWithQueries = _selectedCategory => {
+  const getShopItemsWithQueries = (_selectedCategory) => {
     const query = {
       // DEFAULT:
       rewardTypes: ["VOUCHER", "PRODUCT"], //only show purchase able rewards
@@ -109,15 +110,15 @@ const PointShop = () => {
       // CUSTOM FILTER:
       ...(_selectedCategory &&
         _selectedCategory !== "All" && {
-          category: _selectedCategory
-        })
+          category: _selectedCategory,
+        }),
     };
 
     const stringQuery = objectToURLSearchParamsString(query);
 
     axiosClient
       .get("/shop-items?" + stringQuery)
-      .then(res => res.data)
+      .then((res) => res.data)
       .then(({ data }) => {
         if (data) {
           if (data?.shopItems) {
@@ -128,10 +129,18 @@ const PointShop = () => {
           }
         }
       })
-      .catch(err => {
+      .catch((err) => {
         console.error("getShopItemsWithQueries: ", err);
       });
   };
+
+  const handleStock = (e) => {
+    if (e.reward.qtyUsed >= e.reward.qtyMax) {
+      return;
+    }
+    navigate("/reward/info", { state: e });
+  };
+
   return (
     <div id="pointShop-page">
       <div className="d-flex justify-content-between mt-1 px-3" style={{ alignItems: "center" }}>
@@ -144,21 +153,19 @@ const PointShop = () => {
       <WhatsAppHotline />
 
       <div className="px-4 align-left t-orange">
-        <h3 className="mt-5 bauhaus" style={{fontSize: "24px"}}>{t("My Points")}</h3>
+        <h3 className="mt-5 bauhaus" style={{ fontSize: "24px" }}>
+          {t("My Points")}
+        </h3>
         <img style={{ width: "56px" }} className="mt-1 fit-contain" src={coin} alt="" />
         <h1 className="mt-1 ml-1 bauhaus" style={{ display: "inline", fontSize: "64px" }}>
           {user?.totalUnitsBalance}
         </h1>
       </div>
       <div className="d-flex font-weight-bold m-auto t-orange mt-2" style={{ width: "90%", justifyContent: "center" }}>
-        <div onClick={() => setTab("point")} className={`montserrat point-tab ${tab === "point" ? "selected-tab" : ""}`} style={{fontSize: "18px"}}>
+        <div onClick={() => setTab("point")} className={`montserrat point-tab ${tab === "point" ? "selected-tab" : ""}`} style={{ fontSize: "18px" }}>
           {t("PointShop")}
         </div>
-        <div
-          onClick={() => setTab("reward")}
-          style={{ marginLeft: "5px", fontSize: "18px" }}
-          className={`montserrat point-tab ${tab === "reward" ? "selected-tab" : ""}`}
-        >
+        <div onClick={() => setTab("reward")} style={{ marginLeft: "5px", fontSize: "18px" }} className={`montserrat point-tab ${tab === "reward" ? "selected-tab" : ""}`}>
           {t("My Rewards")}
         </div>
       </div>
@@ -185,6 +192,7 @@ const PointShop = () => {
           <div style={{ flexGrow: "1", height: "65vh", overflowY: "scroll", paddingBottom: "100px" }} className="px-2">
             {shopItems && shopItems.length
               ? shopItems.map((e, i) => {
+                  const isOutOfStock = e.reward.qtyUsed >= e.reward.qtyMax;
                   return (
                     <div key={i} className="mb-1">
                       <div
@@ -192,40 +200,61 @@ const PointShop = () => {
                         style={{
                           backgroundColor: "white",
                           borderRadius: "10px",
-                          boxShadow: "0px 0px 4px 0px #00000040"
+                          boxShadow: "0px 0px 4px 0px #00000040",
+                          position: "relative",
                         }}
-                        onClick={() => {
-                          if (e.reward.qtyUsed >= e.reward.qtyMax) {
-                            alert("Item is out of stock");
-                            return;
-                          }
-                          navigate("/reward/info", { state: e });
-                        }}
+                        onClick={() => handleStock(e)}
                       >
-                        <div>
+                        <div style={{ position: "relative", width: "80px" }}>
                           <img
                             style={{
                               objectFit: "contain",
                               borderRadius: "10px",
-                              width: "72px"
+                              width: "60px",
                             }}
                             src={e.reward.imageUrl}
                             alt=""
                           />
+                          {isOutOfStock && (
+                            <div 
+                              style={{
+                                position: 'absolute',
+                                top: 0,
+                                left: 0,
+                                width: '100%',
+                                height: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                              }}
+                            >
+                              <img 
+                                src={outOfStock} 
+                                alt="Out of Stock" 
+                                style={{
+                                  maxWidth: '100%',
+                                  maxHeight: '100%',
+                                  objectFit: 'contain'
+                                }} 
+                              />
+                            </div>
+                          )}
                         </div>
-                        <div className="pl-1 d-flex" style={{ flexGrow: "1", flexDirection: "column", gap: "5px"}}>
+                        <div className="pl-1 d-flex" style={{ flexGrow: "1", flexDirection: "column", gap: "5px" }}>
                           <p className="align-left font-weight-bold small-t montserrat-14">{e.name}</p>
-                          <p
-                            className="align-left font-weight-boldish t-grey montserrat"
-                            style={{fontSize: "10px" }}
-                          >
+                          <p className="align-left font-weight-boldish t-grey montserrat" style={{ fontSize: "10px" }}>
                             {e.reward.description}
                           </p>
                           <div className="d-flex half-width justify-content-between" style={{ width: "90%" }}>
                             <span className="align-left xs-t montserrat-14">
                               {e.priceValue} {t("pts")}
                             </span>
-                            <div className="plus-btn small">
+                            <div
+                              className="plus-btn small"
+                              style={{
+                                backgroundColor: isOutOfStock ? "#9c9c9c" : "#fe5000",
+                              }}
+                            >
                               <span className="small-t" style={{ marginBottom: "3px" }}>
                                 +
                               </span>
@@ -246,44 +275,36 @@ const PointShop = () => {
             background: "#fff3ed",
             height: "100vh",
             overflowY: "scroll",
-            paddingBottom: "150px"
+            paddingBottom: "150px",
           }}
         >
           {voucher && voucher.length
             ? voucher.map((e, i) => {
-              const dateString = e?.createdAt; 
-              const date = new Date(dateString);
-              const monthsToAdd = 3;
-              const formattedExpDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(addMonths(date, monthsToAdd));
+                const dateString = e?.createdAt;
+                const date = new Date(dateString);
+                const monthsToAdd = 3;
+                const formattedExpDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(addMonths(date, monthsToAdd));
                 return (
                   <div key={i} className="reward-card">
-                    <div
-                      onClick={() => navigate("/redeem/details", { state: e })}
-                      className="d-flex justify-content-between"
-                    >
-                      <img
-                        style={{ width: "64px" }}
-                        className="fit-contain"
-                        src={e?.rewardInstance?.reward?.imageUrl}
-                        alt=""
-                      />
+                    <div onClick={() => navigate("/redeem/details", { state: e })} className="d-flex justify-content-between">
+                      <img style={{ width: "64px" }} className="fit-contain" src={e?.rewardInstance?.reward?.imageUrl} alt="" />
                       <div style={{ width: "60%" }} className="mr-0 ml-1">
                         <h4 className="montserrat font-weight-bold align-left">{e?.rewardInstance?.reward?.name}</h4>
-                        <p className="t-blk align-left xs-t montserrat-12">
-                          Touch 'n Go eWallet Reload PIN valued at RM{e?.rewardInstance?.reward?.name.split(" ")[1]}.
-                        </p>
+                        <p className="t-blk align-left xs-t montserrat-12">Touch 'n Go eWallet Reload PIN valued at RM{e?.rewardInstance?.reward?.name.split(" ")[1]}.</p>
                       </div>
                     </div>
                     <div className="d-flex justify-content-between mt-1">
                       <div>
-                        <p className="xs-t mt-2 t-grey montserrat-12">{t("exp")} {formattedExpDate}</p>
+                        <p className="xs-t mt-2 t-grey montserrat-12">
+                          {t("exp")} {formattedExpDate}
+                        </p>
                       </div>
                       <div style={{ margin: "auto 0", width: "45%" }}>
                         <div
                           className="px-1 py-1 center-content cursor-pointer t-white"
                           style={{
                             backgroundColor: "#fe5000",
-                            borderRadius: "8px"
+                            borderRadius: "8px",
                           }}
                           onClick={() => {
                             if (e.type !== "sPay") {
@@ -305,18 +326,13 @@ const PointShop = () => {
               })
             : null}
           {product && product.length
-            ? product.map(e =>
+            ? product.map((e) =>
                 e.orderItem.map((item, index) =>
                   Array.from({ length: item.qty }, (_, i) => {
                     return (
                       <div key={`${index}-${i}`} className="reward-card">
                         <div className="d-flex justify-content-between">
-                          <img
-                            style={{ width: "64px" }}
-                            className="fit-contain"
-                            src={item.shopItem?.reward?.imageUrl}
-                            alt=""
-                          />
+                          <img style={{ width: "64px" }} className="fit-contain" src={item.shopItem?.reward?.imageUrl} alt="" />
                           <div style={{ width: "80%" }} className="mr-0 ml-1">
                             <h4 className="montserrat font-weight-bold align-left mont">{item.shopItem?.reward?.name}</h4>
                             <p className="t-blk align-left xs-t montserrat-12">The reward will be shipped within 14 working days.</p>
@@ -329,7 +345,7 @@ const PointShop = () => {
                               {new Date(item.createdAt).toLocaleDateString("en-GB", {
                                 day: "2-digit",
                                 month: "short",
-                                year: "numeric"
+                                year: "numeric",
                               })}
                             </p>
                           </div>
@@ -382,7 +398,7 @@ const PointShop = () => {
             <p className="align-left montserrat-14">
               {userCart.length} {t("Items")}
             </p>
-            <h1 className="bauhaus uppercase align-left montserrat" style={{fontSize: "32px"}}>
+            <h1 className="bauhaus uppercase align-left montserrat" style={{ fontSize: "32px" }}>
               {t("pts")} {totalPoint}
             </h1>
           </div>
