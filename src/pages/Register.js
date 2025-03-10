@@ -1,5 +1,6 @@
-import { Form, Input, Button, Checkbox } from "antd";
+import { Form, Input, Button, Checkbox, Modal } from "antd";
 import registerImg from "../assets/Group 1(1).png";
+import failImg from "../assets/icons/Group 38257(1).png";
 import { useEffect, useState } from "react";
 import SuccessModal from "../components/SuccessModal";
 import UnsuccessModal from "../components/UnsuccessfulModal";
@@ -27,6 +28,7 @@ const Register = () => {
   const [month, setMonth] = useState("");
   const [year, setYear] = useState("");
   const [dateError, setDateError] = useState("");
+  const [dobError, setDobError] = useState(false);
 
   const searchParams = new URLSearchParams(location.search);
   const retailerId = searchParams.get("retailerId");
@@ -69,6 +71,16 @@ const Register = () => {
     }
   };
 
+  const isAtLeast18YearsOld = (birthDate) => {
+    const today = new Date();
+    const eighteenYearsAgo = new Date(
+      today.getFullYear() - 18,
+      today.getMonth(),
+      today.getDate()
+    );
+    return birthDate <= eighteenYearsAgo;
+  };
+
   const handleSubmit = async values => {
     setLoading(true);
     try {
@@ -84,7 +96,14 @@ const Register = () => {
           setDateError("");
         }
         date = new Date(formattedDate);
+        
+        if (!isAtLeast18YearsOld(date)) {
+          setDobError(true);
+          setLoading(false);
+          return;
+        }
       }
+      
       const register = {
         name: values.name,
         phone: location.state?.phone,
@@ -193,10 +212,6 @@ const Register = () => {
               *
             </span>
           </div>
-          {/* <DatePicker
-            placeholder={t('Date of Birth')}
-            disabledDate={(current) => current.isAfter(moment())}
-          /> */}
           <span className="align-left remove-extra t-red">{dateError}</span>
         </Form.Item>
         <Form.Item name="email" rules={[{ validator }]} className="mt-2">
@@ -243,6 +258,25 @@ const Register = () => {
       </Form>
       <SuccessModal success={success} setSuccess={setSuccess} message={t("SuccessRegister")} />
       <UnsuccessModal unsuccess={unsuccess} setUnsuccess={setUnsuccess} />
+      
+      <Modal 
+        open={dobError} 
+        okButtonProps={{ style: { display: "none" } }} 
+        cancelButtonProps={{ style: { display: "none" } }} 
+        closable={false} 
+        centered 
+      > 
+        <div className="align-center pos-rel pt-2"> 
+          <img src={failImg} className="pos-abs d-block" style={{ top: "-32%", left: "40%" }} alt="" /> 
+          <h2 style={{ fontSize: "24px" }} className="mb-1 montserrat"> 
+            {t("Invalid Date of Birth")} 
+          </h2> 
+          <p className="montserrat-14">{t("DOB Error")}</p> 
+          <Button onClick={() => setDobError(false)} className="landing-btn montserrat" style={{ fontSize: "18px" }}> 
+            {t("Back")} 
+          </Button> 
+        </div> 
+      </Modal>
     </div>
   );
 };
