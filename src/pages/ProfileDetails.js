@@ -9,6 +9,7 @@ import cart from "../assets/icons/Vector.png";
 import { useNavigate } from "react-router-dom";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
+import { isAtLeast18YearsOld } from "../utils/ageHelper";
 
 const ProfileDetails = () => {
   const navigate = useNavigate();
@@ -88,6 +89,11 @@ const ProfileDetails = () => {
           setDateError("");
         }
         date = new Date(formattedDate);
+        if (!isAtLeast18YearsOld(date)) {
+          setDateError("You must be at least 18 years old");
+          setLoading(false);
+          return;
+        }
       }
       const res = await axiosClient.post("/profile/update", { values: { ...values, dob: date } });
       if (res) {

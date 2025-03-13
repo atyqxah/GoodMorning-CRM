@@ -13,6 +13,7 @@ import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { saveReferrer } from "../redux/slices/userSlice";
+import { isAtLeast18YearsOld } from "../utils/ageHelper";
 
 const Register = () => {
   const location = useLocation();
@@ -71,15 +72,6 @@ const Register = () => {
     }
   };
 
-  const isAtLeast18YearsOld = (birthDate) => {
-    const today = new Date();
-    const eighteenYearsAgo = new Date(
-      today.getFullYear() - 18,
-      today.getMonth(),
-      today.getDate()
-    );
-    return birthDate <= eighteenYearsAgo;
-  };
 
   const handleSubmit = async values => {
     setLoading(true);
