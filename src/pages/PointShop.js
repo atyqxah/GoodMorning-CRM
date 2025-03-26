@@ -142,41 +142,34 @@ const PointShop = () => {
   };
 
   const handleVoucherReveal = async (voucherItem) => {
-    const dateString = voucherItem?.rewardInstance?.createdAt;
-    const date = new Date(dateString);
-    const expiryDate = addMonths(date, 3);
-    const today = new Date();
+    try {
+      const res = await axiosClient.post("/voucher/check", {
+        id: voucherItem.rewardInstance.id,
+        value: voucherItem.rewardInstance.value,
+      });
 
-    if (!voucherItem.rewardInstance.usedAt) {
-      try {
-        const res = await axiosClient.post("/voucher/check", {
-          id: voucherItem.rewardInstance.id,
-          value: voucherItem.rewardInstance.value,
-        });
+      setVoucher((prevVouchers) =>
+        prevVouchers.map((v) =>
+          v.rewardInstance.id === voucherItem.rewardInstance.id
+            ? {
+                ...v,
+                rewardInstance: {
+                  ...v.rewardInstance,
+                  usedAt: new Date().toISOString(),
+                },
+              }
+            : v
+        )
+      );
 
-        setVoucher((prevVouchers) =>
-          prevVouchers.map((v) =>
-            v.rewardInstance.id === voucherItem.rewardInstance.id
-              ? {
-                  ...v,
-                  rewardInstance: {
-                    ...v.rewardInstance,
-                    usedAt: new Date().toISOString(),
-                  },
-                }
-              : v
-          )
-        );
-
-        navigator.clipboard.writeText(voucherItem.rewardInstance.value);
-        setCopyModal(true);
-        setTimeout(() => {
-          setCopyModal(false);
-        }, 3000);
-      } catch (error) {
-        console.error("Error revealing voucher:", error);
-        message.error("Failed to reveal voucher");
-      }
+      navigator.clipboard.writeText(voucherItem.rewardInstance.value);
+      setCopyModal(true);
+      setTimeout(() => {
+        setCopyModal(false);
+      }, 3000);
+    } catch (error) {
+      console.error("Error revealing voucher:", error);
+      message.error("Failed to reveal voucher");
     }
   };
 
@@ -330,7 +323,6 @@ const PointShop = () => {
                   year: "numeric",
                 }).format(expiryDate);
 
-                // Check if voucher is expired
                 const isExpired = today > expiryDate;
 
                 return (
