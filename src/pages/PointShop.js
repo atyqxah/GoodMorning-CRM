@@ -141,6 +141,38 @@ const PointShop = () => {
     navigate("/reward/info", { state: e });
   };
 
+  const handleVoucherReveal = async (voucherItem) => {
+    try {
+      const res = await axiosClient.post("/voucher/check", {
+        id: voucherItem.rewardInstance.id,
+        value: voucherItem.rewardInstance.value,
+      });
+
+      setVoucher((prevVouchers) =>
+        prevVouchers.map((v) =>
+          v.rewardInstance.id === voucherItem.rewardInstance.id
+            ? {
+                ...v,
+                rewardInstance: {
+                  ...v.rewardInstance,
+                  usedAt: new Date().toISOString(),
+                },
+              }
+            : v
+        )
+      );
+
+      navigator.clipboard.writeText(voucherItem.rewardInstance.value);
+      setCopyModal(true);
+      setTimeout(() => {
+        setCopyModal(false);
+      }, 3000);
+    } catch (error) {
+      console.error("Error revealing voucher:", error);
+      message.error("Failed to reveal voucher");
+    }
+  };
+
   return (
     <div id="pointShop-page">
       <div className="d-flex justify-content-between mt-1 px-3" style={{ alignItems: "center" }}>
@@ -216,26 +248,26 @@ const PointShop = () => {
                             alt=""
                           />
                           {isOutOfStock && (
-                            <div 
+                            <div
                               style={{
-                                position: 'absolute',
+                                position: "absolute",
                                 top: 0,
                                 left: 0,
-                                width: '100%',
-                                height: '100%',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
+                                width: "100%",
+                                height: "100%",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
                               }}
                             >
-                              <img 
-                                src={outOfStock} 
-                                alt="Out of Stock" 
+                              <img
+                                src={outOfStock}
+                                alt="Out of Stock"
                                 style={{
-                                  maxWidth: '100%',
-                                  maxHeight: '100%',
-                                  objectFit: 'contain'
-                                }} 
+                                  maxWidth: "100%",
+                                  maxHeight: "100%",
+                                  objectFit: "contain",
+                                }}
                               />
                             </div>
                           )}
@@ -280,44 +312,58 @@ const PointShop = () => {
         >
           {voucher && voucher.length
             ? voucher.map((e, i) => {
-                const dateString = e?.createdAt;
+                const dateString = e?.rewardInstance?.createdAt;
                 const date = new Date(dateString);
                 const monthsToAdd = 3;
-                const formattedExpDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(addMonths(date, monthsToAdd));
+                const expiryDate = addMonths(date, monthsToAdd);
+                const today = new Date();
+                const formattedExpDate = new Intl.DateTimeFormat("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                }).format(expiryDate);
+
+                const isExpired = today > expiryDate;
+
                 return (
                   <div key={i} className="reward-card">
                     <div onClick={() => navigate("/redeem/details", { state: e })} className="d-flex justify-content-between">
                       <img style={{ width: "64px" }} className="fit-contain" src={e?.rewardInstance?.reward?.imageUrl} alt="" />
                       <div style={{ width: "60%" }} className="mr-0 ml-1">
                         <h4 className="montserrat font-weight-bold align-left">{e?.rewardInstance?.reward?.name}</h4>
-                        <p className="t-blk align-left xs-t montserrat-12">Touch 'n Go eWallet Reload PIN valued at RM{e?.rewardInstance?.reward?.name.split(" ")[1]}.</p>
+                        <p className="t-blk align-left xs-t montserrat-12">{t('TnG')}{e?.rewardInstance?.reward?.name.split(" ")[1]}.</p>
                       </div>
                     </div>
                     <div className="d-flex justify-content-between mt-1">
                       <div>
-                        <p className="xs-t mt-2 t-grey montserrat-12">
+                        <p className="xs-t mt-2 t-grey montserrat-12 align-left">
                           {t("exp")} {formattedExpDate}
                         </p>
                       </div>
                       <div style={{ margin: "auto 0", width: "45%" }}>
                         <div
-                          className="px-1 py-1 center-content cursor-pointer t-white"
+                          className="px-1 py-1 center-content"
                           style={{
-                            backgroundColor: "#fe5000",
+                            cursor: isExpired ? "cursor-not-allowed" : "cursor-pointer",
+                            backgroundColor: isExpired ? "white" : "#fe5000",
+                            color: isExpired ? "#9c9c9c" : "white",
+                            border: isExpired ? "1px solid #9c9c9c" : "1px solid #fe5000",
                             borderRadius: "8px",
                           }}
                           onClick={() => {
-                            if (e.type !== "sPay") {
-                              navigator.clipboard.writeText(e?.rewardInstance?.value);
-                              setCopyModal(true);
-                              setTimeout(() => {
-                                setCopyModal(false);
-                              }, 3000);
+                            if (!isExpired) {
+                              handleVoucherReveal(e);
                             }
                           }}
                         >
-                          <p style={{ marginRight: "5px", color: "#feeae0" }}>{e?.rewardInstance?.value}</p>
-                          <img src={clipboard} className="fit-contain" style={{ width: "16px" }} alt="" />
+                          <p
+                            style={{
+                              marginRight: "5px",
+                            }}
+                          >
+                            {isExpired ? t("Voucher Expired") : e?.rewardInstance?.usedAt ? e?.rewardInstance?.value : t("Tap to Reveal")}
+                          </p>
+                          {!isExpired && !e?.rewardInstance?.usedAt && <img src={clipboard} className="fit-contain" style={{ width: "16px" }} alt="" />}
                         </div>
                       </div>
                     </div>
@@ -335,13 +381,13 @@ const PointShop = () => {
                           <img style={{ width: "64px" }} className="fit-contain" src={item.shopItem?.reward?.imageUrl} alt="" />
                           <div style={{ width: "80%" }} className="mr-0 ml-1">
                             <h4 className="montserrat font-weight-bold align-left mont">{item.shopItem?.reward?.name}</h4>
-                            <p className="t-blk align-left xs-t montserrat-12">The reward will be shipped within 14 working days.</p>
+                            <p className="t-blk align-left xs-t montserrat-12">{t('Reward description')}</p>
                           </div>
                         </div>
                         <div className="d-flex justify-content-between mt-1">
                           <div>
                             <p className="xs-t mt-2 t-grey montserrat-12">
-                              Redeemed On:{" "}
+                              {t('Redeemed On')}:{" "}
                               {new Date(item.createdAt).toLocaleDateString("en-GB", {
                                 day: "2-digit",
                                 month: "short",
