@@ -104,31 +104,31 @@ const Referral = () => {
       <div style={{display: "flex", flexDirection: "column", gap: "10px", alignItems: "flex-start", width: "70%", height: "290px", margin: "30px auto", position: "relative", wordBreak: "break-word"}}>
         <div style={{display: "flex", justifyContent: "center", alignItems: "center", gap: "10px"}}>
           <div className="montserrat-12" style={{background: "#FB854E", width: "18px", height: "18px", textAlign:"center", borderRadius: "50%", fontWeight: "600", display: "flex",justifyContent: "center", alignItems: "center", position: "absolute", left: "-3.5%"}}>i</div>
-        <h4 className="montserrat" style={{fontSize: "18px", color: "#300F00", fontWeight: "500", paddingLeft: "20px"}}>How does it work?</h4>
+        <h4 className="montserrat" style={{fontSize: "18px", color: "#300F00", fontWeight: "500", paddingLeft: "20px"}}>{t('How does it work?')}</h4>
         </div>
         
         <div style={{display: "flex", flexDirection: "column", borderLeft: "2px dashed #FB854E", position: "relative", width: "99%", height: "80%", marginLeft: "auto", justifyContent: "space-between"}}>
         <div style={{display: "flex", gap: "10px"}}>
         <div className="montserrat-12" style={{background: "#FB854E", width: "24px", height: "24px", textAlign:"center", borderRadius: "50%", fontWeight: "600", display: "flex",justifyContent: "center", alignItems: "center", position:"absolute", left:"-4.5%", padding: "10px"}}>1</div>
         <div style={{display: "flex", flexDirection: "column",alignItems: "flex-start", paddingLeft: "20px"}}>
-        <p className="montserrat-16 pl-2" style={{color: "#300F00", fontWeight: "500"}}>Invite Your Friends</p>
-        <p className="montserrat-14 pl-2" style={{color: "#7D2700"}}>Share your referral link.</p>
+        <p className="montserrat-16 pl-2" style={{color: "#300F00", fontWeight: "500"}}>{t('Invite Your Friends')}</p>
+        <p className="montserrat-14 pl-2" style={{color: "#7D2700"}}>{t('Share your referral link.')}</p>
         </div>
         </div>
 
         <div style={{display: "flex", gap: "10px"}}>
         <div className="montserrat-12" style={{background: "#FB854E", width: "24px", height: "24px", textAlign:"center", borderRadius: "50%", fontWeight: "600", display: "flex",justifyContent: "center", alignItems: "center", position:"absolute", left:"-4.5%"}}>2</div>
         <div style={{display: "flex", flexDirection: "column",alignItems: "flex-start", paddingLeft: "20px"}}>
-        <p className="montserrat-16 pl-2" style={{color: "#300F00", fontWeight: "500", textAlign:"left",}}>They earn 10 points.</p>
-        <p className="montserrat-14 pl-2" style={{color: "#7D2700", textAlign:"left",}}>Your friend will earn 10 points for using your link.</p>
+        <p className="montserrat-16 pl-2" style={{color: "#300F00", fontWeight: "500", textAlign:"left",}}>{t('They earn 10 points.')}</p>
+        <p className="montserrat-14 pl-2" style={{color: "#7D2700", textAlign:"left",}}>{t('Your friend will earn 10 points for using your link.')}</p>
         </div>
         </div>
 
         <div className="last-referral" style={{display: "flex", gap: "10px", position: "relative"}}>
         <div className="montserrat-12" style={{background: "#FB854E", width: "24px", height: "24px", textAlign:"center", borderRadius: "50%", fontWeight: "600", display: "flex",justifyContent: "center", alignItems: "center", position:"absolute", left:"-4.5%"}}>3</div>
         <div style={{display: "flex", flexDirection: "column",alignItems: "flex-start", paddingLeft: "20px"}}>
-          <p className="montserrat-16 pl-2" style={{color: "#300F00", fontWeight: "500", textAlign:"left",}}>You earn too!</p>
-          <p className="montserrat-14 pl-2" style={{color: "#7D2700", textAlign:"left",}}>For each referral you get 10 points!</p>
+          <p className="montserrat-16 pl-2" style={{color: "#300F00", fontWeight: "500", textAlign:"left",}}>{t('You earn too!')}</p>
+          <p className="montserrat-14 pl-2" style={{color: "#7D2700", textAlign:"left",}}>{t('For each referral you get 10 points!')}</p>
         </div>
         </div>
         </div>

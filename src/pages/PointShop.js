@@ -331,12 +331,12 @@ const PointShop = () => {
                       <img style={{ width: "64px" }} className="fit-contain" src={e?.rewardInstance?.reward?.imageUrl} alt="" />
                       <div style={{ width: "60%" }} className="mr-0 ml-1">
                         <h4 className="montserrat font-weight-bold align-left">{e?.rewardInstance?.reward?.name}</h4>
-                        <p className="t-blk align-left xs-t montserrat-12">Touch 'n Go eWallet Reload PIN valued at RM{e?.rewardInstance?.reward?.name.split(" ")[1]}.</p>
+                        <p className="t-blk align-left xs-t montserrat-12">{t('TnG')}{e?.rewardInstance?.reward?.name.split(" ")[1]}.</p>
                       </div>
                     </div>
                     <div className="d-flex justify-content-between mt-1">
                       <div>
-                        <p className="xs-t mt-2 t-grey montserrat-12">
+                        <p className="xs-t mt-2 t-grey montserrat-12 align-left">
                           {t("exp")} {formattedExpDate}
                         </p>
                       </div>
@@ -361,7 +361,7 @@ const PointShop = () => {
                               marginRight: "5px",
                             }}
                           >
-                            {isExpired ? "Voucher Expired" : e?.rewardInstance?.usedAt ? e?.rewardInstance?.value : "Tap to Reveal"}
+                            {isExpired ? t("Voucher Expired") : e?.rewardInstance?.usedAt ? e?.rewardInstance?.value : t("Tap to Reveal")}
                           </p>
                           {!isExpired && !e?.rewardInstance?.usedAt && <img src={clipboard} className="fit-contain" style={{ width: "16px" }} alt="" />}
                         </div>
@@ -381,13 +381,13 @@ const PointShop = () => {
                           <img style={{ width: "64px" }} className="fit-contain" src={item.shopItem?.reward?.imageUrl} alt="" />
                           <div style={{ width: "80%" }} className="mr-0 ml-1">
                             <h4 className="montserrat font-weight-bold align-left mont">{item.shopItem?.reward?.name}</h4>
-                            <p className="t-blk align-left xs-t montserrat-12">The reward will be shipped within 14 working days.</p>
+                            <p className="t-blk align-left xs-t montserrat-12">{t('Reward description')}</p>
                           </div>
                         </div>
                         <div className="d-flex justify-content-between mt-1">
                           <div>
                             <p className="xs-t mt-2 t-grey montserrat-12">
-                              Redeemed On:{" "}
+                              {t('Redeemed On')}:{" "}
                               {new Date(item.createdAt).toLocaleDateString("en-GB", {
                                 day: "2-digit",
                                 month: "short",
