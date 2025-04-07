@@ -326,7 +326,7 @@ i18n
           'GoRewards': 'Pergi ke Ganjaran',
           TnG: "PIN Tambah Nilai Touch 'n Go eWallet bernilai RM",
           'Reward description': 'Ganjaran akan dihantar dalam masa 14 hari bekerja.',
-          exp: 'tamat pada',
+          exp: 'tamat pada:',
           'Tap to Reveal': 'Klik untuk Buka',
           'Voucher Expired': 'Tamat Tempoh',
           'Redeemed On': 'Tebus Pada',

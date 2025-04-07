@@ -13,8 +13,10 @@ import backArrow from "../assets/icons/Combined Shape(1).png";
 import cart from "../assets/icons/Vector.png";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
-import { addMonths } from "date-fns";
 import outOfStock from "../assets/outOfStock.png";
+import VoucherModal from "../components/VoucherModal";
+import tng from "../assets/tng.png";
+import tnc from "../assets/tnc.png";
 
 const PointShop = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -33,6 +35,9 @@ const PointShop = () => {
   const [totalPoint, setTotalPoint] = useState(0);
   const [voucher, setVoucher] = useState([]);
   const [product, setProduct] = useState([]);
+  const [howToRedeem, setHowToRedeem] = useState(false);
+  const [termsCondition, setTermsCondition] = useState(false);
+  const [voucherExpiry, setVoucherExpiry] = useState("");
 
   useEffect(() => {
     if (!localtoken) navigate("/landing");
@@ -95,8 +100,6 @@ const PointShop = () => {
     };
     fetchuserCartSummary();
   }, []);
-  // console.log(userCart)
-  // console.log(totalPoint)
 
   const handleOnSelectCategory = (_cate) => {
     setSelectedCategory(_cate);
@@ -171,6 +174,16 @@ const PointShop = () => {
       console.error("Error revealing voucher:", error);
       message.error("Failed to reveal voucher");
     }
+  };
+
+  const formatExpiryDate = (dateString) => {
+    if (!dateString) return "";
+    const expiryDate = new Date(dateString);
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(expiryDate);
   };
 
   return (
@@ -312,39 +325,41 @@ const PointShop = () => {
         >
           {voucher && voucher.length
             ? voucher.map((e, i) => {
-                const dateString = e?.rewardInstance?.createdAt;
-                const date = new Date(dateString);
-                const monthsToAdd = 3;
-                const expiryDate = addMonths(date, monthsToAdd);
+                if (e?.rewardInstance?.reward?.type !== "VOUCHER") return null;
+                const dateString = e?.rewardInstance?.expiredAt;
+                console.log(e?.rewardInstance);
+                const expiryDate = new Date(dateString);
                 const today = new Date();
-                const formattedExpDate = new Intl.DateTimeFormat("en-GB", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                }).format(expiryDate);
-
+                const formattedExpDate = formatExpiryDate(dateString);
+                // const formattedExpDate = "2025-06-05";
                 const isExpired = today > expiryDate;
 
                 return (
                   <div key={i} className="reward-card">
-                    <div onClick={() => navigate("/redeem/details", { state: e })} className="d-flex justify-content-between">
+                    <div className="d-flex justify-content-between">
                       <img style={{ width: "64px" }} className="fit-contain" src={e?.rewardInstance?.reward?.imageUrl} alt="" />
                       <div style={{ width: "60%" }} className="mr-0 ml-1">
                         <h4 className="montserrat font-weight-bold align-left">{e?.rewardInstance?.reward?.name}</h4>
-                        <p className="t-blk align-left xs-t montserrat-12">{t('TnG')}{e?.rewardInstance?.reward?.name.split(" ")[1]}.</p>
+                        <p className="t-blk align-left xs-t montserrat-12">
+                          {t("TnG")}
+                          {e?.rewardInstance?.reward?.name.split(" ")[1]}.
+                        </p>
                       </div>
                     </div>
                     <div className="d-flex justify-content-between mt-1">
-                      <div>
-                        <p className="xs-t mt-2 t-grey montserrat-12 align-left">
+                      <div className="montserrat-12 align-left">
+                        <p className="t-grey">
                           {t("exp")} {formattedExpDate}
+                        </p>
+                        <p style={{ color: "#fe5000", textDecorationLine: "underline", marginTop: "5px", cursor: "pointer" }} onClick={() => setHowToRedeem(true)}>
+                          How to redeem?
                         </p>
                       </div>
                       <div style={{ margin: "auto 0", width: "45%" }}>
                         <div
                           className="px-1 py-1 center-content"
                           style={{
-                            cursor: isExpired ? "cursor-not-allowed" : "cursor-pointer",
+                            cursor: isExpired ? "not-allowed" : "pointer",
                             backgroundColor: isExpired ? "white" : "#fe5000",
                             color: isExpired ? "#9c9c9c" : "white",
                             border: isExpired ? "1px solid #9c9c9c" : "1px solid #fe5000",
@@ -365,6 +380,9 @@ const PointShop = () => {
                           </p>
                           {!isExpired && !e?.rewardInstance?.usedAt && <img src={clipboard} className="fit-contain" style={{ width: "16px" }} alt="" />}
                         </div>
+                        <p className="t-grey montserrat-12 align-right mt-1" style={{ textDecorationLine: "underline", cursor: "pointer" }} onClick={() => {setVoucherExpiry(formattedExpDate); setTermsCondition(true)}}>
+                          Terms & Conditions
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -373,65 +391,39 @@ const PointShop = () => {
             : null}
           {product && product.length
             ? product.map((e) =>
-                e.orderItem.map((item, index) =>
-                  Array.from({ length: item.qty }, (_, i) => {
+                e.orderItem.map((item, index) => {
+                  if (item.shopItem.reward.type === "VOUCHER") return null;
+                  return Array.from({ length: item.qty }, (_, i) => {
                     return (
                       <div key={`${index}-${i}`} className="reward-card">
                         <div className="d-flex justify-content-between">
                           <img style={{ width: "64px" }} className="fit-contain" src={item.shopItem?.reward?.imageUrl} alt="" />
                           <div style={{ width: "80%" }} className="mr-0 ml-1">
                             <h4 className="montserrat font-weight-bold align-left mont">{item.shopItem?.reward?.name}</h4>
-                            <p className="t-blk align-left xs-t montserrat-12">{t('Reward description')}</p>
+                            <p className="t-blk align-left xs-t montserrat-12">{t("Reward description")}</p>
                           </div>
                         </div>
                         <div className="d-flex justify-content-between mt-1">
                           <div>
-                            <p className="xs-t mt-2 t-grey montserrat-12">
-                              {t('Redeemed On')}:{" "}
+                            {/* <p className="xs-t mt-2 t-grey montserrat-12">
+                              {t("Redeemed On")}:{" "}
                               {new Date(item.createdAt).toLocaleDateString("en-GB", {
                                 day: "2-digit",
                                 month: "short",
                                 year: "numeric",
                               })}
-                            </p>
+                            </p> */}
                           </div>
-                          {/* <div
-                        style={{ margin: "auto 0", width: '45%' }}
-                      >
-                        <div
-                          className="px-1 py-1 center-content cursor-pointer t-white"
-                          style={{
-                            backgroundColor: "#fe5000",
-                            borderRadius: "8px",
-                          }}
-                          onClick={() => {
-                            if (e.type !== "sPay") {
-                              navigator.clipboard.writeText(e?.rewardInstance?.value);
-                              setCopyModal(true)
-                              setTimeout(() => {
-                                setCopyModal(false);
-                              }, 3000);
-                            }
-                          }}
-                        >
-                          <p style={{ marginRight: "5px", color: '#feeae0' }}>{e?.rewardInstance?.value}</p>
-                          <img
-                            src={clipboard}
-                            className="fit-contain"
-                            style={{ width: "16px" }}
-                            alt=""
-                          />
-                        </div>
-                      </div> */}
                         </div>
                       </div>
                     );
-                  })
-                )
+                  });
+                })
               )
             : null}
         </div>
       )}
+
       {copyModal ? (
         <div className="copied">
           <img src={successIcon} style={{ width: "30%" }} className="d-block m-auto mb-1" alt="" />
@@ -460,6 +452,30 @@ const PointShop = () => {
         </div>
       ) : null}
       <BottomBar page={"pointShop"} />
+
+      <VoucherModal isOpen={howToRedeem} setIsOpen={setHowToRedeem} icon={tng} title="How to redeem Touch 'n Go eWallet credit">
+        <ol className="voucher-modal-ordered-list">
+          <li>Open the Touch 'n Go eWallet application.</li>
+          <li>Tap 'Add Money.'</li>
+          <li>Tap 'eWallet Balance.'</li>
+          <li>Tap 'TNG eWallet Reload PIN below.</li>
+          <li>Enter the TNG eWallet Reload PIN and tap 'Add Money.'</li>
+          <li>Successfully redeem Touch 'n Go eWallet vouchers.</li>
+        </ol>
+      </VoucherModal>
+
+      <VoucherModal isOpen={termsCondition} setIsOpen={setTermsCondition} icon={tnc} title="Terms and Conditions">
+        <ul className="voucher-modal-unordered-list">
+          <li>Only ONE (1) reload PIN reward can be used for each top-up.</li>
+          <li>
+            To use the Reload PIN, log in to the microsite. Under 'Rewards,' click 'View Now' below your reward. Then, click the copy symbol next to the voucher code of each reward and follow the
+            provided steps.
+          </li>
+          <li>Used Reload PIN rewards cannot be reversed. Once used, the amount cannot be exchanged or refunded for credit, cash, or any such partial or full replacement.</li>
+          <li>TNG Digital will not contact users for any personal information or account qualification for this campaign.</li>
+          <li>The Reload PIN will expire on {voucherExpiry}</li>
+        </ul>
+      </VoucherModal>
     </div>
   );
 };
