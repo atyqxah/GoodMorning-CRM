@@ -17,6 +17,7 @@ import outOfStock from "../assets/outOfStock.png";
 import VoucherModal from "../components/VoucherModal";
 import tng from "../assets/tng.png";
 import tnc from "../assets/tnc.png";
+import { format } from "date-fns";
 
 const PointShop = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -327,12 +328,12 @@ const PointShop = () => {
             ? voucher.map((e, i) => {
                 if (e?.rewardInstance?.reward?.type !== "VOUCHER") return null;
                 const dateString = e?.rewardInstance?.expiredAt;
-                console.log(e?.rewardInstance);
+                // const formattedExpDate = "2025-06-05";
+                const formattedExpDate = dateString ? formatExpiryDate(dateString) : "...";
                 const expiryDate = new Date(dateString);
                 const today = new Date();
-                const formattedExpDate = formatExpiryDate(dateString);
-                // const formattedExpDate = "2025-06-05";
                 const isExpired = today > expiryDate;
+                const noExpire = dateString === null;
 
                 return (
                   <div key={i} className="reward-card">
@@ -376,7 +377,7 @@ const PointShop = () => {
                               marginRight: "5px",
                             }}
                           >
-                            {isExpired ? t("Voucher Expired") : e?.rewardInstance?.usedAt ? e?.rewardInstance?.value : t("Tap to Reveal")}
+                            { noExpire ? t("No Expiration") : isExpired ? t("Voucher Expired") :e?.rewardInstance?.usedAt ? e?.rewardInstance?.value : t("Tap to Reveal")}
                           </p>
                           {!isExpired && !e?.rewardInstance?.usedAt && <img src={clipboard} className="fit-contain" style={{ width: "16px" }} alt="" />}
                         </div>
