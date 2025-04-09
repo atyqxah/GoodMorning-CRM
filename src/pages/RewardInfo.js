@@ -263,6 +263,7 @@ const RewardInfo = () => {
                 onClick={() => {
                   setIsAddingToCart(true);
                   handleAddToCart();
+                  console.log(location.state);
                 }}
               >
                 {t("Add To Cart")}

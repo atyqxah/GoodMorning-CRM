@@ -165,16 +165,19 @@ const PointShop = () => {
             : v
         )
       );
-
-      navigator.clipboard.writeText(voucherItem.rewardInstance.value);
-      setCopyModal(true);
-      setTimeout(() => {
-        setCopyModal(false);
-      }, 3000);
+      return true;
     } catch (error) {
       console.error("Error revealing voucher:", error);
       message.error("Failed to reveal voucher");
     }
+  };
+
+  const voucherClick = (voucherItem) => {
+    navigator.clipboard.writeText(voucherItem.rewardInstance.value);
+    setCopyModal(true);
+    setTimeout(() => {
+      setCopyModal(false);
+    }, 3000);
   };
 
   const formatExpiryDate = (dateString) => {
@@ -353,10 +356,10 @@ const PointShop = () => {
                           {t("exp")} {formattedExpDate}
                         </p>
                         <p style={{ color: "#fe5000", textDecorationLine: "underline", marginTop: "5px", cursor: "pointer" }} onClick={() => setHowToRedeem(true)}>
-                          How to redeem?
+                          {t('How to Redeem?')}
                         </p>
                       </div>
-                      <div style={{ margin: "auto 0", width: "45%" }}>
+                      <div style={{ margin: "auto 0" }}>
                         <div
                           className="px-1 py-1 center-content"
                           style={{
@@ -365,10 +368,17 @@ const PointShop = () => {
                             color: isExpired ? "#9c9c9c" : "white",
                             border: isExpired ? "1px solid #9c9c9c" : "1px solid #fe5000",
                             borderRadius: "8px",
+                            textWrapping: "nowrap",
                           }}
                           onClick={() => {
                             if (!isExpired) {
-                              handleVoucherReveal(e);
+                              if (e?.rewardInstance?.usedAt) {
+                                voucherClick(e);
+                              } else {
+                                handleVoucherReveal(e).then(() => {
+                                  voucherClick(e);
+                                });
+                              }
                             }
                           }}
                         >
@@ -382,7 +392,7 @@ const PointShop = () => {
                           {!isExpired && !e?.rewardInstance?.usedAt && <img src={clipboard} className="fit-contain" style={{ width: "16px" }} alt="" />}
                         </div>
                         <p className="t-grey montserrat-12 align-right mt-1" style={{ textDecorationLine: "underline", cursor: "pointer" }} onClick={() => {setVoucherExpiry(formattedExpDate); setTermsCondition(true)}}>
-                          Terms & Conditions
+                          {t('Terms & Conditions')}
                         </p>
                       </div>
                     </div>
