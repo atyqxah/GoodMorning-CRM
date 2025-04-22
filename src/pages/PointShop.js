@@ -324,12 +324,13 @@ const PointShop = () => {
                 const expiryDate = new Date(dateString);
                 const today = new Date();
                 const monthsToAdd = 1;
+                const finalExpiryDate = addMonths(expiryDate, monthsToAdd);
+                const isExpired = today > finalExpiryDate;
                 const formattedExpDate = new Intl.DateTimeFormat('en-GB', {
                   day: 'numeric',
                   month: 'long',
                   year: 'numeric',
-                }).format(addMonths(expiryDate, monthsToAdd));
-                const isExpired = today > expiryDate;
+                }).format(finalExpiryDate);
                 const noExpire = dateString === null;
 
                 return (
