@@ -17,10 +17,6 @@ import outOfStock from "../assets/outOfStock.png";
 import VoucherModal from "../components/VoucherModal";
 import tng from "../assets/tng.png";
 import tnc from "../assets/tnc.png";
-import { format } from "date-fns";
-import VoucherModal from "../components/VoucherModal";
-import tng from "../assets/tng.png";
-import tnc from "../assets/tnc.png";
 import { addMonths } from 'date-fns';
 
 const PointShop = () => {
@@ -328,12 +324,13 @@ const PointShop = () => {
                 const expiryDate = new Date(dateString);
                 const today = new Date();
                 const monthsToAdd = 1;
+                const finalExpiryDate = addMonths(expiryDate, monthsToAdd);
+                const isExpired = today > finalExpiryDate;
                 const formattedExpDate = new Intl.DateTimeFormat('en-GB', {
                   day: 'numeric',
                   month: 'long',
                   year: 'numeric',
-                }).format(addMonths(expiryDate, monthsToAdd));
-                const isExpired = today > expiryDate;
+                }).format(finalExpiryDate);
                 const noExpire = dateString === null;
 
                 return (
@@ -387,7 +384,7 @@ const PointShop = () => {
                           >
                             { noExpire ? t("No Expiration") : isExpired ? t("Voucher Expired") :e?.rewardInstance?.usedAt ? e?.rewardInstance?.value : t("Tap to Reveal")}
                           </p>
-                          {!isExpired && !e?.rewardInstance?.usedAt && <img src={clipboard} className="fit-contain" style={{ width: "16px" }} alt="" />}
+                          {!isExpired && e?.rewardInstance?.usedAt && <img src={clipboard} className="fit-contain" style={{ width: "16px" }} alt="" />}
                         </div>
                         <p className="t-grey montserrat-12 align-right mt-1" style={{ textDecorationLine: "underline", cursor: "pointer" }} onClick={() => {setVoucherExpiry(formattedExpDate); setTermsCondition(true)}}>
                           {t('Terms & Conditions')}
