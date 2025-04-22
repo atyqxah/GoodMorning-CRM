@@ -18,6 +18,10 @@ import VoucherModal from "../components/VoucherModal";
 import tng from "../assets/tng.png";
 import tnc from "../assets/tnc.png";
 import { format } from "date-fns";
+import VoucherModal from "../components/VoucherModal";
+import tng from "../assets/tng.png";
+import tnc from "../assets/tnc.png";
+import { addMonths } from 'date-fns';
 
 const PointShop = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -180,16 +184,6 @@ const PointShop = () => {
     }, 3000);
   };
 
-  const formatExpiryDate = (dateString) => {
-    if (!dateString) return "";
-    const expiryDate = new Date(dateString);
-    return new Intl.DateTimeFormat("en-GB", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }).format(expiryDate);
-  };
-
   return (
     <div id="pointShop-page">
       <div className="d-flex justify-content-between mt-1 px-3" style={{ alignItems: "center" }}>
@@ -330,11 +324,15 @@ const PointShop = () => {
           {voucher && voucher.length
             ? voucher.map((e, i) => {
                 if (e?.rewardInstance?.reward?.type !== "VOUCHER") return null;
-                const dateString = e?.rewardInstance?.expiredAt;
-                // const formattedExpDate = "2025-06-05";
-                const formattedExpDate = dateString ? formatExpiryDate(dateString) : "...";
+                const dateString = e?.rewardInstance?.createdAt;
                 const expiryDate = new Date(dateString);
                 const today = new Date();
+                const monthsToAdd = 1;
+                const formattedExpDate = new Intl.DateTimeFormat('en-GB', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                }).format(addMonths(expiryDate, monthsToAdd));
                 const isExpired = today > expiryDate;
                 const noExpire = dateString === null;
 
@@ -353,7 +351,7 @@ const PointShop = () => {
                     <div className="d-flex justify-content-between mt-1">
                       <div className="montserrat-12 align-left">
                         <p className="t-grey">
-                          {t("exp")} {formattedExpDate}
+                          {t("exp.")} {formattedExpDate}
                         </p>
                         <p style={{ color: "#fe5000", textDecorationLine: "underline", marginTop: "5px", cursor: "pointer" }} onClick={() => setHowToRedeem(true)}>
                           {t('How to Redeem?')}
