@@ -384,7 +384,7 @@ const PointShop = () => {
                           >
                             { noExpire ? t("No Expiration") : isExpired ? t("Voucher Expired") :e?.rewardInstance?.usedAt ? e?.rewardInstance?.value : t("Tap to Reveal")}
                           </p>
-                          {!isExpired && !e?.rewardInstance?.usedAt && <img src={clipboard} className="fit-contain" style={{ width: "16px" }} alt="" />}
+                          {!isExpired && e?.rewardInstance?.usedAt && <img src={clipboard} className="fit-contain" style={{ width: "16px" }} alt="" />}
                         </div>
                         <p className="t-grey montserrat-12 align-right mt-1" style={{ textDecorationLine: "underline", cursor: "pointer" }} onClick={() => {setVoucherExpiry(formattedExpDate); setTermsCondition(true)}}>
                           {t('Terms & Conditions')}
