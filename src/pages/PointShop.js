@@ -320,7 +320,7 @@ const PointShop = () => {
           {voucher && voucher.length
             ? voucher.map((e, i) => {
                 if (e?.rewardInstance?.reward?.type !== "VOUCHER") return null;
-                const dateString = e?.rewardInstance?.createdAt;
+                const dateString = e?.createdAt;
                 const expiryDate = new Date(dateString);
                 const today = new Date();
                 const monthsToAdd = 1;
