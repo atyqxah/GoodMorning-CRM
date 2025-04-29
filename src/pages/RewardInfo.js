@@ -101,9 +101,6 @@ const RewardInfo = () => {
                 "TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign."
               )}
             </li>
-            <li className="my-1">
-              {t("Reload Pin will be expired on")} <span className="t-red">31 May 2023.</span>
-            </li>
           </ul>
         </div>
       )
@@ -325,9 +322,6 @@ const RewardInfo = () => {
               {t(
                 "TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign."
               )}
-            </li>
-            <li className="my-1">
-              {t("Reload Pin will be expired on")} <span className="t-red">31 May 2023.</span>
             </li>
           </ul>
         </div>{" "}
