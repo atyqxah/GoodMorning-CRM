@@ -479,7 +479,6 @@ const PointShop = () => {
           </li>
           <li>Used Reload PIN rewards cannot be reversed. Once used, the amount cannot be exchanged or refunded for credit, cash, or any such partial or full replacement.</li>
           <li>TNG Digital will not contact users for any personal information or account qualification for this campaign.</li>
-          <li>The Reload PIN will expire on {voucherExpiry}</li>
         </ul>
       </VoucherModal>
     </div>
