@@ -10,7 +10,7 @@ const checkInputFormat = (data) => {
   let result = true;
 
   if (name || sPayFullName) {
-    const nameRegex = /^[a-zA-Z ]+$/;
+    const nameRegex = /^[a-zA-Z '/]+$/;
     if (!nameRegex.test(name) || !nameRegex.test(sPayFullName)) {
       field = "name";
       message = 'Please avoid using special characters in "Name" input field';
