@@ -86,7 +86,7 @@ const Verify = () => {
         setLoading(false)
         setSuccess(true)
         if (IDENTITY === 'REGISTER') {
-          setRegisterParams({ ...location.state, ...data, referralCode: location.state?.referralCode, identity: location.state?.identity, queryString: queryString })
+          setRegisterParams({ ...location.state, ...data, referralCode: location.state?.referralCode, utm_term: location.state?.utm_term, utm_medium: location.state?.utm_medium, utm_source: location.state?.utm_source, utm_content: location.state?.utm_content, utm_campaign: location.state?.utm_campaign, identity: location.state?.identity, queryString: queryString })
         } else {
           // navigate('/home')
           dispatch(saveToken(res.data.token))

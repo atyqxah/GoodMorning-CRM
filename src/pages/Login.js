@@ -75,6 +75,11 @@ const Login = () => {
           phone: 60 + values.phone,
           identity: res.data?.identity,
           referralCode: urlParams.get('referralCode') ? urlParams.get('referralCode') : null,
+          utmTerm: searchParams.get('utm_term'),
+          utmMedium: searchParams.get('utm_medium'),
+          utmSource: searchParams.get('utm_source'),
+          utmContent: searchParams.get('utm_content'),
+          utmCampaign: searchParams.get('utm_campaign'),
           registeredByRetailerId
         };
         localStorage.setItem('user-token', res.data.token);

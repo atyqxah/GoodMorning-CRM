@@ -103,6 +103,11 @@ const Register = () => {
         companyId: process.env.REACT_APP_COMPANY_ID,
         otp: location.state?.otp,
         referralCode: location.state?.referralCode,
+        utm_term: location.state?.utm_term,
+        utm_medium: location.state?.utm_medium,
+        utm_source: location.state?.utm_source,
+        utm_content: location.state?.utm_content,
+        utm_campaign: location.state?.utm_campaign,
         registeredByRetailerId: location.state?.registeredByRetailerId,
         dob: date
       };
