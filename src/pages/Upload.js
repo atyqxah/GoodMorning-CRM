@@ -5,7 +5,7 @@ import trash from "../assets/icons/camera (1) 1.png";
 import info from "../assets/icons/Frame 2608150.png";
 import uploadIcon from "../assets/icons/file-upload 1.png";
 import BottomBar from "../components/BottomBar";
-import physicalSample from "../assets/Group 38238(1).png";
+
 import onlineSample from "../assets/Group 22744.png";
 import SuccessModal from "../components/SuccessModal";
 import axiosClient from "../utils/axiosClient";
@@ -16,8 +16,18 @@ import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 import { saveUser } from "../redux/slices/userSlice";
 
+import physicalEnSample from "../assets/Group 38238(1).png";
+import physicalZhSample from "../assets/Physical_zh.png";
+import physicalMsSample from "../assets/Physical_ms.png";
+import shopeeEnSample from "../assets/Shopee_en.png";
+import shopeeZhSample from "../assets/Shopee_zh.png";
+import shopeeMsSample from "../assets/Shopee_ms.png";
+import lazadaEnSample from "../assets/Lazada_en.png";
+import lazadaZhSample from "../assets/Lazada_zh.png";
+import lazadaMsSample from "../assets/Lazada_ms.png";
+
 const Upload = () => {
-  const { t } = useTranslation();
+  const { i18n, t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector(state => state.user);
@@ -172,6 +182,17 @@ const Upload = () => {
     fetchuserCartSummary();
   }, []);
 
+  const currentLang = i18n.language;
+  const langKey = ["bm", "cn"].includes(currentLang) ? currentLang : "en";
+
+  const physicalSamples = { bm: physicalMsSample, cn: physicalZhSample, en: physicalEnSample };
+  const shopeeSamples = { bm: shopeeMsSample, cn: shopeeZhSample, en: shopeeEnSample };
+  const lazadaSamples = { bm: lazadaMsSample, cn: lazadaZhSample, en: lazadaEnSample };
+
+  const imagePhysical = physicalSamples[langKey];
+  const imageShopee = shopeeSamples[langKey];
+  const imageLazada = lazadaSamples[langKey];
+
   return (
     <div id="upload-page" className="px-3" style={{ paddingBottom: "70px" }}>
       <div className="d-flex justify-content-between mt-5" style={{ alignItems: "center" }}>
@@ -276,14 +297,27 @@ const Upload = () => {
                 {t("Receipt Sample")}
               </h2>
               <p className="align-center montserrat-14">{t("Sample")}</p>
-              <img className="mt-2 full-width" src={physicalSample} alt="" />
+              <div style={{ overflowY: "scroll", maxHeight: "330px" }}>
+                <img className="mt-2 full-width" src={imagePhysical} alt="" />
+              </div>
             </div>
             <div className="mt-5">
               <h2 className="align-center montserrat" style={{ fontSize: "27px" }}>
                 {t("Receipt Sample")}
               </h2>
-              <p className="align-center montserrat-14">{t("ESample")}</p>
-              <img src={onlineSample} style={{ maxHeight: "330px" }} className="mt-2 full-width fit-contain" alt="" />
+              <p className="align-center montserrat-14">({t("Lazada Invoice")})</p>
+              <div style={{ overflowY: "scroll", maxHeight: "330px" }}>
+                <img src={imageLazada} className="mt-2 full-width fit-contain" alt="" />
+              </div>
+            </div>
+            <div className="mt-5">
+              <h2 className="align-center montserrat" style={{ fontSize: "27px" }}>
+                {t("Receipt Sample")}
+              </h2>
+              <p className="align-center montserrat-14">({t("Shopee Invoice")})</p>
+              <div style={{ overflowY: "scroll", maxHeight: "330px" }}>
+                <img src={imageShopee} className="mt-2 full-width fit-contain" alt="" />
+              </div>
             </div>
           </Carousel>
         </div>
