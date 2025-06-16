@@ -11,6 +11,7 @@ import pdpa from '../assets/GoodMorning CRM_ Privacy Policy Template_V1_ 1101202
 import WhatsAppHotline from "../components/HotlineButton";
 import axiosClient from "../utils/axiosClient";
 import { useTranslation } from "react-i18next";
+import { goodMorningProducts } from '../utils/constants/goodMorningProductList';
 
 const { Panel } = Collapse;
 
@@ -24,29 +25,6 @@ const HelpCenter = () => {
   useEffect(() => {
     if (!localtoken) navigate('/landing')
   }, [])
-
-  const goodMorningProducts = [
-  "VGrains 850g",
-  "VGrains Sachet in Box (12 Sachets x 30g)",
-  "VPlus 850g",
-  "VPlus Sachet in Box (12 Sachets x 30g)",
-  "V18 1kg",
-  "V18 Convenience Pack (6 Sachets x 30g)",
-  "GSure 900g",
-  "GSure Sachet in Box (7 Sachets x 60g)",
-  "GSure Value Box 1.6kg (4 Packs x 400g)",
-  "Pea Protein 1kg",
-  "VKids 900g",
-  "Tiger Milk Mushroom 50g",
-  "Popcorn with MyVPro 70g",
-  "Mixed Berry Juice with MyVPro 100ml",
-  "GSure Enhanced Formula 850g",
-  "GSure Enhanced Formula (Sachets In Box) 12 x 30g",
-  "NevG Tablet (30 tablets x 1000mg)",
-  "Ezzence with Tiger Milk Mushroom 70g",
-  "Ezzence with Lion’s Mane Mushroom 70g"
-];
-
 
   useEffect(() => {
     const fetchuserCartSummary = () => {
