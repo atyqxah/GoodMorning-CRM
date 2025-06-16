@@ -21,9 +21,9 @@ const HelpCenter = () => {
   const localtoken = localStorage.getItem('user-token');
   const [userCart, setUserCart] = useState([])
 
-  // useEffect(() => {
-  //   if (!localtoken) navigate('/landing')
-  // }, [])
+  useEffect(() => {
+    if (!localtoken) navigate('/landing')
+  }, [])
 
   const goodMorningProducts = [
   "VGrains 850g",
