@@ -79,37 +79,42 @@ const Upload = () => {
   useEffect(() => {
     const fetchCampaigns = async () => {
       try {
-        if (user && user.registeredByRetailerId) {
-          const campaignRes = await axiosClient.get(
-            `/campaigns?retailerId=${user.registeredByRetailerId}&type=RECEIPT`
-          );
+        // if (user && user.registeredByRetailerId) {
+        //   const campaignRes = await axiosClient.get(
+        //     `/campaigns?retailerId=${user.registeredByRetailerId}&type=RECEIPT`
+        //   );
 
-          if (campaignRes.data && campaignRes.data[0]) {
-            const campaign = campaignRes.data[0];
-            const campaignId = campaign.id;
+        //   if (campaignRes.data && campaignRes.data[0]) {
+        //     const campaign = campaignRes.data[0];
+        //     const campaignId = campaign.id;
 
-            const campaignValidRes = await axiosClient.get(`/campaigns/${campaignId}/validity`);
+        //     const campaignValidRes = await axiosClient.get(`/campaigns/${campaignId}/validity`);
 
-            if (campaignValidRes.data && campaignValidRes.data.data && campaignValidRes.data.data.isValid) {
-              setCampaignId(campaignId);
-              setRewardIds(campaign.rewardOptionIds || []);
-            } else {
-              const unlimitedValidity = await axiosClient.get(`/campaigns/${unlimitedCampaignId}/validity`);
-              if (unlimitedValidity.data && unlimitedValidity.data && unlimitedValidity.data.data.isValid) {
-                setCampaignId(unlimitedCampaignId);
-              }
-            }
-          } else {
-            const unlimitedValidity = await axiosClient.get(`/campaigns/${unlimitedCampaignId}/validity`);
-            if (unlimitedValidity.data && unlimitedValidity.data && unlimitedValidity.data.data.isValid) {
-              setCampaignId(unlimitedCampaignId);
-            }
-          }
-        } else {
-          const unlimitedValidity = await axiosClient.get(`/campaigns/${unlimitedCampaignId}/validity`);
-          if (unlimitedValidity.data && unlimitedValidity.data && unlimitedValidity.data.data.isValid) {
-            setCampaignId(unlimitedCampaignId);
-          }
+        //     if (campaignValidRes.data && campaignValidRes.data.data && campaignValidRes.data.data.isValid) {
+        //       setCampaignId(campaignId);
+        //       setRewardIds(campaign.rewardOptionIds || []);
+        //     } else {
+        //       const unlimitedValidity = await axiosClient.get(`/campaigns/${unlimitedCampaignId}/validity`);
+        //       if (unlimitedValidity.data && unlimitedValidity.data && unlimitedValidity.data.data.isValid) {
+        //         setCampaignId(unlimitedCampaignId);
+        //       }
+        //     }
+        //   } else {
+        //     const unlimitedValidity = await axiosClient.get(`/campaigns/${unlimitedCampaignId}/validity`);
+        //     if (unlimitedValidity.data && unlimitedValidity.data && unlimitedValidity.data.data.isValid) {
+        //       setCampaignId(unlimitedCampaignId);
+        //     }
+        //   }
+        // } else {
+        //   const unlimitedValidity = await axiosClient.get(`/campaigns/${unlimitedCampaignId}/validity`);
+        //   if (unlimitedValidity.data && unlimitedValidity.data && unlimitedValidity.data.data.isValid) {
+        //     setCampaignId(unlimitedCampaignId);
+        //   }
+        // }
+
+        const unlimitedValidity = await axiosClient.get(`/campaigns/${unlimitedCampaignId}/validity`);
+        if (unlimitedValidity.data && unlimitedValidity.data && unlimitedValidity.data.data.isValid) {
+          setCampaignId(unlimitedCampaignId);
         }
       } catch (error) {
         console.log(error.message);
