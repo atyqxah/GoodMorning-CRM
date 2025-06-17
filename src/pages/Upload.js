@@ -1,4 +1,4 @@
-import { Button, Form, Modal, message, Carousel } from "antd";
+import { Button, Modal, message, Carousel } from "antd";
 import { useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import trash from "../assets/icons/camera (1) 1.png";
@@ -6,7 +6,6 @@ import info from "../assets/icons/Frame 2608150.png";
 import uploadIcon from "../assets/icons/file-upload 1.png";
 import BottomBar from "../components/BottomBar";
 
-import onlineSample from "../assets/Group 22744.png";
 import SuccessModal from "../components/SuccessModal";
 import axiosClient from "../utils/axiosClient";
 import backArrow from "../assets/icons/Combined Shape(1).png";
@@ -207,7 +206,8 @@ const Upload = () => {
       </div>
       <WhatsAppHotline />
 
-      <div className="upload-receipt-input-file-box">
+      <div className="upload-receipt-input-file-box cursor-pointer"
+       onClick={() => uploadref.current.click()}>
         {imageUrl ? (
           <>
             <img
@@ -241,8 +241,7 @@ const Upload = () => {
             <div className="upload-receipt-input-file-textone">
               <img
                 style={{ width: "32px" }}
-                onClick={() => uploadref.current.click()}
-                className="m-auto fit-contain cursor-pointer"
+                className="m-auto fit-contain"
                 src={uploadIcon}
               />
               <p className="t-white montserrat-14">{t("UploadPhoto")}</p>
