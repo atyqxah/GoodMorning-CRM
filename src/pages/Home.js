@@ -1,4 +1,4 @@
-import { Slider, Select, message, Modal, Button } from "antd";
+import { Slider, message, Modal, Button } from "antd";
 import banner from "../assets/CNY Program & CRM Loyalty_OL-02 2.png";
 import gmLogo from "../assets/icons/Layer_1(1).png";
 import personIcon from "../assets/icons/kk.png";
@@ -231,86 +231,123 @@ const Home = () => {
     }
   }, [user]);
 
-  // for gmg partner
+
+  // //! For gmg partner (previous)
+  // useEffect(() => {
+  //   try {
+  //     const checkGmgWelcomeBonus = async () => {
+  //       if (user && user.registeredByRetailerId) {
+  //         // get campaign id by retailer id
+  //         const campaignRes = await axiosClient.get(
+  //           `/campaigns?retailerId=${user.registeredByRetailerId}&type=RECEIPT`
+  //         );
+
+
+  //         if (campaignRes.data && campaignRes.data[0]) {
+  //           const campaign = campaignRes.data[0];
+  //           const campaignId = campaign.id;
+
+  //           const campaignValidRes = await axiosClient.get(`/campaigns/${campaignId}/validity`);
+
+  //           if (campaignValidRes.data) {
+  //             const isValid = campaignValidRes.data.data.isValid;
+
+  //             if (isValid) {
+  //               const dateKey = "localDate";
+  //               const localDate = localStorage.getItem(dateKey);
+  //               if (!localDate) {
+  //                 localStorage.setItem(dateKey, new Date().toString());
+  //                 setGmgPartnerPopup(true);
+  //               } else {
+  //                 const previousDate = new Date(localDate);
+  //                 const currentDate = new Date(17);
+  //                 const checkHrDiff = (date1, date2) => {
+  //                   const startDate = new Date(date1);
+  //                   const endDate = new Date(date2);
+  //                   const ms = 1000;
+  //                   const s = 60;
+  //                   const m = 60;
+  //                   // const h = 24;
+
+  //                   const timeDiff = endDate - startDate;
+  //                   // const dayDiff = timeDiff / (ms * s * m * h);
+  //                   const hrDiff = timeDiff / (ms * s * m);
+  //                   return hrDiff;
+  //                 };
+
+  //                 const hourDifference = checkHrDiff(previousDate, currentDate);
+  //                 if (hourDifference >= 12) {
+  //                   localStorage.setItem(dateKey, new Date().toString());
+  //                   setGmgPartnerPopup(true);
+  //                 }
+  //               }
+  //             }
+
+  //             // if (isValid && allApproved.length) {
+  //             //   // is valid for bonus and got approved receipt
+  //             //   // create campaign entry
+  //             //   const type = campaign.type;
+  //             //   const rewardId = campaign.rewardId;
+  //             //   const selectedRewardIds = [rewardId];
+
+  //             //   const createEntryBody = {
+  //             //     campaignId,
+  //             //     type,
+  //             //     selectedRewardIds
+  //             //   };
+
+  //             //   await axiosClient.post("/campaigns/entries", createEntryBody, { headers: { "accept-version": "~2" } });
+
+  //             //   const res = await axiosClient.get("/users/details");
+  //             //   dispatch(saveUser(res.data.data.personalInfo));
+  //             // }
+  //           }
+  //         }
+  //       }
+  //       return;
+  //     };
+
+  //     checkGmgWelcomeBonus();
+  //   } catch (error) {
+  //     console.error(error);
+  //     return;
+  //   }
+  // }, [user]);
+
+  //! For gmg partner (current)
   useEffect(() => {
-    try {
-      const checkGmgWelcomeBonus = async () => {
-        if (user && user.registeredByRetailerId) {
-          // get campaign id by retailer id
-          const campaignRes = await axiosClient.get(
-            `/campaigns?retailerId=${user.registeredByRetailerId}&type=RECEIPT`
-          );
+    if(!user) return
+            
+    const gmgWelcomeBonus = async () => {
 
-          if (campaignRes.data && campaignRes.data[0]) {
-            const campaign = campaignRes.data[0];
-            const campaignId = campaign.id;
+      const userCreatedAt = user.createdAt
 
-            const campaignValidRes = await axiosClient.get(`/campaigns/${campaignId}/validity`);
+      //*Can try use Promise.all
+      const genericCampaign = await axiosClient.get(`${process.env.REACT_APP_API_DOMAIN_URL}/campaigns/${process.env.REACT_APP_GM_GENERIC_FS_CAMPAIGN_ID}`).then(res => res.data)
+      const partnerCampaign = await axiosClient.get(`${process.env.REACT_APP_API_DOMAIN_URL}/campaigns/${process.env.REACT_APP_GM_PARTNER_FS_CAMPAIGN_ID}`).then(res => res.data)
+      const userCampaignGenericSummary = await axiosClient.get(`${process.env.REACT_APP_API_DOMAIN_URL}/user/campaignsummary?campaignIds=${process.env.REACT_APP_GM_GENERIC_FS_CAMPAIGN_ID}`).then(res => res.data)
+      const userCampaignPartnerSummary = await axiosClient.get(`${process.env.REACT_APP_API_DOMAIN_URL}/user/campaignsummary?campaignIds=${process.env.REACT_APP_GM_PARTNER_FS_CAMPAIGN_ID}`).then(res => res.data)
 
-            if (campaignValidRes.data) {
-              const isValid = campaignValidRes.data.data.isValid;
+      if(!genericCampaign || !partnerCampaign || !userCampaignGenericSummary || !userCampaignPartnerSummary) return
 
-              if (isValid) {
-                const dateKey = "localDate";
-                const localDate = localStorage.getItem(dateKey);
-                if (!localDate) {
-                  localStorage.setItem(dateKey, new Date().toString());
-                  setGmgPartnerPopup(true);
-                } else {
-                  const previousDate = new Date(localDate);
-                  const currentDate = new Date(17);
-                  const checkHrDiff = (date1, date2) => {
-                    const startDate = new Date(date1);
-                    const endDate = new Date(date2);
-                    const ms = 1000;
-                    const s = 60;
-                    const m = 60;
-                    // const h = 24;
+      const {startAt: gCStartAt, endAt: gCEndAt} = genericCampaign
+      const {startAt: pCStartAt, endAt: pCEndAt} = partnerCampaign
+      const {completedCount: completedGenericCount} = userCampaignGenericSummary.data.summary
+      const {completedCount: completedPartnerCount} = userCampaignPartnerSummary.data.summary
 
-                    const timeDiff = endDate - startDate;
-                    // const dayDiff = timeDiff / (ms * s * m * h);
-                    const hrDiff = timeDiff / (ms * s * m);
-                    return hrDiff;
-                  };
 
-                  const hourDifference = checkHrDiff(previousDate, currentDate);
-                  if (hourDifference >= 12) {
-                    localStorage.setItem(dateKey, new Date().toString());
-                    setGmgPartnerPopup(true);
-                  }
-                }
-              }
+      //* Check if user already have at least one completed campaign
+      if(completedGenericCount > 0 || completedPartnerCount > 0) return
 
-              // if (isValid && allApproved.length) {
-              //   // is valid for bonus and got approved receipt
-              //   // create campaign entry
-              //   const type = campaign.type;
-              //   const rewardId = campaign.rewardId;
-              //   const selectedRewardIds = [rewardId];
-
-              //   const createEntryBody = {
-              //     campaignId,
-              //     type,
-              //     selectedRewardIds
-              //   };
-
-              //   await axiosClient.post("/campaigns/entries", createEntryBody, { headers: { "accept-version": "~2" } });
-
-              //   const res = await axiosClient.get("/users/details");
-              //   dispatch(saveUser(res.data.data.personalInfo));
-              // }
-            }
-          }
-        }
-        return;
-      };
-
-      checkGmgWelcomeBonus();
-    } catch (error) {
-      console.error(error);
-      return;
+      //* Check if user is registered by retailer
+      if(user.registeredByRetailerId) setGmgPartnerPopup(true);
+        
+      //* Check if user is registered during time period
+      if((userCreatedAt > gCStartAt && userCreatedAt < gCEndAt) || (userCreatedAt > pCStartAt && userCreatedAt < pCEndAt)) setGmgPartnerPopup(true);
     }
-  }, [user]);
+     
+    gmgWelcomeBonus()
+  }, [user])
 
   // const handleAddToCart = id => {
   //   // Prevent multiple clicks while the action is processing
