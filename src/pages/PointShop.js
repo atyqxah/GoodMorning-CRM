@@ -355,9 +355,11 @@ const PointShop = () => {
                         </p>
                       </div>
                       <div style={{ margin: "auto 0" }}>
-                        <div
+                        <button
+                          disabled={e?.rewardInstance?.value === 'PLACEHOLDER'}
                           className="px-1 py-1 center-content"
                           style={{
+                            width: '100%',
                             cursor: isExpired ? "not-allowed" : "pointer",
                             backgroundColor: isExpired ? "white" : "#fe5000",
                             color: isExpired ? "#9c9c9c" : "white",
@@ -385,7 +387,7 @@ const PointShop = () => {
                             { noExpire ? t("No Expiration") : isExpired ? t("Voucher Expired") :e?.rewardInstance?.usedAt ? e?.rewardInstance?.value : t("Tap to Reveal")}
                           </p>
                           {!isExpired && e?.rewardInstance?.usedAt && <img src={clipboard} className="fit-contain" style={{ width: "16px" }} alt="" />}
-                        </div>
+                        </button>
                         <p className="t-grey montserrat-12 align-right mt-1" style={{ textDecorationLine: "underline", cursor: "pointer" }} onClick={() => {setVoucherExpiry(formattedExpDate); setTermsCondition(true)}}>
                           {t('Terms & Conditions')}
                         </p>
