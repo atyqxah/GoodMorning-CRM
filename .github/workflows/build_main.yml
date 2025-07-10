@@ -91,7 +91,7 @@
 
 #       - name: Deploy static site to S3 bucket
 #         if: env.STATUS == 'success'
-#         run: aws s3 sync ./dist/ s3://${{ vars.S3_BUCKET_PROD }} --delete
+#         run: aws s3 sync ./build/ s3://${{ vars.S3_BUCKET_PROD }} --delete
 
 #       - name: Wait for Deployment
 #         if: env.STATUS == 'success'
