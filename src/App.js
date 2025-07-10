@@ -48,7 +48,7 @@ function App() {
   return (
     <div className="App">
       {" "}
-      <BrowserRouter basename="/loyalty">
+      <BrowserRouter basename={process.env.REACT_APP_BASENAME || "/"}>
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/landing" element={<Landing />} />
