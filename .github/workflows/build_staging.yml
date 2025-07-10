@@ -52,7 +52,7 @@ jobs:
             ${{ runner.os }}-node-
       - name: Install dependencies
         if: steps.pkg-manager.outputs.manager == 'npm'
-        run: npm ci
+        run: npm install --legacy-peer-deps
 
       - name: Install dependencies
         if: steps.pkg-manager.outputs.manager == 'yarn'
