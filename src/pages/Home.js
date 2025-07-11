@@ -317,7 +317,7 @@ const Home = () => {
   //! For gmg partner (current)
   useEffect(() => {
     if(!user) return
-            
+           
     const gmgWelcomeBonus = async () => {
 
       //TODO Check user campaign entry (completed + pending > 0 no popup)
@@ -330,32 +330,25 @@ const Home = () => {
       const userCampaignPartnerSummary = await axiosClient.get(`${process.env.REACT_APP_API_DOMAIN_URL}/user/campaignsummary?campaignIds=${process.env.REACT_APP_GM_PARTNER_FS_CAMPAIGN_ID}`).then(res => res.data)
       const campaignSummary = await axiosClient.get(`${process.env.REACT_APP_API_DOMAIN_URL}/user/campaignsummary?campaignIds=${process.env.REACT_APP_CAMPAIGN_ID}`).then(res => res.data)
 
-
       if(!genericCampaign || !partnerCampaign || !userCampaignGenericSummary || !userCampaignPartnerSummary || !campaignSummary) return
-
 
       const {startAt: gCStartAt, endAt: gCEndAt} = genericCampaign
       // const {startAt: pCStartAt, endAt: pCEndAt} = partnerCampaign
-      const {completedCount: completedGenericCount} = userCampaignGenericSummary.data.summary
-      const {completedCount: completedPartnerCount} = userCampaignPartnerSummary.data.summary
-      const {completedCount: completedCampaignCount} = campaignSummary.data.summary
-      
-
-      if(completedCampaignCount > 0) return
+      const {completedCount: completedGenericCount, pendingCount: pendingGenericCount} = userCampaignGenericSummary.data.summary
+      const {completedCount: completedPartnerCount, pendingCount: pendingPartnerCount} = userCampaignPartnerSummary.data.summary
+      const {completedCount: completedCampaignCount, pendingCount: pendingCampaignCount} = campaignSummary.data.summary
+  
+      if((completedCampaignCount + pendingCampaignCount) > 0) return
 
       //* Check if user already have at least one completed campaign
-      if(completedGenericCount > 0 || completedPartnerCount > 0) return
+      if((completedGenericCount + pendingGenericCount) > 0 || (completedPartnerCount + pendingPartnerCount) > 0) return
 
       
       //* Check if user is registered during time period
       if((new Date(userCreatedAt).getTime() > new Date(gCStartAt).getTime() && new Date(userCreatedAt).getTime() < new Date(gCEndAt).getTime())) return setGmgPartnerPopup(true); 
       
-      
-      
       //* Check if user is registered by retailer
       if(user.registeredByRetailerId) return setGmgPartnerPopup(true);
-
-        
     }
      
     gmgWelcomeBonus()
