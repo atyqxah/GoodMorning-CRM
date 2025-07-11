@@ -334,14 +334,15 @@ const Home = () => {
 
       const {startAt: gCStartAt, endAt: gCEndAt} = genericCampaign
       // const {startAt: pCStartAt, endAt: pCEndAt} = partnerCampaign
-      const {completedCount: completedGenericCount, pendingCount: pendingGenericCount} = userCampaignGenericSummary.data.summary
-      const {completedCount: completedPartnerCount, pendingCount: pendingPartnerCount} = userCampaignPartnerSummary.data.summary
+      const {completedCount: completedGenericCount} = userCampaignGenericSummary.data.summary
+      const {completedCount: completedPartnerCount} = userCampaignPartnerSummary.data.summary
       const {completedCount: completedCampaignCount, pendingCount: pendingCampaignCount} = campaignSummary.data.summary
   
+      //* Only general campaign has pending count.
       if((completedCampaignCount + pendingCampaignCount) > 0) return
 
       //* Check if user already have at least one completed campaign
-      if((completedGenericCount + pendingGenericCount) > 0 || (completedPartnerCount + pendingPartnerCount) > 0) return
+      if(completedGenericCount > 0 || completedPartnerCount > 0) return
 
       
       //* Check if user is registered during time period
