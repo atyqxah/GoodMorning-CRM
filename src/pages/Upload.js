@@ -252,8 +252,8 @@ const Upload = () => {
               <p className="t-white montserrat-14">{t("UploadPhoto")}</p>
             </div>
             <img
-              style={{ width: "23px", height: "23px", right: "3%", top: "20%" }}
-              onClick={() => setSample(true)}
+              style={{  width: "23px", height: "23px", right: "15px", top: "15px", zIndex: "99" }}
+              onClick={(e) => {e.stopPropagation(); setSample(true)}}
               className="align-right pos-abs d-block info cursor-pointer"
               src={info}
               alt=""

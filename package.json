@@ -1,7 +1,7 @@
 {
   "name": "goodmorning-crm",
   "version": "0.1.0",
-  "homepage": "/loyalty",
+  "homepage": ".",
   "private": true,
   "dependencies": {
     "@reduxjs/toolkit": "^2.0.1",

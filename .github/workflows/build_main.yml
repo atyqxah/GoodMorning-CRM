@@ -1,0 +1,136 @@
+# name: Build on Main
+
+# on:
+#   push:
+#     branches:
+#       - main
+
+# jobs:
+#   build:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v3
+
+#       - name: Setup Node.js
+#         uses: actions/setup-node@v3
+#         with:
+#           node-version: "20" # Specify the Node.js version you're using
+
+#       - name: Setup Node.js
+#         run: echo node -v
+
+#       - name: Set up environment variables
+#         run: |
+#           echo "REACT_APP_COMPANY_ID=${{ vars.REACT_APP_COMPANY_ID }}" >> .env
+#           echo "REACT_APP_API_DOMAIN_URL=${{ vars.REACT_APP_API_PROD_DOMAIN_URL }}" >> .env
+#           echo "REACT_APP_CAMPAIGN_ID=${{ vars.REACT_APP_CAMPAIGN_ID }}" >> .env
+#           echo "REACT_APP_GM_GENERIC_FS_CAMPAIGN_ID=${{ vars.REACT_APP_GM_GENERIC_FS_CAMPAIGN_ID }}" >> .env
+#           echo "REACT_APP_GM_PARTNER_FS_CAMPAIGN_ID=${{ vars.REACT_APP_GM_PARTNER_FS_CAMPAIGN_ID }}" >> .env
+#           echo "PUBLIC_URL=${{ vars.PUBLIC_URL_PROD }}" >> .env
+#           echo "REACT_APP_BASENAME=${{ vars.REACT_APP_BASENAME_PROD }}" >> .env
+#           echo "REACT_APP_ROBOTS_CONTENT=${{ vars.REACT_APP_ROBOTS_CONTENT_PROD }}" >> .env
+#           echo .env
+
+#       - name: Determine package manager
+#         id: pkg-manager
+#         run: |
+#           if [ -f "${{ github.workspace }}/yarn.lock" ]; then
+#             echo "manager=yarn" >> $GITHUB_OUTPUT
+#             echo "lockfile=yarn.lock" >> $GITHUB_OUTPUT
+#           else
+#             echo "manager=npm" >> $GITHUB_OUTPUT
+#             echo "lockfile=package-lock.json" >> $GITHUB_OUTPUT
+#           fi
+#       - name: Cache dependencies
+#         uses: actions/cache@v3
+#         with:
+#           path: ~/.npm
+#           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('**/yarn.lock') }}
+#           restore-keys: |
+#             ${{ runner.os }}-node-
+#       - name: Install dependencies
+#         if: steps.pkg-manager.outputs.manager == 'npm'
+#         run: npm install --legacy-peer-deps
+
+#       - name: Install dependencies
+#         if: steps.pkg-manager.outputs.manager == 'yarn'
+#         run: yarn install --frozen-lockfile
+
+#       - name: Run build
+#         run: |
+#           set -o pipefail # Ensures script fails on first error
+#           touch build.log # Ensures log file exists before writing to it
+#           ${{ steps.pkg-manager.outputs.manager }} run build | tee build.log || echo "Build command failed" >> build.log
+#         continue-on-error: true
+
+#       - name: Capture Build Errors
+#         id: build_status
+#         run: |
+#           if [ ! -s build.log ]; then
+#             echo "STATUS=failure" >> $GITHUB_ENV
+#             echo "MESSAGE=Build failed, no logs generated." >> $GITHUB_ENV
+#             exit 1
+#           elif grep -q "Error" build.log; then
+#             echo "STATUS=failure" >> $GITHUB_ENV
+#             echo "MESSAGE=Build failed with errors. Check logs in GitHub Actions." >> $GITHUB_ENV
+#             exit 1
+#           else
+#             echo "STATUS=success" >> $GITHUB_ENV
+#             echo "MESSAGE=Build completed successfully." >> $GITHUB_ENV
+#           fi
+
+#       - name: Configure AWS Credentials
+#         uses: aws-actions/configure-aws-credentials@v1
+#         if: env.STATUS == 'success'
+#         with:
+#           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+#           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+#           aws-region: ${{ vars.AWS_REGION }}
+
+#       - name: Deploy static site to S3 bucket
+#         if: env.STATUS == 'success'
+#         run: aws s3 sync ./build/ s3://${{ vars.S3_BUCKET_PROD }} --delete
+
+#       - name: Wait for Deployment
+#         if: env.STATUS == 'success'
+#         run: sleep 30
+
+#       - name: Check if page is live
+#         id: check_status # Add an ID to reference the result later
+#         if: env.STATUS == 'success'
+#         run: |
+#           # Replace with your actual deployed URL
+#           URL="https://${{ vars.S3_BUCKET_PROD }}"
+
+#           # Use curl to check if the page loads successfully (status 200)
+#           HTTP_STATUS=$(curl -o /dev/null -s -w "%{http_code}" $URL)
+
+#           if [ $HTTP_STATUS -eq 200 ]; then
+#             echo "Page loaded successfully with status code $HTTP_STATUS."
+#             echo "success" > status.txt
+#             echo "Page loaded successfully with status code $HTTP_STATUS." > message.txt
+#           else
+#             echo "Page failed to load. HTTP Status code: $HTTP_STATUS"
+#             echo "failure" > status.txt
+#             echo "Page failed to load. HTTP Status code: $HTTP_STATUS" > message.txt
+#             exit 1
+#           fi
+
+#       - name: Set deployment result as environment variable
+#         run: |
+#           echo "STATUS=$(cat status.txt)" >> $GITHUB_ENV
+#           echo "MESSAGE=$(cat message.txt)" >> $GITHUB_ENV
+
+#       - name: Send Result to Webhook
+#         if: always()
+#         run: |
+#           curl -X POST "${{ secrets.WEBHOOK_URL }}" \
+#           -H "Content-Type: application/json" \
+#           -d '{
+#             "project": "${{ vars.S3_BUCKET_PROD }}",
+#             "status": "${{ env.STATUS }}",
+#             "message": "${{ env.MESSAGE }}",
+#             "logs_url": "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+#           }
