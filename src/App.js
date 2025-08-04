@@ -30,6 +30,7 @@ const Success = lazy(() => import("./pages/RedeemSuccess.js"));
 const HuatLong = lazy(() => import("./pages/HuatLongLong.js"));
 const Language = lazy(() => import("./pages/Language.js"));
 const Referral = lazy(() => import("./pages/Referral.js"));
+const MembersDay = lazy(() => import("./pages/MembersDay.js"));
 
 function App() {
   const [language, setLanguage] = useState(localStorage.getItem("language"));
@@ -75,6 +76,7 @@ function App() {
             <Route path="/huatlonglong" element={<HuatLong />} />
             <Route path="/language" element={<Language lang={language} setLang={setLanguage} />} />
             <Route path="/referral" element={<Referral />} />
+            <Route path="/members-day/guide" element={<MembersDay />} />
             <Route path="*" element={<Navigate to="/landing" />} />
           </Routes>
         </Suspense>

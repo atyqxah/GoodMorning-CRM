@@ -351,6 +351,43 @@ background-color: #fff3ed;
   padding: 2px 0;
 }
 
+.countdown-container {
+  color: white;
+  width: 32px;
+  height: 100%;
+  border-radius: 5px;
+  padding: 2px 1px 2px 1px;
+  background-color: #fe5000;  
+}
+
+.members-day-modal-container {
+  margin-bottom: 200px;
+}
+
+@media (max-width: 480px) {
+  .members-day-modal-container {
+    scale: 0.9;
+  }
+}
+@media (max-width: 320px) {
+  .members-day-modal-container {
+    scale: 0.8;
+  }
+}
+
+.members-day-modal-content {
+  position: absolute;
+  z-index: -10;
+  top: 90%;
+  width: 300px;
+  transform: translate(-50%, 0%);
+  padding-top: 20px;
+  left: 50%;
+  background-color: #fff3ed;
+  border-radius: 10px;
+}
+
+
 .add-to-cart-container {
   background-color: #fe5000;
   height: 175px;

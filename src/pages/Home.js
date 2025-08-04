@@ -6,6 +6,8 @@ import coin from "../assets/icons/Group 21(1).png";
 import pointShopImg from "../assets/icons/Group 38249.png";
 import referImg from "../assets/icons/Group 38248.png";
 import badgesImg from "../assets/icons/Group 38247.png";
+import membersDayStarting from "../assets/MembersDay-Starting.svg";
+import membersDayEnding from "../assets/MembersDay-Ending.svg";
 // import huatLong from "../assets/Latest Huat Long Long_OL-01 1.png";
 import cart from "../assets/icons/Vector.png";
 import loyaltyImg from "../assets/Layer_1(4).png";
@@ -24,6 +26,7 @@ import tngLogo from "../assets/MicrosoftTeams-image (8) 1(1).png";
 import prizeHolder from "../assets/prizeholder.png";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
+import MembersDayModal from "../components/MembersDayModal";
 
 const Home = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -55,6 +58,24 @@ const Home = () => {
   // const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [userCart, setUserCart] = useState([]);
   const [gmgPartnerPopup, setGmgPartnerPopup] = useState(false);
+  const [membersDayModalOpen, setMembersDayModalOpen] = useState(false);
+  
+  const testCountdown = () => {
+ const now = new Date();
+  const midnight = new Date(now);
+  midnight.setHours(0, 0, 0, 0);            
+  midnight.setDate(midnight.getDate() + 1); 
+  return midnight.getTime() - now.getTime();
+  }  
+  
+  const [realTimeCountdown, setRealTimeCountdown] = useState(new Date(testCountdown()))
+  
+  useEffect (() => {
+    const interval = setInterval(() => {
+      setRealTimeCountdown(new Date(testCountdown()))
+    }, 1000);
+    return () => clearInterval(interval);
+  });
 
   // const handleChange = value => {
   //   const monthApproved =
@@ -380,6 +401,7 @@ const Home = () => {
 
   return (
     <div id="home-page" style={{ overflowY: "scroll" }}>
+      <MembersDayModal open={membersDayModalOpen} onClose={() => setMembersDayModalOpen(false)} />
       <div className="d-flex justify-content-between px-2" style={{ height: "6vh", alignItems: "center" }}>
         <img className="fit-contain" src={loyaltyImg} alt="" />
         <div className="pos-rel">
@@ -486,20 +508,46 @@ const Home = () => {
             </p>
           </div> */}
         </div>
+        {/* //TODO Members day countdown */}
+      <div className="px-2 mt-1" style={{display: 'flex', flexDirection: 'column', gap: '10px'}}>
+        <div  style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
+          <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1 montserrat">{t('Member\'s Day')}</h2>
+            {realTimeCountdown.getTime() <= 24 * 60 * 60 * 1000 ? 
+          <div style={{display: 'flex', alignItems: 'center'}}>
+            <p style={{fontSize: '12px'}}>{t("Ends in:")}</p> 
+            <div style={{color:'white', display: 'flex', marginLeft: '5px', gap: '3px'}}>
+              <div className="countdown-container">{realTimeCountdown.getHours()}</div>
+              <div className="countdown-container">{realTimeCountdown.getMinutes()}</div>
+              <div className="countdown-container">{realTimeCountdown.getSeconds()}</div>
+            </div>
+          </div>
+            : 
+          (<div style={{display: 'flex', alignItems: 'center'}}>
+                <p style={{fontSize: '12px'}}>{t("Ends in:")}</p>
+                <div className="countdown-container" style={{margin: "0 5px 0 5px"}}>{Math.floor(realTimeCountdown.getTime() / (1000 * 60 * 60 * 24) + 1)}</div>
+                <p style={{fontSize: '12px'}}>Days</p>
+          </div>)}
+        </div>
+        <div style={{cursor: 'pointer'}}>
+          <img src={membersDayStarting} style={{ width: "100%", height: "100%", display: 'none'  }} alt="" />
+          <img onClick={() => setMembersDayModalOpen(true)} src={membersDayEnding} style={{ width: "100%", height: "100%" }} alt="" />
+        </div>
+      </div>
 
-        <div className="d-flex px-2">
-          <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1 montserrat">
+      <hr style={{margin: "10px 0 10px 0", opacity: "0.5"}} />
+      <div className="d-flex px-2" style={{alignContent: 'end', alignItems: 'end'}}>
+          <h2 style={{ fontSize: "20px", fontWeight: "600" }} className=" montserrat">
             {t("Popular Rewards")}
           </h2>
           <span
             onClick={() => navigate("/pointShop")}
-            className="cursor-pointer t-lgrey xs-t mt-2 montserrat"
+            className="cursor-pointer t-lgrey xs-t montserrat"
             style={{ marginLeft: "auto", fontSize: "10px" }}
           >
             {t("View All")}
           </span>
-        </div>
-        <div className="x-scrolling d-flex px-2 mt-2" style={{ paddingBottom: "100px" }}>
+      </div>
+        <div className="x-scrolling d-flex px-2 mt-1" style={{ paddingBottom: "100px" }}>
           {shopItems && shopItems.length
             ? shopItems.map((e, i) => {
                 return (
