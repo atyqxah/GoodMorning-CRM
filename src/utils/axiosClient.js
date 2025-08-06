@@ -1,9 +1,11 @@
 import axios from 'axios';
+import { decryptData } from '.';
 
 const axiosClient = axios.create({
   baseURL: process.env.REACT_APP_API_DOMAIN_URL,
   headers: {
     'x-company-id': process.env.REACT_APP_COMPANY_ID,
+    'x-version': "~4"
   },
 });
 
@@ -37,5 +39,16 @@ axiosClient.interceptors.request.use(
     return Promise.reject(error);
   }
 );
+
+axiosClient.interceptors.response.use(async (response) => {
+      let token = localStorage.getItem('user-token');
+	if (response.data && response.data.encrypted) {
+		const res = await decryptData(response.data, token || '');
+
+		return { ...response, data: res };
+	}
+
+	return response;
+});
 
 export default axiosClient;
