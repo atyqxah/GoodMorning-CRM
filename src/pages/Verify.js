@@ -1,14 +1,14 @@
 import { Button, Modal, Spin, message } from "antd";
-import verifyImg from '../assets/Group 1(1).png'
+import verifyImg from '../assets/Group 1(1).png';
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import OtpInput from "react-otp-input";
 import axiosClient from "../utils/axiosClient";
 import { useDispatch } from "react-redux";
 import { saveToken } from "../redux/slices/userSlice";
-import successImg from '../assets/icons/Group 38257.png'
+import successImg from '../assets/icons/Group 38257.png';
 import SuccessModal from "../components/SuccessModal";
-import failImg from '../assets/icons/Group 38257(1).png'
+import failImg from '../assets/icons/Group 38257(1).png';
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 
@@ -80,6 +80,8 @@ const Verify = () => {
         tokenType: "PHONE",
         recipient: location.state?.phone,
         degenerate: IDENTITY === "REGISTER" ? false : true,
+      }, {
+        headers: {'auth-version': '~4'}
       });
       // const res = await axiosClient.post('/auth/login-otp', data);
       if (res) {
