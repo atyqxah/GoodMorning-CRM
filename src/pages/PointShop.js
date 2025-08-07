@@ -120,7 +120,7 @@ const PointShop = () => {
 
     const stringQuery = objectToURLSearchParamsString(query);
 
-    axiosClient
+     axiosClient
       .get("/shop-items?" + stringQuery)
       .then((res) => res.data)
       .then(({ data }) => {
@@ -129,7 +129,8 @@ const PointShop = () => {
             setShopItems(data?.shopItems);
           }
           if (data?.categories) {
-            setCategories(data?.categories.filter((category) => category !== "CAMPAIGN"));
+            // setCategories(data?.categories.filter((category) => category !== "CAMPAIGN"));
+            setCategories(data?.shopItemCategories.map((category) => category.name));
           }
         }
       })
