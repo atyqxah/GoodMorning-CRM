@@ -22,20 +22,20 @@ const MembersDay = () => {
   const guideSteps = [
     {
       icon: shopIcon,
-      title: "Shop as Usual",
+      title: t("Shop as Usual"),
       description:
-        "Make a purchase of any GoodMorning product on 18th from participating stores.",
+        t("Make a purchase of any GoodMorning product on 18th from participating stores."),
     },
     {
       icon: uploadIcon,
-      title: "Submit Your Receipt",
+      title: t("Submit Your Receipt"),
       description:
-        "Upload the receipt for your GoodMorning purchase made on the 18th",
+        t("Upload the receipt for your GoodMorning purchase made on the 18th"),
     },
     {
       icon: goodMorningIcon,
-      title: "Earn 2x Points!",
-      description: "Once approved, your points will be doubled automatically!",
+      title: t("Earn 2x Points!"),
+      description: t("Once approved, your points will be doubled automatically!"),
     },
   ];
 
@@ -120,7 +120,7 @@ const MembersDay = () => {
             }}
           >
             <img
-              style={{ cursor: "pointer" }}
+              style={{ cursor: "pointer", zIndex: 1000 }}
               src={leftArrow}
               onClick={() => navigate(-1)}
             />
@@ -133,7 +133,7 @@ const MembersDay = () => {
                 transform: "translate(-50%, -50%)",
               }}
             >
-              Member's Day
+              {t("Member\'s Day")}
             </h2>
             <div />
           </div>
@@ -146,10 +146,10 @@ const MembersDay = () => {
             }}
           >
             <div style={{ display: "flex", gap: "12px" }}>
-              <h1 style={{ fontSize: "36px" }}>Earn</h1>
-              <h1 style={{ fontSize: "36px", color: "#fe5000" }}>2x Points</h1>
+              <h1 style={{ fontSize: "36px" }}>{t("Earn")}</h1>
+              <h1 style={{ fontSize: "36px", color: "#fe5000" }}>{t("2x Points")}</h1>
             </div>
-            <h2>on 18th Every Month!</h2>
+            <h2>{t("on 18th Every Month!")}</h2>
             {realTimeCountdown.getTime() <= 24 * 60 * 60 * 1000 ? (
               <div
                 style={{
@@ -195,7 +195,7 @@ const MembersDay = () => {
                 >
                   {diffDays}
                 </div>
-                <p style={{ fontSize: "12px" }}>Days</p>
+                <p style={{ fontSize: "12px" }}>{t("Days")}</p>
               </div>
             )}
           </div>
@@ -224,7 +224,7 @@ const MembersDay = () => {
         }}
       >
         <div>
-          <h4>Normal day</h4>
+          <h4>{t("Normal day")}</h4>
           <div
             style={{
               display: "flex",
@@ -237,14 +237,14 @@ const MembersDay = () => {
             <h1>50</h1>
           </div>
           <p style={{ opacity: "0.9", fontSize: "12px" }}>
-            (Upon spending RM50)
+            {t("(Upon spending RM50)")}
           </p>
         </div>
         <img style={{ margin: "auto" }} src={rightWhiteArrow} />
         <div>
           <h4>
-            On 18th <br />
-            (2x Points)
+            {t("On 18th")} <br />
+            {t("(2x Points)")}
           </h4>
           <div
             style={{
@@ -259,7 +259,7 @@ const MembersDay = () => {
           </div>
 
           <p style={{ opacity: "0.9", fontSize: "12px" }}>
-            (Upon spending RM50)
+            {t("(Upon spending RM50)")}
           </p>
         </div>
       </div>
@@ -283,7 +283,7 @@ const MembersDay = () => {
         >
           i
         </p>
-        <p>How does it work?</p>
+        <p>{t("How does it work?")}</p>
       </div>
       <div
         style={{
@@ -298,6 +298,7 @@ const MembersDay = () => {
           return (
             <div
               style={{
+                width: "100%",
                 display: "flex",
                 gap: "16px",
                 alignItems: "center",
@@ -324,7 +325,7 @@ const MembersDay = () => {
         })}
       </div>
       <h2 style={{ margin: "0 24px", color: "#fe5000" }}>
-        Enjoy this exclusive reward on the 18th of every month - don't miss it!
+        {t("Enjoy this exclusive reward on the 18th of every month - don't miss it!")}
       </h2>
       <button
         onClick={() => navigate("/upload")}
@@ -340,7 +341,7 @@ const MembersDay = () => {
           cursor: "pointer",
         }}
       >
-        Submit now
+        {t("Submit now")}
       </button>
       <BottomBar />
     </div>

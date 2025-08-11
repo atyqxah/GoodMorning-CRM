@@ -563,7 +563,7 @@ const Home = () => {
           (<div style={{display: 'flex', alignItems: 'center'}}>
                 <p style={{fontSize: '12px'}}>{isMembersDay ? t("Ends in:") : t("Starts in")}</p>
                 <div className="countdown-container" style={{margin: "0 5px 0 5px"}}>{diffDays}</div>
-                <p style={{fontSize: '12px'}}>Days</p>
+                <p style={{fontSize: '12px'}}>{t("Days")}</p>
           </div>)}
         </div>
         <div style={{cursor: 'pointer'}}>
