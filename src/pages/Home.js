@@ -27,6 +27,7 @@ import prizeHolder from "../assets/prizeholder.png";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 import MembersDayModal from "../components/MembersDayModal";
+import { differenceInMilliseconds } from 'date-fns';
 
 const Home = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -59,24 +60,59 @@ const Home = () => {
   const [userCart, setUserCart] = useState([]);
   const [gmgPartnerPopup, setGmgPartnerPopup] = useState(false);
   const [membersDayModalOpen, setMembersDayModalOpen] = useState(false);
+  const [isMembersDay, setIsMembersDay] = useState(false);
+  const [loyaltyCampaign, setLoyaltyCampaign] = useState();
+ 
+  const membersDayCountdown = () => {
+    const now = new Date()
+    const startingIn = loyaltyCampaign?.config?.happyHour[0].startAt
+    const endingIn = loyaltyCampaign?.config?.happyHour[0].endAt
+    
+    const starting = new Date(startingIn + 'T00:00:00')
+    const ending = new Date(endingIn + 'T00:00:00') 
+      
+    if (now.getTime() < starting.getTime()) {
+      return differenceInMilliseconds(starting, now)
+    } else if (now.getTime() < ending.getTime()) {
+      return differenceInMilliseconds(ending, now) 
+    }
+    
+    return 0
+  }
   
-  const testCountdown = () => {
- const now = new Date();
-  const midnight = new Date(now);
-  midnight.setHours(0, 0, 0, 0);            
-  midnight.setDate(midnight.getDate() + 1); 
-  return midnight.getTime() - now.getTime();
-  }  
-  
-  const [realTimeCountdown, setRealTimeCountdown] = useState(new Date(testCountdown()))
-  
+  const [realTimeCountdown, setRealTimeCountdown] = useState(new Date(membersDayCountdown()))
+  const diffDays = Math.floor(realTimeCountdown / (1000 * 60 * 60 * 24))
+  const diffHours = Math.floor(realTimeCountdown / (1000 * 60 * 60))
+  const diffMinutes = Math.floor(realTimeCountdown / (1000 * 60) % 60)
+  const diffSeconds = Math.floor(realTimeCountdown / 1000 % 60)
+
+
   useEffect (() => {
     const interval = setInterval(() => {
-      setRealTimeCountdown(new Date(testCountdown()))
+      setRealTimeCountdown(new Date(membersDayCountdown()))
+
+      const now = new Date()
+    const startingIn = loyaltyCampaign?.config?.happyHour[0].startAt
+    const endingIn = loyaltyCampaign?.config?.happyHour[0].endAt
+    const starting = new Date(startingIn + 'T00:00:00')
+    const ending = new Date(endingIn + 'T00:00:00')
+    
+    if (now.getTime() < starting.getTime()) setIsMembersDay(false)
+    else if (now.getTime() < ending.getTime()) setIsMembersDay(true)
+  
     }, 1000);
     return () => clearInterval(interval);
-  });
+  },[loyaltyCampaign]);
 
+  useEffect(() => {
+    const getLoyaltyCampaign = async () => {
+      const res = await axiosClient.get(`${process.env.REACT_APP_API_DOMAIN_URL}/campaigns/${process.env.REACT_APP_CAMPAIGN_ID}`).then(res => res.data)
+      setLoyaltyCampaign(res)
+    }
+
+    getLoyaltyCampaign()
+  }, [])
+    
   // const handleChange = value => {
   //   const monthApproved =
   //     allApproved &&
@@ -514,23 +550,27 @@ const Home = () => {
           <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1 montserrat">{t('Member\'s Day')}</h2>
             {realTimeCountdown.getTime() <= 24 * 60 * 60 * 1000 ? 
           <div style={{display: 'flex', alignItems: 'center'}}>
-            <p style={{fontSize: '12px'}}>{t("Ends in:")}</p> 
-            <div style={{color:'white', display: 'flex', marginLeft: '5px', gap: '3px'}}>
-              <div className="countdown-container">{realTimeCountdown.getHours()}</div>
-              <div className="countdown-container">{realTimeCountdown.getMinutes()}</div>
-              <div className="countdown-container">{realTimeCountdown.getSeconds()}</div>
+            <p style={{fontSize: '12px'}}>{isMembersDay ? t("Ends in:") : t("Starts in")}</p> 
+            <div style={{color:'white', display: 'flex', marginLeft: '5px', gap: '1px'}}>
+              <div className="countdown-container">{diffHours}</div>
+              <span style={{color: 'black'}}>:</span>
+              <div className="countdown-container">{diffMinutes}</div>
+              <span style={{color: 'black'}}>:</span>
+              <div className="countdown-container">{diffSeconds}</div>
             </div>
           </div>
             : 
           (<div style={{display: 'flex', alignItems: 'center'}}>
-                <p style={{fontSize: '12px'}}>{t("Ends in:")}</p>
-                <div className="countdown-container" style={{margin: "0 5px 0 5px"}}>{Math.floor(realTimeCountdown.getTime() / (1000 * 60 * 60 * 24) + 1)}</div>
+                <p style={{fontSize: '12px'}}>{isMembersDay ? t("Ends in:") : t("Starts in")}</p>
+                <div className="countdown-container" style={{margin: "0 5px 0 5px"}}>{diffDays}</div>
                 <p style={{fontSize: '12px'}}>Days</p>
           </div>)}
         </div>
         <div style={{cursor: 'pointer'}}>
-          <img src={membersDayStarting} style={{ width: "100%", height: "100%", display: 'none'  }} alt="" />
+          {isMembersDay ? 
           <img onClick={() => setMembersDayModalOpen(true)} src={membersDayEnding} style={{ width: "100%", height: "100%" }} alt="" />
+          : <img onClick={() => navigate('/members-day/guide')} src={membersDayStarting} style={{ width: "100%", height: "100%" }} alt="" />
+        }
         </div>
       </div>
 
