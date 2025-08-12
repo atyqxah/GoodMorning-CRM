@@ -11,6 +11,7 @@ import goodMorningIcon from "../assets/icons/good-morning-icon.svg";
 import BottomBar from "../components/BottomBar";
 import { differenceInMilliseconds } from "date-fns";
 import axiosClient from "../utils/axiosClient";
+import WhatsAppHotline from "../components/HotlineButton";
 
 //TODO Do localization / translation
 const MembersDay = () => {
@@ -94,6 +95,9 @@ const MembersDay = () => {
   }, []);
 
   return (
+    <>
+      <WhatsAppHotline />
+    
     <div
       style={{
         display: "flex",
@@ -120,7 +124,7 @@ const MembersDay = () => {
             }}
           >
             <img
-              style={{ cursor: "pointer", zIndex: 1000 }}
+              style={{ cursor: "pointer", zIndex: 500 }}
               src={leftArrow}
               onClick={() => navigate(-1)}
             />
@@ -297,6 +301,7 @@ const MembersDay = () => {
         {guideSteps.map((step, idx) => {
           return (
             <div
+              key={idx}
               style={{
                 width: "100%",
                 display: "flex",
@@ -345,6 +350,7 @@ const MembersDay = () => {
       </button>
       <BottomBar />
     </div>
+    </>
   );
 };
 

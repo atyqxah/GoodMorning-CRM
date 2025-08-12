@@ -235,7 +235,7 @@ i18n
           'Enter your name': 'Enter your name',
           'Enter your mobile number': 'Enter your mobile number',
           'Copy': 'Copy',
-          'above': 'above'
+          'above': 'above',
         }
       },
       bm: {
@@ -484,7 +484,9 @@ i18n
           'Enter your name': 'Masukkan nama anda',
           'Enter your mobile number': 'Masukkan nombor telefon bimbit anda',
           'Copy': 'Salin',
-          'above': 'ke atas'
+          'above': 'ke atas',
+          "Member\'s Day 2x Points" : 'Hari Ahli 2x Mata',
+          "Happy Hour: Bonus for x3.5 multiplier": "Waktu Gembira: Bonus untuk x3.5 perkali",
         }
       },
       cn: {
@@ -733,7 +735,9 @@ i18n
           "Member's Day": "会员日",
           "Starts in": "开始于：",
           "Ends in:": "结束于：",
-          "Days": "天"
+          "Days": "天",
+          "Member\'s Day 2x Points" : '会员日 2x 积分',
+          "Happy Hour: Bonus for x3.5 multiplier": "快餐时间：x3.5倍奖励",
         }
       }
     },
