@@ -27,7 +27,7 @@ import prizeHolder from "../assets/prizeholder.png";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 import MembersDayModal from "../components/MembersDayModal";
-import { differenceInMilliseconds } from 'date-fns';
+import { membersDayCountdown } from "../utils/membersDayCountdown";
 
 const Home = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -62,25 +62,8 @@ const Home = () => {
   const [membersDayModalOpen, setMembersDayModalOpen] = useState(false);
   const [isMembersDay, setIsMembersDay] = useState(false);
   const [loyaltyCampaign, setLoyaltyCampaign] = useState();
- 
-  const membersDayCountdown = () => {
-    const now = new Date()
-    const startingIn = loyaltyCampaign?.config?.happyHour[0].startAt
-    const endingIn = loyaltyCampaign?.config?.happyHour[0].endAt
-    
-    const starting = new Date(startingIn + 'T00:00:00')
-    const ending = new Date(endingIn + 'T00:00:00') 
-      
-    if (now.getTime() < starting.getTime()) {
-      return differenceInMilliseconds(starting, now)
-    } else if (now.getTime() < ending.getTime()) {
-      return differenceInMilliseconds(ending, now) 
-    }
-    
-    return 0
-  }
   
-  const [realTimeCountdown, setRealTimeCountdown] = useState(new Date(membersDayCountdown()))
+  const [realTimeCountdown, setRealTimeCountdown] = useState(new Date(membersDayCountdown({loyaltyCampaign})))
   const diffDays = Math.floor(realTimeCountdown / (1000 * 60 * 60 * 24))
   const diffHours = Math.floor(realTimeCountdown / (1000 * 60 * 60))
   const diffMinutes = Math.floor(realTimeCountdown / (1000 * 60) % 60)
@@ -89,7 +72,7 @@ const Home = () => {
 
   useEffect (() => {
     const interval = setInterval(() => {
-      setRealTimeCountdown(new Date(membersDayCountdown()))
+      setRealTimeCountdown(new Date(membersDayCountdown({loyaltyCampaign})))
 
       const now = new Date()
     const startingIn = loyaltyCampaign?.config?.happyHour[0].startAt
