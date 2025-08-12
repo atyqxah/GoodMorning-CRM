@@ -9,9 +9,9 @@ import shopIcon from "../assets/icons/shop-icon.svg";
 import uploadIcon from "../assets/icons/upload-icon.svg";
 import goodMorningIcon from "../assets/icons/good-morning-icon.svg";
 import BottomBar from "../components/BottomBar";
-import { differenceInMilliseconds } from "date-fns";
 import axiosClient from "../utils/axiosClient";
 import WhatsAppHotline from "../components/HotlineButton";
+import { membersDayCountdown } from "../utils/membersDayCountdown";
 
 //TODO Do localization / translation
 const MembersDay = () => {
@@ -40,25 +40,8 @@ const MembersDay = () => {
     },
   ];
 
-  const membersDayCountdown = () => {
-    const now = new Date();
-    const startingIn = loyaltyCampaign?.config?.happyHour[0].startAt;
-    const endingIn = loyaltyCampaign?.config?.happyHour[0].endAt;
-
-    const starting = new Date(startingIn + "T00:00:00");
-    const ending = new Date(endingIn + "T00:00:00");
-
-    if (now.getTime() < starting.getTime()) {
-      return differenceInMilliseconds(starting, now);
-    } else if (now.getTime() < ending.getTime()) {
-      return differenceInMilliseconds(ending, now);
-    }
-
-    return 0;
-  };
-
   const [realTimeCountdown, setRealTimeCountdown] = useState(
-    new Date(membersDayCountdown())
+    new Date(membersDayCountdown({loyaltyCampaign}))
   );
   const diffDays = Math.floor(realTimeCountdown / (1000 * 60 * 60 * 24));
   const diffHours = Math.floor(realTimeCountdown / (1000 * 60 * 60));
@@ -67,7 +50,7 @@ const MembersDay = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setRealTimeCountdown(new Date(membersDayCountdown()));
+      setRealTimeCountdown(new Date(membersDayCountdown({loyaltyCampaign})));
 
       const now = new Date();
       const startingIn = loyaltyCampaign?.config?.happyHour[0].startAt;
