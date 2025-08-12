@@ -69,20 +69,10 @@ const Home = () => {
   const diffMinutes = Math.floor(realTimeCountdown / (1000 * 60) % 60)
   const diffSeconds = Math.floor(realTimeCountdown / 1000 % 60)
 
-
   useEffect (() => {
     const interval = setInterval(() => {
       setRealTimeCountdown(new Date(membersDayCountdown({loyaltyCampaign})))
-
-      const now = new Date()
-    const startingIn = loyaltyCampaign?.config?.happyHour[0].startAt
-    const endingIn = loyaltyCampaign?.config?.happyHour[0].endAt
-    const starting = new Date(startingIn + 'T00:00:00')
-    const ending = new Date(endingIn + 'T00:00:00')
-    
-    if (now.getTime() < starting.getTime()) setIsMembersDay(false)
-    else if (now.getTime() < ending.getTime()) setIsMembersDay(true)
-  
+      membersDayCountdown({loyaltyCampaign, setIsMembersDay})
     }, 1000);
     return () => clearInterval(interval);
   },[loyaltyCampaign]);
