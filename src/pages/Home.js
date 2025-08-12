@@ -71,8 +71,7 @@ const Home = () => {
 
   useEffect (() => {
     const interval = setInterval(() => {
-      setRealTimeCountdown(new Date(membersDayCountdown({loyaltyCampaign})))
-      membersDayCountdown({loyaltyCampaign, setIsMembersDay})
+      setRealTimeCountdown(new Date(membersDayCountdown({loyaltyCampaign, setIsMembersDay})))
     }, 1000);
     return () => clearInterval(interval);
   },[loyaltyCampaign]);

@@ -48,11 +48,9 @@ const MembersDay = () => {
   const diffMinutes = Math.floor((realTimeCountdown / (1000 * 60)) % 60);
   const diffSeconds = Math.floor((realTimeCountdown / 1000) % 60);
 
-
   useEffect(() => {
     const interval = setInterval(() => {
-      setRealTimeCountdown(new Date(membersDayCountdown({loyaltyCampaign})));
-      membersDayCountdown({loyaltyCampaign, setIsMembersDay});
+      setRealTimeCountdown(new Date(membersDayCountdown({loyaltyCampaign, setIsMembersDay})));
     }, 1000);
     return () => clearInterval(interval);
   });
