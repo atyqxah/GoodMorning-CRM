@@ -112,7 +112,7 @@ const Register = () => {
         dob: date
       };
       console.log(register);
-      const res = await axiosClient.post("/auth/register-otp", register);
+      const res = await axiosClient.post("/auth/register-otp", register, { headers: {'auth-version': '~4'} });
       if (res) {
         localStorage.setItem("user-token", res.data.token);
         // const profileUpdate = {
