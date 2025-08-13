@@ -6,6 +6,8 @@ import coin from "../assets/icons/Group 21(1).png";
 import pointShopImg from "../assets/icons/Group 38249.png";
 import referImg from "../assets/icons/Group 38248.png";
 import badgesImg from "../assets/icons/Group 38247.png";
+import membersDayStarting from "../assets/MembersDay-Starting.svg";
+import membersDayEnding from "../assets/MembersDay-Ending.svg";
 // import huatLong from "../assets/Latest Huat Long Long_OL-01 1.png";
 import cart from "../assets/icons/Vector.png";
 import loyaltyImg from "../assets/Layer_1(4).png";
@@ -24,6 +26,8 @@ import tngLogo from "../assets/MicrosoftTeams-image (8) 1(1).png";
 import prizeHolder from "../assets/prizeholder.png";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
+import MembersDayModal from "../components/MembersDayModal";
+import { membersDayCountdown } from "../utils/membersDayCountdown";
 
 const Home = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -55,7 +59,32 @@ const Home = () => {
   // const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [userCart, setUserCart] = useState([]);
   const [gmgPartnerPopup, setGmgPartnerPopup] = useState(false);
+  const [membersDayModalOpen, setMembersDayModalOpen] = useState(false);
+  const [isMembersDay, setIsMembersDay] = useState(false);
+  const [loyaltyCampaign, setLoyaltyCampaign] = useState();
+  
+  const [realTimeCountdown, setRealTimeCountdown] = useState(new Date(membersDayCountdown({loyaltyCampaign})))
+  const diffDays = Math.floor(realTimeCountdown / (1000 * 60 * 60 * 24))
+  const diffHours = Math.floor(realTimeCountdown / (1000 * 60 * 60))
+  const diffMinutes = Math.floor(realTimeCountdown / (1000 * 60) % 60)
+  const diffSeconds = Math.floor(realTimeCountdown / 1000 % 60)
 
+  useEffect (() => {
+    const interval = setInterval(() => {
+      setRealTimeCountdown(new Date(membersDayCountdown({loyaltyCampaign, setIsMembersDay})))
+    }, 1000);
+    return () => clearInterval(interval);
+  },[loyaltyCampaign]);
+
+  useEffect(() => {
+    const getLoyaltyCampaign = async () => {
+      const res = await axiosClient.get(`${process.env.REACT_APP_API_DOMAIN_URL}/campaigns/${process.env.REACT_APP_CAMPAIGN_ID}`).then(res => res.data)
+      setLoyaltyCampaign(res)
+    }
+
+    getLoyaltyCampaign()
+  }, [])
+    
   // const handleChange = value => {
   //   const monthApproved =
   //     allApproved &&
@@ -380,6 +409,7 @@ const Home = () => {
 
   return (
     <div id="home-page" style={{ overflowY: "scroll" }}>
+      <MembersDayModal open={membersDayModalOpen} onClose={() => setMembersDayModalOpen(false)} />
       <div className="d-flex justify-content-between px-2" style={{ height: "6vh", alignItems: "center" }}>
         <img className="fit-contain" src={loyaltyImg} alt="" />
         <div className="pos-rel">
@@ -486,20 +516,50 @@ const Home = () => {
             </p>
           </div> */}
         </div>
+        {/* //TODO Members day countdown */}
+      <div className="px-2 mt-1" style={{display: 'flex', flexDirection: 'column', gap: '10px'}}>
+        <div  style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
+          <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1 montserrat">{t('Member\'s Day')}</h2>
+            {realTimeCountdown.getTime() <= 24 * 60 * 60 * 1000 ? 
+          <div style={{display: 'flex', alignItems: 'center'}}>
+            <p style={{fontSize: '12px'}}>{isMembersDay ? t("Ends in:") : t("Starts in")}</p> 
+            <div style={{color:'white', display: 'flex', marginLeft: '5px', gap: '1px'}}>
+              <div className="countdown-container">{diffHours}</div>
+              <span style={{color: 'black'}}>:</span>
+              <div className="countdown-container">{diffMinutes}</div>
+              <span style={{color: 'black'}}>:</span>
+              <div className="countdown-container">{diffSeconds}</div>
+            </div>
+          </div>
+            : 
+          (<div style={{display: 'flex', alignItems: 'center'}}>
+                <p style={{fontSize: '12px'}}>{isMembersDay ? t("Ends in:") : t("Starts in")}</p>
+                <div className="countdown-container" style={{margin: "0 5px 0 5px"}}>{diffDays}</div>
+                <p style={{fontSize: '12px'}}>{t("Days")}</p>
+          </div>)}
+        </div>
+        <div style={{cursor: 'pointer'}}>
+          {isMembersDay ? 
+          <img onClick={() => setMembersDayModalOpen(true)} src={membersDayEnding} style={{ width: "100%", height: "100%" }} alt="" />
+          : <img onClick={() => navigate('/members-day/guide')} src={membersDayStarting} style={{ width: "100%", height: "100%" }} alt="" />
+        }
+        </div>
+      </div>
 
-        <div className="d-flex px-2">
-          <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1 montserrat">
+      <hr style={{margin: "10px 0 10px 0", opacity: "0.5"}} />
+      <div className="d-flex px-2" style={{alignContent: 'end', alignItems: 'end'}}>
+          <h2 style={{ fontSize: "20px", fontWeight: "600" }} className=" montserrat">
             {t("Popular Rewards")}
           </h2>
           <span
             onClick={() => navigate("/pointShop")}
-            className="cursor-pointer t-lgrey xs-t mt-2 montserrat"
+            className="cursor-pointer t-lgrey xs-t montserrat"
             style={{ marginLeft: "auto", fontSize: "10px" }}
           >
             {t("View All")}
           </span>
-        </div>
-        <div className="x-scrolling d-flex px-2 mt-2" style={{ paddingBottom: "100px" }}>
+      </div>
+        <div className="x-scrolling d-flex px-2 mt-1" style={{ paddingBottom: "100px" }}>
           {shopItems && shopItems.length
             ? shopItems.map((e, i) => {
                 return (
