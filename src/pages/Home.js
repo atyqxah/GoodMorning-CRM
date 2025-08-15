@@ -6,9 +6,9 @@ import coin from "../assets/icons/Group 21(1).png";
 import pointShopImg from "../assets/icons/Group 38249.png";
 import referImg from "../assets/icons/Group 38248.png";
 import badgesImg from "../assets/icons/Group 38247.png";
-import happyHourIcon from "../assets/happy-hour-icon-cover.svg";
 // import membersDayEnding from "../assets/MembersDay-Ending.svg";
 // import membersDayStarting from "../assets/MembersDay-Starting.svg";
+import happyHourIcon from "../assets/happy-hour-icon-cover.svg";
 // import huatLong from "../assets/Latest Huat Long Long_OL-01 1.png";
 import cart from "../assets/icons/Vector.png";
 import loyaltyImg from "../assets/Layer_1(4).png";
@@ -28,7 +28,7 @@ import prizeHolder from "../assets/prizeholder.png";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 import MembersDayModal from "../components/MembersDayModal";
-import { membersDayCountdown } from "../utils/membersDayCountdown";
+import { useMembersDayCountdown } from "../utils/hooks/useMembersDayCountdown";
 
 const Home = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -61,33 +61,11 @@ const Home = () => {
   const [userCart, setUserCart] = useState([]);
   const [gmgPartnerPopup, setGmgPartnerPopup] = useState(false);
   const [membersDayModalOpen, setMembersDayModalOpen] = useState(false);
-  const [isMembersDay, setIsMembersDay] = useState(false);
-  const [loyaltyCampaign, setLoyaltyCampaign] = useState();
   
-  const [realTimeCountdown, setRealTimeCountdown] = useState(new Date(membersDayCountdown({loyaltyCampaign})))
-  const diffDays = Math.floor(realTimeCountdown / (1000 * 60 * 60 * 24))
-  const diffHours = Math.floor(realTimeCountdown / (1000 * 60 * 60))
-  const diffMinutes = Math.floor(realTimeCountdown / (1000 * 60) % 60)
-  const diffSeconds = Math.floor(realTimeCountdown / 1000 % 60)
-
-  useEffect (() => {
-    const interval = setInterval(() => {
-      setRealTimeCountdown(new Date(membersDayCountdown({loyaltyCampaign, setIsMembersDay})))
-    }, 1000);
-    return () => clearInterval(interval);
-  },[loyaltyCampaign]);
+  const {realTimeCountdown, isMembersDay,  diffDays, upcomingHappyHour, diffHours, diffMinutes, diffSeconds} = useMembersDayCountdown()
 
   useEffect(() => {
-    const getLoyaltyCampaign = async () => {
-      const res = await axiosClient.get(`${process.env.REACT_APP_API_DOMAIN_URL}/campaigns/${process.env.REACT_APP_CAMPAIGN_ID}`).then(res => res.data)
-      setLoyaltyCampaign(res)
-    }
-
-    getLoyaltyCampaign()
-  }, [])
-
-  useEffect(() => {
-    // setMembersDayModalOpen(isMembersDay)
+    setMembersDayModalOpen(isMembersDay)
   }, [isMembersDay])
     
   // const handleChange = value => {
@@ -525,7 +503,7 @@ const Home = () => {
       <div className="px-2 mt-1" style={{display: 'flex', flexDirection: 'column', gap: '10px'}}>
         <div  style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
           <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1 montserrat">{t('Member\'s Day')}</h2>
-            {realTimeCountdown.getTime() <= 24 * 60 * 60 * 1000 ? 
+            {realTimeCountdown <= 24 * 60 * 60 * 1000 ? 
           <div style={{display: 'flex', alignItems: 'center'}}>
             <p style={{fontSize: '12px'}}>{isMembersDay ? t("Ends in:") : t("Starts in")}</p> 
             <div style={{color:'white', display: 'flex', marginLeft: '5px', gap: '1px'}}>
@@ -546,12 +524,12 @@ const Home = () => {
         <div>
           <div style={{backgroundImage: "linear-gradient(#FF8F01,#FF5100)", color: 'white', borderRadius: '10px', }}>
             <h2 className="members-day-banner-title">
-              2x Points on 18th Every Month!
+              2x Points on {upcomingHappyHour.map(date => date).join('th, ')}th Every Month!
             </h2>
-            <div style={{display: 'flex', justifyContent: 'space-between', gap: '10px', padding: '0 10px', alignItems: 'end'}}>
-              <img className="members-day-banner-image" src={happyHourIcon} />
-              <div style={{ marginBottom: '8px',width:'100%',display: 'flex', flexDirection: 'column', gap: '5px', alignItems: 'center'}}>
-                <p className="members-day-banner-description"><span style={{fontWeight: 'bold'}}>Double your points</span> when you submit a receipt for any GoodMorning product <span style={{fontWeight: 'bold'}}>purchased on the 18th!</span></p>
+            <div className="members-day-content-container" style={{display: 'flex', justifyContent: 'space-between', gap: '10px', padding: '0 10px'}}>
+              <img alt="happy-hour-icon" className="members-day-banner-image" src={happyHourIcon} />
+              <div style={{ marginBottom: '8px',width:'100%',display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center', justifySelf: 'end'}}>
+                <p className="members-day-banner-description"><span style={{fontWeight: 'bold'}}>Double your points</span> when you submit a receipt for any GoodMorning product <span style={{fontWeight: 'bold'}}>purchased on the {upcomingHappyHour.map(date => date).join('th, ')}!</span></p>
                 {isMembersDay ?
                 <button className="members-day-banner-button" onClick={() => navigate('/upload')}>Upload Receipt</button>
               : <button className="members-day-banner-button" onClick={() => navigate('/members-day/guide')}>Learn More</button>

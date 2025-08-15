@@ -382,11 +382,19 @@ background-color: #fff3ed;
   border-radius: 5px;  
 }
 
+ .members-day-content-container {
+    align-items: end;
+  }
+
 .members-day-modal-container {
   margin-bottom: 200px;
 }
 
 @media (max-width: 480px) {
+  .members-day-content-container {
+    align-items: start;
+  }
+
    .members-day-banner-title {
     font-size: 20px;
   }
@@ -401,7 +409,6 @@ background-color: #fff3ed;
   
   .members-day-banner-button {
     font-size: 16px;
-    width: fit-content;
   }
 
    .members-day-modal-container {
