@@ -1,5 +1,5 @@
 import { Form, Input, Button } from 'antd';
-import loginImg from '../assets/Group 1.png'
+import loginImg from '../assets/Group 1.png';
 import { useEffect, useState } from 'react';
 import { checkInputFormat } from '../utils/misc/validation';
 import axiosClient from '../utils/axiosClient';
@@ -82,6 +82,7 @@ const Login = () => {
           utmCampaign: searchParams.get('utm_campaign'),
           registeredByRetailerId
         };
+
         localStorage.setItem('user-token', res.data.token);
         navigate("/verify" + queryString, { state: data });
       }

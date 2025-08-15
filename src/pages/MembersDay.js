@@ -307,7 +307,9 @@ const MembersDay = () => {
       <h2 style={{ margin: "0 24px", color: "#fe5000" }}>
         {t("Enjoy this exclusive reward on the 18th of every month - don't miss it!")}
       </h2>
-      <button
+      {isMembersDay && (
+        
+        <button
         onClick={() => navigate("/upload")}
         style={{
           margin: "0 24px",
@@ -323,6 +325,7 @@ const MembersDay = () => {
       >
         {t("Submit now")}
       </button>
+        )}
       <BottomBar />
     </div>
     </>

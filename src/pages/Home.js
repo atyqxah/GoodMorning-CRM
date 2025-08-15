@@ -7,6 +7,8 @@ import pointShopImg from "../assets/icons/Group 38249.png";
 import referImg from "../assets/icons/Group 38248.png";
 import badgesImg from "../assets/icons/Group 38247.png";
 import happyHourIcon from "../assets/happy-hour-icon-cover.svg";
+// import membersDayEnding from "../assets/MembersDay-Ending.svg";
+// import membersDayStarting from "../assets/MembersDay-Starting.svg";
 // import huatLong from "../assets/Latest Huat Long Long_OL-01 1.png";
 import cart from "../assets/icons/Vector.png";
 import loyaltyImg from "../assets/Layer_1(4).png";
@@ -83,6 +85,10 @@ const Home = () => {
 
     getLoyaltyCampaign()
   }, [])
+
+  useEffect(() => {
+    // setMembersDayModalOpen(isMembersDay)
+  }, [isMembersDay])
     
   // const handleChange = value => {
   //   const monthApproved =
@@ -538,17 +544,17 @@ const Home = () => {
           </div>)}
         </div>
         <div>
-          <div style={{backgroundImage: "linear-gradient(#FF8F01,#FF5100)", color: 'white', borderRadius: '10px', paddingTop: '10px'}}>
-            <h2 style={{fontSize: '26px'}}>
+          <div style={{backgroundImage: "linear-gradient(#FF8F01,#FF5100)", color: 'white', borderRadius: '10px', }}>
+            <h2 className="members-day-banner-title">
               2x Points on 18th Every Month!
             </h2>
-            <div style={{display: 'flex', justifyContent: 'space-between', gap: '15px', padding: '0 10px', alignItems: 'end'}}>
-              <img src={happyHourIcon} style={{width: '100%'}}/>
-              <div style={{ margin: '10px 0',width:'100%',display: 'flex', flexDirection: 'column', gap: '10px'}}>
-                <p><span style={{fontWeight: 'bold'}}>Double your points</span> when you submit a receipt for any GoodMorning product <span style={{fontWeight: 'bold'}}>purchased on the 18th!</span></p>
+            <div style={{display: 'flex', justifyContent: 'space-between', gap: '10px', padding: '0 10px', alignItems: 'end'}}>
+              <img className="members-day-banner-image" src={happyHourIcon} />
+              <div style={{ marginBottom: '8px',width:'100%',display: 'flex', flexDirection: 'column', gap: '5px', alignItems: 'center'}}>
+                <p className="members-day-banner-description"><span style={{fontWeight: 'bold'}}>Double your points</span> when you submit a receipt for any GoodMorning product <span style={{fontWeight: 'bold'}}>purchased on the 18th!</span></p>
                 {isMembersDay ?
-                <button onClick={() => setMembersDayModalOpen(true)} style={{  cursor: 'pointer', background: 'white',border: 'none',padding: '10px 0', fontSize: '24px', fontWeight: 'bold', color: '#fe5000', borderRadius: '10px'}}>Upload Receipt</button>
-              : <button onClick={() => navigate('/members-day/guide')} style={{  cursor: 'pointer', background: 'white',border: 'none',padding: '10px 0', fontSize: '24px', fontWeight: 'bold', color: '#fe5000', borderRadius: '10px'}}>Learn More</button>
+                <button className="members-day-banner-button" onClick={() => navigate('/upload')}>Upload Receipt</button>
+              : <button className="members-day-banner-button" onClick={() => navigate('/members-day/guide')}>Learn More</button>
               }
               </div>
             </div>
