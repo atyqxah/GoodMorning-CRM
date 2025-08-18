@@ -10,6 +10,7 @@ import goodMorningIcon from "../assets/icons/good-morning-icon.svg";
 import BottomBar from "../components/BottomBar";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useMembersDayCountdown } from "../utils/hooks/useMembersDayCountdown";
+import getOrdinalSuffix from "../utils/ordinalSuffix";
 
 //TODO Do localization / translation
 const MembersDay = () => {
@@ -22,9 +23,7 @@ const MembersDay = () => {
     upcomingHappyHour,
     isMembersDay,
   } = useMembersDayCountdown();
-  const membersDayDate = `${upcomingHappyHour
-    .map((date) => date)
-    .join("th, ")}th`;
+  const membersDayDate = `${upcomingHappyHour.map(date => getOrdinalSuffix(date)).join(', ')}`
   const navigate = useNavigate();
   const { t } = useTranslation();
   const guideSteps = [
@@ -115,9 +114,7 @@ const MembersDay = () => {
               </div>
               <h2>
                 {t(
-                  `on ${upcomingHappyHour
-                    .map((date) => date)
-                    .join("th, ")}th Every Month!`
+                  `on ${membersDayDate} Every Month!`
                 )}
               </h2>
               {realTimeCountdown <= 24 * 60 * 60 * 1000 ? (
