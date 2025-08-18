@@ -5,7 +5,7 @@ const axiosClient = axios.create({
   baseURL: process.env.REACT_APP_API_DOMAIN_URL,
   headers: {
     'x-company-id': process.env.REACT_APP_COMPANY_ID,
-    'x-version': "~4"
+    // 'x-version': "~4"
   },
   
 });
