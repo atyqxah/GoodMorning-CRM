@@ -7,10 +7,11 @@ const axiosClient = axios.create({
     'x-company-id': process.env.REACT_APP_COMPANY_ID,
     'x-version': "~4"
   },
+  
 });
 
 axiosClient.interceptors.request.use(
-  (config) => {
+  async (config) => {
     if (process.env.REACT_APP_COMPANY_ID) {
       config.headers['company-id'] = process.env.REACT_APP_COMPANY_ID;
 
@@ -38,17 +39,22 @@ axiosClient.interceptors.request.use(
     console.log('error', error);
     return Promise.reject(error);
   }
-);
+)
 
 axiosClient.interceptors.response.use(async (response) => {
-      let token = localStorage.getItem('user-token');
-	if (response.data && response.data.encrypted) {
-		const res = await decryptData(response.data, token || '');
-
-		return { ...response, data: res };
-	}
-
-	return response;
+  try {
+    let token = localStorage.getItem('user-token');
+    if (response.data && response.data.encrypted) {
+      const res = await decryptData(response.data, token || '');
+      
+      return { ...response, data: res };
+    }    
+    return response;
+  } catch (error) {
+    return Promise.reject(error); 
+  }
 });
+
+
 
 export default axiosClient;

@@ -360,18 +360,81 @@ background-color: #fff3ed;
   background-color: #fe5000;  
 }
 
+.members-day-banner-title {
+  font-size: 26px;
+  margin: 0 10px 5px;
+  padding-top: 5px;
+}
+
+  .members-day-banner-image {
+    width: 100%
+  }
+
+.members-day-banner-button {
+  width: 100%;
+  cursor: pointer;
+  background: white;
+  border: none;
+  padding: 8px 10px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #fe5000;
+  border-radius: 5px;  
+}
+
+ .members-day-content-container {
+    align-items: end;
+  }
+
 .members-day-modal-container {
   margin-bottom: 200px;
 }
 
 @media (max-width: 480px) {
-  .members-day-modal-container {
+  .members-day-content-container {
+    align-items: start;
+  }
+
+   .members-day-banner-title {
+    font-size: 20px;
+  }
+
+  .members-day-banner-image {
+    width: 150px;
+  }
+
+  .members-day-banner-description {
+  font-size: 12px;
+  }
+  
+  .members-day-banner-button {
+    font-size: 16px;
+  }
+
+   .members-day-modal-container {
     scale: 0.9;
   }
 }
-@media (max-width: 320px) {
+
+@media (max-width: 360px) {
+   .members-day-banner-title {
+    font-size: 16px;
+  }
+
+   .members-day-banner-description {
+  font-size: 10px;
+  }
+
   .members-day-modal-container {
     scale: 0.8;
+  }
+
+  .members-day-banner-button {
+    padding: 5px 8px;
+  }
+
+    .members-day-banner-image {
+    width: 110px;
   }
 }
 
