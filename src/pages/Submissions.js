@@ -319,7 +319,7 @@ const Submissions = () => {
               filteredPointHistory.map(transaction => (
                 <div key={transaction.id} className="mt-2 sales-container px-3">
                   <div style={{marginTop: '10px', paddingTop: `${transaction.description.includes("Happy Hour") ? '10px' : '0px'}`, boxShadow: '0px 0px 4px rgba(0, 0, 0, 0.25)'}}>                 
-                  {transaction.description.includes("Happy Hour") && <div style={{width: 'fit-content',background: '#fe5000', fontWeight: 'bold' , padding: '4px 24px' , borderEndEndRadius: '15px', borderTopRightRadius: '15px'}}><p style={{color: 'white'}}>Member's Day {transaction.description.split(" ")[4]} Points</p></div>}
+                  {transaction.description.includes("Happy Hour") && <div style={{width: 'fit-content',background: '#fe5000', fontWeight: 'bold' , padding: '4px 24px' , borderEndEndRadius: '15px', borderTopRightRadius: '15px'}}><p style={{color: 'white'}}>Member's Day {transaction.description.match(/\d+\.?\d*/)[0]}x Points</p></div>}
                   <div className="box-style-3 d-flex" style={{position: 'relative'}}>
                     <div className="receipt-info p-3">
                       
