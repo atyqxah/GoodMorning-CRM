@@ -29,6 +29,7 @@ import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 import MembersDayModal from "../components/MembersDayModal";
 import { useMembersDayCountdown } from "../utils/hooks/useMembersDayCountdown";
+import getOrdinalSuffix from "../utils/ordinalSuffix";
 
 const Home = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -63,6 +64,9 @@ const Home = () => {
   const [membersDayModalOpen, setMembersDayModalOpen] = useState(false);
   
   const {realTimeCountdown, isMembersDay,  diffDays, upcomingHappyHour, diffHours, diffMinutes, diffSeconds} = useMembersDayCountdown()
+
+ 
+
 
   useEffect(() => {
     setMembersDayModalOpen(isMembersDay)
@@ -499,7 +503,6 @@ const Home = () => {
             </p>
           </div> */}
         </div>
-        {/* //TODO Members day countdown */}
       <div className="px-2 mt-1" style={{display: 'flex', flexDirection: 'column', gap: '10px'}}>
         <div  style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
           <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1 montserrat">{t('Member\'s Day')}</h2>
@@ -524,12 +527,12 @@ const Home = () => {
         <div>
           <div style={{backgroundImage: "linear-gradient(#FF8F01,#FF5100)", color: 'white', borderRadius: '10px', }}>
             <h2 className="members-day-banner-title">
-              2x Points on {upcomingHappyHour.map(date => date).join('th, ')}th Every Month!
+              2x Points on {upcomingHappyHour.map(date => getOrdinalSuffix(date)).join(', ')} Every Month!
             </h2>
             <div className="members-day-content-container" style={{display: 'flex', justifyContent: 'space-between', gap: '10px', padding: '0 10px'}}>
               <img alt="happy-hour-icon" className="members-day-banner-image" src={happyHourIcon} />
               <div style={{ marginBottom: '8px',width:'100%',display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center', justifySelf: 'end'}}>
-                <p className="members-day-banner-description"><span style={{fontWeight: 'bold'}}>Double your points</span> when you submit a receipt for any GoodMorning product <span style={{fontWeight: 'bold'}}>purchased on the {upcomingHappyHour.map(date => date).join('th, ')}!</span></p>
+                <p className="members-day-banner-description"><span style={{fontWeight: 'bold'}}>Double your points</span> when you submit a receipt for any GoodMorning product <span style={{fontWeight: 'bold'}}>purchased on the {upcomingHappyHour.map(date => getOrdinalSuffix(date)).join(', ')}!</span></p>
                 {isMembersDay ?
                 <button className="members-day-banner-button" onClick={() => navigate('/upload')}>Upload Receipt</button>
               : <button className="members-day-banner-button" onClick={() => navigate('/members-day/guide')}>Learn More</button>
