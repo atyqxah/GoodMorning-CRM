@@ -37,7 +37,8 @@ const Submissions = () => {
       setSelectedReceiptDetails({
         id: selectedReceipt.getSubmissionInfo.id,
         status: getStatusText(selectedReceipt.getSubmissionInfo.status),
-        receiptImageSrc: selectedReceipt.imageUrl
+        receiptImageSrc: selectedReceipt.imageUrl,
+        reason : selectedReceipt?.getSubmissionInfo?.reason || ""
       });
     }
   }
@@ -270,7 +271,7 @@ const Submissions = () => {
 
   return (
     <div id="submissions-page" style={{ paddingBottom: "100px"}} ref={ref}>
-      <ReceiptDetailsModal prevReceiptImageSrc={selectedReceiptDetails?.receiptImageSrc} status={selectedReceiptDetails?.status} isOpen={openReceiptDetails} setIsOpen={setOpenReceiptDetails} containerRef={ref} prevCampaignEntryId={selectedReceiptDetails?.id}/>
+      <ReceiptDetailsModal prevReceiptImageSrc={selectedReceiptDetails?.receiptImageSrc} status={selectedReceiptDetails?.status} isOpen={openReceiptDetails} setIsOpen={setOpenReceiptDetails} containerRef={ref} prevCampaignEntryId={selectedReceiptDetails?.id} reason={selectedReceiptDetails?.reason}/>
       <div id="help-page" className="pos-rel">
         <div className="px-3 d-flex justify-content-between mt-5" style={{ alignItems: "center" }}>
           <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
@@ -318,7 +319,7 @@ const Submissions = () => {
                           RM {parseFloat(receipt.getSubmissionInfo.receipts[0].amount).toFixed(2)}
                         </div>
                         <button
-                          onClick={() => getStatusText(receipt.getSubmissionInfo.status) === "Rejected" && handleOnOpenReceiptDetails(receipt.getSubmissionInfo.id)} //!
+                          onClick={() => getStatusText(receipt.getSubmissionInfo.status) === "Rejected" && handleOnOpenReceiptDetails(receipt.getSubmissionInfo.id)}
                           style={{ fontSize: "24px", width: "100%", border: 'none', cursor: `${getStatusText(receipt.getSubmissionInfo.status) === "Rejected" ? 'pointer' : 'default'} ` }}
                           className={`montserrat attendance-status-${getStatusColor(receipt.getSubmissionInfo.status)}`}
                         >

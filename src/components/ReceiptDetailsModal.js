@@ -9,9 +9,10 @@ const ReceiptDetailsModal = ({
   status,
   prevReceiptImageSrc,
   prevCampaignEntryId,
+  reason
 }) => {
   const [height, setHeight] = useState(0);
-  const campaignId = process.env.REACT_APP_CAMPAIGN_ID;
+  const campaignId = process.env.REACT_APP_CAMPAIGN_ID; 
   const [isLoading, setIsLoading] = useState(false);
 
     useEffect(() => {
@@ -158,7 +159,7 @@ const ReceiptDetailsModal = ({
             <br />
             <span style={{ fontWeight: "bold", color: "#300f00" }}>
               {" "}
-              Image is not clear
+              {reason || "No reason provided"}
             </span>
           </div>
           <p>Kindly upload your receipt again.</p>
