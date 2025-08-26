@@ -52,8 +52,18 @@ axiosClient.interceptors.response.use(async (response) => {
     return response;
   } catch (error) {
     return Promise.reject(error); 
+  } 
+}, (error) => {
+  console.log('error', error);
+
+  if(error?.response.data.message === 'Token Expired' && error?.response.data.statusCode === 403)  {
+    localStorage.clear()
+    window.location.reload();
   }
-});
+  
+
+  return Promise.reject(error);
+})
 
 
 
