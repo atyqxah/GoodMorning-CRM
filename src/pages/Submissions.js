@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import axiosClient from "../utils/axiosClient";
 import { useDispatch, useSelector } from "react-redux";
 import { saveReceipts, saveUser } from "../redux/slices/userSlice";
@@ -9,6 +9,7 @@ import { message, Tabs, Select } from "antd";
 import BottomBar from "../components/BottomBar";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
+import ReceiptDetailsModal from "../components/ReceiptDetailsModal";
 
 const { TabPane } = Tabs;
 
@@ -25,6 +26,22 @@ const Submissions = () => {
   const doublePointsCampaignId = "d79ffd4f-cde4-427d-b454-9a8426c2eab9";
   const localtoken = localStorage.getItem("user-token");
   const [userCart, setUserCart] = useState([]);
+  const [openReceiptDetails, setOpenReceiptDetails] = useState(null);
+  const [selectedReceiptDetails, setSelectedReceiptDetails] = useState(null);
+  const ref = useRef(null);
+
+  const handleOnOpenReceiptDetails = receiptId => {
+    setOpenReceiptDetails(true);
+    const selectedReceipt = receipts.find(receipt => receipt.getSubmissionInfo.id === receiptId);
+    if (selectedReceipt) {
+      setSelectedReceiptDetails({
+        id: selectedReceipt.getSubmissionInfo.id,
+        status: getStatusText(selectedReceipt.getSubmissionInfo.status),
+        receiptImageSrc: selectedReceipt.imageUrl,
+        reason : selectedReceipt?.getSubmissionInfo?.reason || ""
+      });
+    }
+  }
 
   useEffect(() => {
     if (!localtoken) navigate("/landing");
@@ -253,7 +270,8 @@ const Submissions = () => {
   }, []);
 
   return (
-    <div id="submissions-page" style={{ paddingBottom: "100px" }}>
+    <div id="submissions-page" style={{ paddingBottom: "100px"}} ref={ref}>
+      <ReceiptDetailsModal prevReceiptImageSrc={selectedReceiptDetails?.receiptImageSrc} status={selectedReceiptDetails?.status} isOpen={openReceiptDetails} setIsOpen={setOpenReceiptDetails} containerRef={ref} prevCampaignEntryId={selectedReceiptDetails?.id} reason={selectedReceiptDetails?.reason}/>
       <div id="help-page" className="pos-rel">
         <div className="px-3 d-flex justify-content-between mt-5" style={{ alignItems: "center" }}>
           <img src={backArrow} onClick={() => navigate(-1)} className="fit-contain" alt="" />
@@ -300,12 +318,13 @@ const Submissions = () => {
                         <div className="amount montserrat" style={{ fontSize: "32px" }}>
                           RM {parseFloat(receipt.getSubmissionInfo.receipts[0].amount).toFixed(2)}
                         </div>
-                        <div
-                          style={{ fontSize: "24px" }}
+                        <button
+                          onClick={() => getStatusText(receipt.getSubmissionInfo.status) === "Rejected" && handleOnOpenReceiptDetails(receipt.getSubmissionInfo.id)}
+                          style={{ fontSize: "24px", width: "100%", border: 'none', cursor: `${getStatusText(receipt.getSubmissionInfo.status) === "Rejected" ? 'pointer' : 'default'} ` }}
                           className={`montserrat attendance-status-${getStatusColor(receipt.getSubmissionInfo.status)}`}
                         >
                           {getStatusText(receipt.getSubmissionInfo.status)}
-                        </div>
+                        </button>
                       </div>
                     </div>
                   ))
