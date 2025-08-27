@@ -58,7 +58,7 @@ export const useMembersDayCountdown = () => {
       //* Active
       for (const happyHour of sortedHappyHours) {
         const starting = new Date(happyHour.startAt + "T00:00:00");
-        const ending = new Date(happyHour.endAt + "T00:00:00");
+        const ending = new Date(happyHour.endAt + "T23:59:59");
 
         if (now.getTime() < starting.getTime()) {
           setIsMembersDay(false);
