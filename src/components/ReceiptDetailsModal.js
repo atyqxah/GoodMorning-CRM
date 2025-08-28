@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axiosClient from "../utils/axiosClient";
 import { } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const ReceiptDetailsModal = ({
   isOpen,
@@ -14,6 +15,7 @@ const ReceiptDetailsModal = ({
   const [height, setHeight] = useState(0);
   const campaignId = process.env.REACT_APP_CAMPAIGN_ID; 
   const [isLoading, setIsLoading] = useState(false);
+  const { t } = useTranslation();
 
     useEffect(() => {
     if (containerRef?.current)
@@ -155,14 +157,14 @@ const ReceiptDetailsModal = ({
             {status}
           </p>
           <div>
-            <span>Your submission has been rejected:</span>
+            <span>{t("Your submission has been rejected:")}</span>
             <br />
             <span style={{ fontWeight: "bold", color: "#300f00" }}>
               {" "}
               {reason || "No reason provided"}
             </span>
           </div>
-          <p>Kindly upload your receipt again.</p>
+          <p>{t("Kindly upload your receipt again.")}</p>
           <div
             style={{
               display: "flex",
@@ -187,7 +189,7 @@ const ReceiptDetailsModal = ({
                   display: "inline-block", // Makes label behave like button
                 }}
               >
-                {isLoading ? "Uploading..." : "Upload Again"}
+                {isLoading ? t("Uploading...") : t("Upload Again")}
               </label>
               <input
                 disabled={isLoading}
@@ -213,7 +215,7 @@ const ReceiptDetailsModal = ({
               }}
               onClick={() => setIsOpen(false)}
             >
-              Later
+              {t("Later")}
             </button>
           </div>
         </div>

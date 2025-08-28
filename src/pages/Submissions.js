@@ -319,8 +319,8 @@ const Submissions = () => {
                           RM {parseFloat(receipt.getSubmissionInfo.receipts[0].amount).toFixed(2)}
                         </div>
                         <button
-                          onClick={() => getStatusText(receipt.getSubmissionInfo.status) === "Rejected" && handleOnOpenReceiptDetails(receipt.getSubmissionInfo.id)}
-                          style={{ fontSize: "24px", width: "100%", border: 'none', cursor: `${getStatusText(receipt.getSubmissionInfo.status) === "Rejected" ? 'pointer' : 'default'} ` }}
+                          onClick={() => getStatusText(receipt.getSubmissionInfo.status) === `${t('Rejected')}` && handleOnOpenReceiptDetails(receipt.getSubmissionInfo.id)}
+                          style={{ fontSize: "24px", width: "100%", border: 'none', cursor: `${getStatusText(receipt.getSubmissionInfo.status) === `${t('Rejected')}` ? 'pointer' : 'default'} ` }}
                           className={`montserrat attendance-status-${getStatusColor(receipt.getSubmissionInfo.status)}`}
                         >
                           {getStatusText(receipt.getSubmissionInfo.status)}
@@ -374,7 +374,6 @@ const Submissions = () => {
       </div>
       <BottomBar page={"history"} />
     </div>
-
   );
 };
 
