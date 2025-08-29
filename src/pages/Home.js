@@ -520,7 +520,7 @@ const Home = () => {
             : 
           (<div style={{display: 'flex', alignItems: 'center'}}>
                 <p style={{fontSize: '12px'}}>{isMembersDay ? t("Ends in:") : t("Starts in")}</p>
-                <div className="countdown-container" style={{margin: "0 5px 0 5px"}}>{diffDays}</div>
+                <div className="countdown-container" style={{margin: "0 5px 0 5px"}}>{(String(diffDays) !== 'NaN' ? String(diffDays) : 0)}</div>
                 <p style={{fontSize: '12px'}}>{t("Days")}</p>
           </div>)}
         </div>
