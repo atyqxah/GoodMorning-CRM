@@ -236,6 +236,12 @@ i18n
           'Enter your mobile number': 'Enter your mobile number',
           'Copy': 'Copy',
           'above': 'above',
+          'Rejected': 'Rejected',
+          'Your submission has been rejected:': 'Your submission has been rejected',
+          'Kindly upload your receipt again.': 'Kindly upload your receipt again',
+          'Upload Again': 'Upload Again',
+          'Uploading...': 'Uploading...',
+          'Later': 'Later',
         }
       },
       bm: {
@@ -487,6 +493,12 @@ i18n
           'above': 'ke atas',
           "Member\'s Day 2x Points" : 'Hari Ahli 2x Mata',
           "Happy Hour: Bonus for x3.5 multiplier": "Waktu Gembira: Bonus untuk x3.5 perkali",
+          'Rejected': 'Ditolak',
+          'Your submission has been rejected:': 'Penyerahan anda telah ditolak:',
+          'Kindly upload your receipt again.': 'Sila muat naik resit anda sekali lagi.',
+          'Upload Again': 'Muat Naik Semula',
+          'Uploading...': 'Memuat Naik...',
+          'Later': 'Kemudian',
         }
       },
       cn: {
@@ -738,6 +750,12 @@ i18n
           "Days": "天",
           "Member\'s Day 2x Points" : '会员日 2x 积分',
           "Happy Hour: Bonus for x3.5 multiplier": "快餐时间：x3.5倍奖励",
+          'Rejected': '已拒绝',
+          'Your submission has been rejected:': '您的提交已被拒绝：',
+          'Kindly upload your receipt again.': '请重新上传您的收据。',
+          'Upload Again': '重新上传',
+          'Uploading...': '上传中...',
+          'Later': '稍后',
         }
       }
     },
