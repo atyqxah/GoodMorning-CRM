@@ -30,6 +30,7 @@ import { useTranslation } from "react-i18next";
 import MembersDayModal from "../components/MembersDayModal";
 import { useMembersDayCountdown } from "../utils/hooks/useMembersDayCountdown";
 import getOrdinalSuffix from "../utils/ordinalSuffix";
+import { convertLinksInText } from "../utils/convertLinksInText";
 
 const Home = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -580,12 +581,16 @@ const Home = () => {
                       <p className="align-left font-weight-bold small-t montserrat " style={{ fontSize: "12px" }}>
                         {e.name}
                       </p>
-                      <p
-                        className="align-left font-weight-boldish t-grey mb-1"
-                        style={{ marginTop: "5px", fontSize: "10px", textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}
-                      >
-                        {e.descriptionTnc}
-                      </p>
+                      {
+                        convertLinksInText(e.descriptionTnc).split('\n').filter(line => line.trim() !== '').map((line,index) => (
+                          <p
+                          key={index}
+                          className="align-left font-weight-boldish t-grey mb-1"
+                          style={{ marginTop: "5px", fontSize: "10px", textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}
+                          dangerouslySetInnerHTML={{ __html: line }}/>
+                          )
+                        )
+                      }
                       <div className="d-flex justify-content-between">
                         <span className="align-left xs-t montserrat" style={{ fontSize: "10px" }}>
                           {e.priceValue} {t("pts")}
