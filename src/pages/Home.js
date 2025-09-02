@@ -563,7 +563,6 @@ const Home = () => {
         <div className="x-scrolling d-flex px-2 mt-1" style={{ paddingBottom: "100px" }}>
           {shopItems && shopItems.length
             ? shopItems.map((e, i) => {
-              console.log(e)
                 return (
                   <div key={i} className="mr-1 mt-1">
                     <div className="reward">
