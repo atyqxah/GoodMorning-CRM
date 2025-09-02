@@ -563,6 +563,7 @@ const Home = () => {
         <div className="x-scrolling d-flex px-2 mt-1" style={{ paddingBottom: "100px" }}>
           {shopItems && shopItems.length
             ? shopItems.map((e, i) => {
+              console.log(e)
                 return (
                   <div key={i} className="mr-1 mt-1">
                     <div className="reward">
@@ -577,14 +578,14 @@ const Home = () => {
                           alt=""
                         />
                       </div>
-                      <p className="align-left font-weight-bold small-t montserrat" style={{ fontSize: "12px" }}>
+                      <p className="align-left font-weight-bold small-t montserrat " style={{ fontSize: "12px" }}>
                         {e.name}
                       </p>
                       <p
                         className="align-left font-weight-boldish t-grey mb-1"
-                        style={{ marginTop: "5px", fontSize: "10px" }}
+                        style={{ marginTop: "5px", fontSize: "10px", textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}
                       >
-                        {e.reward.description}
+                        {e.descriptionTnc}
                       </p>
                       <div className="d-flex justify-content-between">
                         <span className="align-left xs-t montserrat" style={{ fontSize: "10px" }}>
