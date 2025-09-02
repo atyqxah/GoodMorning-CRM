@@ -1,5 +1,5 @@
 import { Button, Modal, message, Tabs } from "antd";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import BottomBar from "../components/BottomBar";
 import backArrow from "../assets/icons/Combined Shape(1).png";
@@ -7,7 +7,7 @@ import axiosClient from "../utils/axiosClient";
 import pickupAvailable from "../assets/Screenshot 2024-01-27 232447.png";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
+import { convertLinksInText } from "../utils/convertLinksInText";
 
 const RewardInfo = () => {
   const { t } = useTranslation();
@@ -20,6 +20,8 @@ const RewardInfo = () => {
     location.state.reward.category[0] === "Product" || location.state.reward.category[0] === "Refill Pack";
   const localtoken = localStorage.getItem("user-token");
   const [activeKey, setActiveKey] = useState("2");
+
+  const instructionsLines = (convertLinksInText(location.state.descriptionTnc).split('\n').filter(line => line.trim() !== ''));
   const tabItems = [
     {
       key: "1",
@@ -187,11 +189,12 @@ const RewardInfo = () => {
             </div>
             {product ? (
               <div className="mt-1">
-                <p className="align-left t-grey montserrat-14">
-                  Plant-Based Complete Nutrition Beverage, 18 Multi-grains, 28 Vitamins and Minerals, Protein + CaHMB,
+                {instructionsLines.map((line, index) => (
+                  <p className="align-left t-grey montserrat-14" dangerouslySetInnerHTML={{ __html: line }} key={index}/>
+                  /* Plant-Based Complete Nutrition Beverage, 18 Multi-grains, 28 Vitamins and Minerals, Protein + CaHMB,
                   High Dietary Fibre, Omega 3 & 6, Lutein, Prebiotics FOS, Low GI, Gluten Free, Lactose Free,
-                  Cholesterol Free, No 1 Multi-Grain Beverage Brand in Malaysia
-                </p>
+                  Cholesterol Free, No 1 Multi-Grain Beverage Brand in Malaysia */
+                  ))}
               </div>
             ) : null}
           </div>
