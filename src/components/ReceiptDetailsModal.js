@@ -161,7 +161,7 @@ const ReceiptDetailsModal = ({
             <br />
             <span style={{ fontWeight: "bold", color: "#300f00" }}>
               {" "}
-              {reason || "No reason provided"}
+              {t(reason)}
             </span>
           </div>
           <p>{t("Kindly upload your receipt again.")}</p>
