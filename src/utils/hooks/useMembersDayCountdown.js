@@ -32,9 +32,7 @@ export const useMembersDayCountdown = () => {
       }
     };
 
-    if (!loyaltyCampaign) {
-      getLoyaltyCampaign();
-    }
+    if (!loyaltyCampaign) getLoyaltyCampaign();
   }, [loyaltyCampaign]);
 
   //* Calculate countdown based on campaign data
@@ -67,7 +65,9 @@ export const useMembersDayCountdown = () => {
           setRealTimeCountdown(newCountdown);
           foundActiveOrNext = true;
           break;
-        } else if (now.getTime() <= ending.getTime()) {
+        } 
+        
+        if (now.getTime() <= ending.getTime()) {
           setActiveHappyHour(happyHour);
           setIsMembersDay(true);
           const newCountdown = differenceInMilliseconds(ending, now);
@@ -83,12 +83,12 @@ export const useMembersDayCountdown = () => {
         // const starting = new Date(happyHour.startAt + "T00:00:00");
 
         // if (now.getTime() < starting.getTime()) {
-          setUpcomingHappyHour((prev) => {
-            const date = new Date(happyHour.startAt).getDate();
-            if (prev.includes(date)) return prev;
-            
-            return [...prev, date].sort((a, b) => a - b);
-          });
+        setUpcomingHappyHour((prev) => {
+          const date = new Date(happyHour.startAt).getDate();
+          if (prev.includes(date)) return prev;
+
+          return [...prev, date].sort((a, b) => a - b);
+        });
         // }
       }
 
@@ -118,49 +118,6 @@ export const useMembersDayCountdown = () => {
     return () => clearInterval(interval);
   }, [countdown]);
 
-  // // Recalculate when countdown reaches zero
-  // useEffect(() => {
-  //   if (realTimeCountdown <= 0 && countdown > 0) {
-  //     const now = new Date();
-  //     const happyHours = loyaltyCampaign?.config?.happyHour;
-
-  //     if (happyHours && happyHours.length > 0) {
-  //       const sortedHappyHours = [...happyHours].sort((a, b) => {
-  //         return new Date(a.startAt).getTime() - new Date(b.startAt).getTime();
-  //       });
-
-  //       let foundNext = false;
-
-  //       for (const happyHour of sortedHappyHours) {
-  //         const starting = new Date(happyHour.startAt + "T00:00:00");
-  //         const ending = new Date(happyHour.endAt + "T23:59:59");
-
-  //         if (now.getTime() < starting.getTime()) {
-  //           setIsMembersDay(false);
-  //           const newCountdown = differenceInMilliseconds(starting, now);
-  //           setCountdown(newCountdown);
-  //           setRealTimeCountdown(newCountdown);
-  //           foundNext = true;
-  //           break;
-  //         } else if (now.getTime() <= ending.getTime()) {
-  //           setIsMembersDay(true);
-  //           const newCountdown = differenceInMilliseconds(ending, now);
-  //           setCountdown(newCountdown);
-  //           setRealTimeCountdown(newCountdown);
-  //           foundNext = true;
-  //           break;
-  //         }
-  //       }
-
-  //       if (!foundNext) {
-  //         setIsMembersDay(false);
-  //         setCountdown(0);
-  //         setRealTimeCountdown(0);
-  //       }
-  //     }
-  //   }
-  // }, [realTimeCountdown, countdown, loyaltyCampaign, setIsMembersDay]);
-
   return {
     diffDays,
     diffHours,
@@ -169,6 +126,6 @@ export const useMembersDayCountdown = () => {
     activeHappyHour,
     upcomingHappyHour,
     realTimeCountdown,
-    isMembersDay
+    isMembersDay,
   };
 };
