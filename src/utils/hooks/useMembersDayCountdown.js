@@ -32,7 +32,6 @@ export const useMembersDayCountdown = () => {
       const month = targetMonth % 12;
 
       const recurringDate = new Date(year, month, happyHour.recurringDay, 0, 0, 0);
-      console.log(recurringDate)
 
       if (recurringDate.getDate() === happyHour.recurringDay) {
         const startDate = new Date(happyHour.startAt + "T00:00:00");
@@ -50,7 +49,7 @@ export const useMembersDayCountdown = () => {
         }
       }
     }
-    
+        
     return dates;
   };
 
@@ -134,14 +133,15 @@ export const useMembersDayCountdown = () => {
       //* Set upcoming happy hour dates
       const upcomingDates = [];
       for (const happyHour of sortedHappyHours) {
-        const starting = new Date(happyHour.date + "T00:00:00");
-        
-        if (now.getTime() < starting.getTime()) {
+        const ending = new Date(happyHour.date + "T23:59:59");
+
+        if (now.getTime() <= ending.getTime()) {
           const date = new Date(happyHour.date).getDate();
           if (!upcomingDates.includes(date)) {
             upcomingDates.push(date);
           }
         }
+
       }
       
       setUpcomingHappyHour(upcomingDates.sort((a, b) => a - b));
