@@ -87,11 +87,6 @@ export const useMembersDayCountdown = () => {
         if (happyHour.cycleType === "RECURRING_DAY" && happyHour.recurringDay) {
           const recurringDates = generateRecurringDates(happyHour);
           allHappyHourDates.push(...recurringDates);
-        } else {
-          allHappyHourDates.push({
-            ...happyHour,
-            date: happyHour.startAt
-          });
         }
       }
 
