@@ -66,9 +66,6 @@ const Home = () => {
   
   const {realTimeCountdown, isMembersDay,  diffDays, upcomingHappyHour, diffHours, diffMinutes, diffSeconds} = useMembersDayCountdown()
 
- 
-
-
   useEffect(() => {
     setMembersDayModalOpen(isMembersDay)
   }, [isMembersDay])
@@ -504,49 +501,51 @@ const Home = () => {
             </p>
           </div> */}
         </div>
-      <div className="px-2 mt-1" style={{display: 'flex', flexDirection: 'column', gap: '10px'}}>
-        <div  style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
-          <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1 montserrat">{t('Member\'s Day')}</h2>
-            {realTimeCountdown <= 24 * 60 * 60 * 1000 ? 
-          <div style={{display: 'flex', alignItems: 'center'}}>
-            <p style={{fontSize: '12px'}}>{isMembersDay ? t("Ends in:") : t("Starts in")}</p> 
-            <div style={{color:'white', display: 'flex', marginLeft: '5px', gap: '1px'}}>
-              <div className="countdown-container">{diffHours}</div>
-              <span style={{color: 'black'}}>:</span>
-              <div className="countdown-container">{diffMinutes}</div>
-              <span style={{color: 'black'}}>:</span>
-              <div className="countdown-container">{diffSeconds}</div>
-            </div>
-          </div>
-            : 
-          (<div style={{display: 'flex', alignItems: 'center'}}>
-                <p style={{fontSize: '12px'}}>{isMembersDay ? t("Ends in:") : t("Starts in")}</p>
-                <div className="countdown-container" style={{margin: "0 5px 0 5px"}}>{(String(diffDays) !== 'NaN' ? String(diffDays) : 0)}</div>
-                <p style={{fontSize: '12px'}}>{t("Days")}</p>
-          </div>)}
-        </div>
-        <div>
-          <div style={{backgroundImage: "linear-gradient(#FF8F01,#FF5100)", color: 'white', borderRadius: '10px', }}>
-            <h2 className="members-day-banner-title">
-              2x Points on {upcomingHappyHour.map(date => getOrdinalSuffix(date)).join(', ')} Every Month!
-            </h2>
-            <div className="members-day-content-container" style={{display: 'flex', justifyContent: 'space-between', gap: '10px', padding: '0 10px'}}>
-              <img alt="happy-hour-icon" className="members-day-banner-image" src={happyHourIcon} />
-              <div style={{ marginBottom: '8px',width:'100%',display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center', justifySelf: 'end'}}>
-                <p className="members-day-banner-description"><span style={{fontWeight: 'bold'}}>Double your points</span> when you submit a receipt for any GoodMorning product <span style={{fontWeight: 'bold'}}>purchased on the {upcomingHappyHour.map(date => getOrdinalSuffix(date)).join(', ')}!</span></p>
-                {isMembersDay ?
-                <button className="members-day-banner-button" onClick={() => navigate('/upload')}>Upload Receipt</button>
-              : <button className="members-day-banner-button" onClick={() => navigate('/members-day/guide')}>Learn More</button>
-              }
+        {upcomingHappyHour.length > 0 && (
+          <div className="px-2 mt-1" style={{display: 'flex', flexDirection: 'column', gap: '10px'}}>
+            <div  style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
+              <h2 style={{ fontSize: "20px", fontWeight: "600" }} className="mt-1 montserrat">{t('Member\'s Day')}</h2>
+                {realTimeCountdown <= 24 * 60 * 60 * 1000 ? 
+              <div style={{display: 'flex', alignItems: 'center'}}>
+                <p style={{fontSize: '12px'}}>{isMembersDay ? t("Ends in:") : t("Starts in")}</p> 
+                <div style={{color:'white', display: 'flex', marginLeft: '5px', gap: '1px'}}>
+                  <div className="countdown-container">{diffHours}</div>
+                  <span style={{color: 'black'}}>:</span>
+                  <div className="countdown-container">{diffMinutes}</div>
+                  <span style={{color: 'black'}}>:</span>
+                  <div className="countdown-container">{diffSeconds}</div>
+                </div>
               </div>
+                : 
+                (<div style={{display: 'flex', alignItems: 'center'}}>
+                    <p style={{fontSize: '12px'}}>{isMembersDay ? t("Ends in:") : t("Starts in")}</p>
+                    <div className="countdown-container" style={{margin: "0 5px 0 5px"}}>{(String(diffDays) !== 'NaN' ? String(diffDays) : 0)}</div>
+                    <p style={{fontSize: '12px'}}>{t("Days")}</p>
+              </div>)}
+            </div>
+            <div>
+              <div style={{backgroundImage: "linear-gradient(#FF8F01,#FF5100)", color: 'white', borderRadius: '10px', }}>
+                <h2 className="members-day-banner-title">
+                  2x Points on {upcomingHappyHour.map(date => getOrdinalSuffix(date)).join(', ')} Every Month!
+                </h2>
+                <div className="members-day-content-container" style={{display: 'flex', justifyContent: 'space-between', gap: '10px', padding: '0 10px'}}>
+                  <img alt="happy-hour-icon" className="members-day-banner-image" src={happyHourIcon} />
+                  <div style={{ marginBottom: '8px',width:'100%',display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center', justifySelf: 'end'}}>
+                    <p className="members-day-banner-description"><span style={{fontWeight: 'bold'}}>Double your points</span> when you submit a receipt for any GoodMorning product <span style={{fontWeight: 'bold'}}>purchased on the {upcomingHappyHour.map(date => getOrdinalSuffix(date)).join(', ')}!</span></p>
+                    {isMembersDay ?
+                    <button className="members-day-banner-button" onClick={() => navigate('/upload')}>Upload Receipt</button>
+                    : <button className="members-day-banner-button" onClick={() => navigate('/members-day/guide')}>Learn More</button>
+                  }
+                  </div>
+                </div>
+              </div>
+              {/* {isMembersDay ? 
+              <img onClick={() => setMembersDayModalOpen(true)} src={membersDayEnding} style={{ width: "100%", height: "100%" }} alt="" />
+              : <img onClick={() => navigate('/members-day/guide')} src={membersDayStarting} style={{ width: "100%", height: "100%" }} alt="" />
+              } */}
             </div>
           </div>
-          {/* {isMembersDay ? 
-          <img onClick={() => setMembersDayModalOpen(true)} src={membersDayEnding} style={{ width: "100%", height: "100%" }} alt="" />
-          : <img onClick={() => navigate('/members-day/guide')} src={membersDayStarting} style={{ width: "100%", height: "100%" }} alt="" />
-        } */}
-        </div>
-      </div>
+        )}
 
       <hr style={{margin: "10px 0 10px 0", opacity: "0.5"}} />
       <div className="d-flex px-2" style={{alignContent: 'end', alignItems: 'end'}}>

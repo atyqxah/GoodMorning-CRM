@@ -19,6 +19,40 @@ export const useMembersDayCountdown = () => {
   );
   const diffSeconds = Math.floor((realTimeCountdown % (1000 * 60)) / 1000);
 
+  //* Helper function to generate recurring dates
+  const generateRecurringDates = (happyHour, monthsAhead = 12) => {
+    const dates = [];
+    const now = new Date();
+    const currentMonth = now.getMonth();
+    const currentYear = now.getFullYear();
+    
+    for (let i = 0; i <= monthsAhead; i++) {
+      const targetMonth = currentMonth + i;
+      const year = currentYear + Math.floor(targetMonth / 12);
+      const month = targetMonth % 12;
+
+      const recurringDate = new Date(year, month, happyHour.recurringDay, 0, 0, 0);
+
+      if (recurringDate.getDate() === happyHour.recurringDay) {
+        const startDate = new Date(happyHour.startAt + "T00:00:00");
+        const endDate = new Date(happyHour.endAt + "T23:59:59");
+        
+        if (recurringDate >= startDate && recurringDate <= endDate) {
+          const year = recurringDate.getFullYear();
+          const month = String(recurringDate.getMonth() + 1).padStart(2, '0');
+          const day = String(recurringDate.getDate()).padStart(2, '0');
+          
+          dates.push({
+            ...happyHour,
+            date: `${year}-${month}-${day}`
+          });
+        }
+      }
+    }
+        
+    return dates;
+  };
+
   //* Fetch loyalty campaign data only once
   useEffect(() => {
     const getLoyaltyCampaign = async () => {
@@ -32,9 +66,7 @@ export const useMembersDayCountdown = () => {
       }
     };
 
-    if (!loyaltyCampaign) {
-      getLoyaltyCampaign();
-    }
+    if (!loyaltyCampaign) getLoyaltyCampaign();
   }, [loyaltyCampaign]);
 
   //* Calculate countdown based on campaign data
@@ -49,25 +81,45 @@ export const useMembersDayCountdown = () => {
         return;
       }
 
-      const sortedHappyHours = [...happyHours].sort((a, b) => {
-        return new Date(a.startAt).getTime() - new Date(b.startAt).getTime();
+      const allHappyHourDates = [];
+      
+      for (const happyHour of happyHours) {
+        if (happyHour.cycleType === "RECURRING_DAY" && happyHour.recurringDay) {
+          const recurringDates = generateRecurringDates(happyHour);
+          allHappyHourDates.push(...recurringDates);
+        } else {
+          allHappyHourDates.push({
+            ...happyHour,
+            date: happyHour.startAt
+          });
+        }
+      }
+
+      const sortedHappyHours = allHappyHourDates.sort((a, b) => {
+        return new Date(a.date).getTime() - new Date(b.date).getTime();
       });
 
       let foundActiveOrNext = false;
 
-      //* Active
+      //* Check for active or next happy hour
       for (const happyHour of sortedHappyHours) {
-        const starting = new Date(happyHour.startAt + "T00:00:00");
-        const ending = new Date(happyHour.endAt + "T23:59:59");
+        const happyHourDate = happyHour.date;
+        const starting = new Date(happyHourDate + "T00:00:00");
+        const ending = new Date(happyHourDate + "T23:59:59");
 
+        // If this happy hour is in the future, set countdown to it
         if (now.getTime() < starting.getTime()) {
           setIsMembersDay(false);
+          setActiveHappyHour(null);
           const newCountdown = differenceInMilliseconds(starting, now);
           setCountdown(newCountdown);
           setRealTimeCountdown(newCountdown);
           foundActiveOrNext = true;
           break;
-        } else if (now.getTime() <= ending.getTime()) {
+        } 
+        
+        // If this happy hour is currently active
+        if (now.getTime() <= ending.getTime()) {
           setActiveHappyHour(happyHour);
           setIsMembersDay(true);
           const newCountdown = differenceInMilliseconds(ending, now);
@@ -78,22 +130,25 @@ export const useMembersDayCountdown = () => {
         }
       }
 
-      //* Upcoming
+      //* Set upcoming happy hour dates
+      const upcomingDates = [];
       for (const happyHour of sortedHappyHours) {
-        // const starting = new Date(happyHour.startAt + "T00:00:00");
+        const ending = new Date(happyHour.date + "T23:59:59");
 
-        // if (now.getTime() < starting.getTime()) {
-          setUpcomingHappyHour((prev) => {
-            const date = new Date(happyHour.startAt).getDate();
-            if (prev.includes(date)) return prev;
-            
-            return [...prev, date].sort((a, b) => a - b);
-          });
-        // }
+        if (now.getTime() <= ending.getTime()) {
+          const date = new Date(happyHour.date).getDate();
+          if (!upcomingDates.includes(date)) {
+            upcomingDates.push(date);
+          }
+        }
+
       }
+      
+      setUpcomingHappyHour(upcomingDates.sort((a, b) => a - b));
 
       if (!foundActiveOrNext) {
         setIsMembersDay(false);
+        setActiveHappyHour(null);
         setCountdown(0);
         setRealTimeCountdown(0);
       }
@@ -104,7 +159,7 @@ export const useMembersDayCountdown = () => {
     }
   }, [loyaltyCampaign, setIsMembersDay]);
 
-  // Update countdown every second
+  //* Update countdown every second
   useEffect(() => {
     if (countdown <= 0) return;
 
@@ -118,49 +173,6 @@ export const useMembersDayCountdown = () => {
     return () => clearInterval(interval);
   }, [countdown]);
 
-  // // Recalculate when countdown reaches zero
-  // useEffect(() => {
-  //   if (realTimeCountdown <= 0 && countdown > 0) {
-  //     const now = new Date();
-  //     const happyHours = loyaltyCampaign?.config?.happyHour;
-
-  //     if (happyHours && happyHours.length > 0) {
-  //       const sortedHappyHours = [...happyHours].sort((a, b) => {
-  //         return new Date(a.startAt).getTime() - new Date(b.startAt).getTime();
-  //       });
-
-  //       let foundNext = false;
-
-  //       for (const happyHour of sortedHappyHours) {
-  //         const starting = new Date(happyHour.startAt + "T00:00:00");
-  //         const ending = new Date(happyHour.endAt + "T23:59:59");
-
-  //         if (now.getTime() < starting.getTime()) {
-  //           setIsMembersDay(false);
-  //           const newCountdown = differenceInMilliseconds(starting, now);
-  //           setCountdown(newCountdown);
-  //           setRealTimeCountdown(newCountdown);
-  //           foundNext = true;
-  //           break;
-  //         } else if (now.getTime() <= ending.getTime()) {
-  //           setIsMembersDay(true);
-  //           const newCountdown = differenceInMilliseconds(ending, now);
-  //           setCountdown(newCountdown);
-  //           setRealTimeCountdown(newCountdown);
-  //           foundNext = true;
-  //           break;
-  //         }
-  //       }
-
-  //       if (!foundNext) {
-  //         setIsMembersDay(false);
-  //         setCountdown(0);
-  //         setRealTimeCountdown(0);
-  //       }
-  //     }
-  //   }
-  // }, [realTimeCountdown, countdown, loyaltyCampaign, setIsMembersDay]);
-
   return {
     diffDays,
     diffHours,
@@ -169,6 +181,6 @@ export const useMembersDayCountdown = () => {
     activeHappyHour,
     upcomingHappyHour,
     realTimeCountdown,
-    isMembersDay
+    isMembersDay,
   };
 };
