@@ -319,8 +319,8 @@ const Submissions = () => {
                           RM {parseFloat(receipt.getSubmissionInfo.receipts[0].amount).toFixed(2)}
                         </div>
                         <button
-                          onClick={() => getStatusText(receipt.getSubmissionInfo.status) === "Rejected" && handleOnOpenReceiptDetails(receipt.getSubmissionInfo.id)}
-                          style={{ fontSize: "24px", width: "100%", border: 'none', cursor: `${getStatusText(receipt.getSubmissionInfo.status) === "Rejected" ? 'pointer' : 'default'} ` }}
+                          onClick={() => getStatusText(receipt.getSubmissionInfo.status) === `${t('Rejected')}` && handleOnOpenReceiptDetails(receipt.getSubmissionInfo.id)}
+                          style={{ fontSize: "24px", width: "100%", border: 'none', cursor: `${getStatusText(receipt.getSubmissionInfo.status) === `${t('Rejected')}` ? 'pointer' : 'default'} ` }}
                           className={`montserrat attendance-status-${getStatusColor(receipt.getSubmissionInfo.status)}`}
                         >
                           {getStatusText(receipt.getSubmissionInfo.status)}
@@ -331,13 +331,17 @@ const Submissions = () => {
                 : null}
             </div>
           </TabPane>
-          <TabPane tab={t("Points History")} key="pointHistory">
+          <TabPane tab={t("Points History")} key="pointHistory" >
+            <div style={{marginTop: '50px'}}>
             {renderSelect()}
             {filteredPointHistory.length &&
               filteredPointHistory.map(transaction => (
-                <div key={transaction.id} className="mt-5 sales-container px-3">
-                  <div className="box-style-3 d-flex">
+                <div key={transaction.id} className="mt-2 sales-container px-3">
+                  <div style={{marginTop: '10px', paddingTop: `${transaction.description.includes("Happy Hour") ? '10px' : '0px'}`, boxShadow: '0px 0px 4px rgba(0, 0, 0, 0.25)'}}>                 
+                  {transaction.description.includes("Happy Hour") && <div style={{width: 'fit-content',background: '#fe5000', fontWeight: 'bold' , padding: '4px 24px' , borderEndEndRadius: '15px', borderTopRightRadius: '15px'}}><p style={{color: 'white'}}>Member's Day {transaction.description.match(/\d+\.?\d*/)[0]}x Points</p></div>}
+                  <div className="box-style-3 d-flex" style={{position: 'relative'}}>
                     <div className="receipt-info p-3">
+                      
                       <div className="invoice-number font-weight-bold montserrat" style={{ fontSize: "16px" }}>
                         {new Date(transaction.updatedAt)
                           .toLocaleDateString("en-GB", {
@@ -360,8 +364,11 @@ const Submissions = () => {
                       </h2>
                     </div>
                   </div>
+                  </div> 
                 </div>
               ))}
+            </div>
+
           </TabPane>
         </Tabs>
       </div>
