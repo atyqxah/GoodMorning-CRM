@@ -21,7 +21,11 @@ const RewardInfo = () => {
   const localtoken = localStorage.getItem("user-token");
   const [activeKey, setActiveKey] = useState("2");
 
-  const instructionsLines = (convertLinksInText(location.state.descriptionTnc).split('\n').filter(line => line.trim() !== ''));
+  const rawDescTnc = convertLinksInText(location.state.descriptionTnc ?? "") || "";
+  const instructionsLinesTnc = (rawDescTnc.split('\n').filter(line => line.trim() !== ''));
+  const rawProductDesc = convertLinksInText(location.state.reward?.description ?? "") || "";
+  const instructionsLinesProductInfo = rawProductDesc.split("\n").filter(line => line.trim() !== "");
+  
   const tabItems = [
     {
       key: "1",
@@ -50,18 +54,10 @@ const RewardInfo = () => {
               marginBottom: "60px"
             }}
           >
-            <li className="my-1">{t('Go to your shopping cart and select your purchases to "Check Out".')}</li>
-            <li className="my-1">{t("At the Checkout page.")}</li>
-            <li className="my-1">
-              {t(
-                'Enter your promotion code on the Gift Card in the "Enter Voucher Code" field and tap on the "Apply" button to redeem your Gift Card.'
-              )}
-            </li>
-            <li className="my-1">
-              {t(
-                'Once applied, continue to check out by tapping on the "Proceed to Checkout" button for the website or "Place Order" button to continue the payment and complete the purchase.'
-              )}
-            </li>
+            <div>
+              {/* //TODO NEed to do translation again */}
+              {product ? null : instructionsLinesProductInfo.map((line, index) => <p dangerouslySetInnerHTML={{ __html: line }} key={index} className="my-1"/>)}
+            </div>
           </ol>
         </div>
       )
@@ -85,25 +81,8 @@ const RewardInfo = () => {
               fontWeight: "400",
               marginBottom: "60px"
             }}
-          >
-            <li className="my-1">{t("Only ONE (1) Reload PIN Reward can be used per reload")}.</li>
-            <li className="my-1">
-              {t(
-                'To utilize the Reload Pin, log in on the microsite. At "Rewards", tap on the "View Now" button under your rewards. Then, tap on the copy icon next to the Voucher Code of the respective rewards and follow the steps provided'
-              )}
-              .
-            </li>
-            <li className="my-1">
-              {t(
-                "Used Reload Pin Reward are non-reversible. Once used, the amount is not exchangeable nor refundable for credits, cash or such replacement in part or in full."
-              )}
-            </li>
-            <li className="my-1">
-              {t(
-                "TNG Digital will not in any way contact users for any personal information or account credentials for this Campaign."
-              )}
-            </li>
-          </ul>
+            dangerouslySetInnerHTML={{ __html: instructionsLinesTnc.join("") }}
+          />
         </div>
       )
     }
@@ -189,7 +168,7 @@ const RewardInfo = () => {
             </div>
             {product ? (
               <div className="mt-1">
-                {instructionsLines.map((line, index) => (
+                {instructionsLinesProductInfo.map((line, index) => (
                   <p className="align-left t-grey montserrat-14" dangerouslySetInnerHTML={{ __html: line }} key={index}/>
                   /* Plant-Based Complete Nutrition Beverage, 18 Multi-grains, 28 Vitamins and Minerals, Protein + CaHMB,
                   High Dietary Fibre, Omega 3 & 6, Lutein, Prebiotics FOS, Low GI, Gluten Free, Lactose Free,
