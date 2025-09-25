@@ -13,7 +13,7 @@ const ReceiptDetailsModal = ({
   reason
 }) => {
   const [height, setHeight] = useState(0);
-  const campaignId = process.env.REACT_APP_CAMPAIGN_ID; 
+  const campaignId = process.env.REACT_APP_CAMPAIGN_ID;
   const [isLoading, setIsLoading] = useState(false);
   const { t } = useTranslation();
 
