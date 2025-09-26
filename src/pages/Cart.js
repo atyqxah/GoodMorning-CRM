@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import backArrow from "../assets/icons/Combined Shape(1).png";
-import { Modal, Button, message, Checkbox } from "antd";
+import { Button, message } from "antd";
 import React, { useEffect, useState } from "react";
 import axiosClient from "../utils/axiosClient";
 import CartItem from "../components/CartItem";
@@ -25,7 +25,6 @@ const Cart = () => {
   const localtoken = localStorage.getItem("user-token");
   const [discountRate, setDiscountRate] = useState(null);
   const [discountedPoints, setDiscountedPoints] = useState(0);
-  const [address, setAddress] = useState([]);
   const [redeemed, setRedeemed] = useState(0);
 
   useEffect(() => {
@@ -39,7 +38,6 @@ const Cart = () => {
 
         if (res) {
           dispatch(saveUser(res.data.data.personalInfo));
-          setAddress(res.data.data.addressInfo);
         }
       } catch (error) {
         message.error(error.message);
@@ -154,61 +152,6 @@ const Cart = () => {
   const productCarts = userCart.filter(_cart => _cart?.shopItem?.reward?.type === "PRODUCT");
 
   const voucherCarts = userCart.filter(_cart => _cart?.shopItem?.reward?.type === "VOUCHER");
-
-  const handleConfirm = () => {
-    setIsLoading(true);
-    setRedeem(false);
-
-    if (
-      redeemed +
-        userCart.filter(cart => cart.isSelected).reduce((total, cartItem) => total + parseInt(cartItem.qty), 0) >
-      3
-    ) {
-      alert("You have already reached maximum 3 redemptions of the month");
-      setIsLoading(false);
-      return;
-    }
-
-    if (!address.length) {
-      navigate("/add/address", {
-        state: {
-          currency: "WALLET",
-          total: !discountedPoints ? totalPoint : discountedPoints,
-          type: "WALLET_SHOP",
-          item: "PRODUCT"
-        }
-      });
-      return;
-    }
-
-    const add = address
-      .map(function (e) {
-        return e;
-      })
-      .sort()
-      .reverse()[0];
-    axiosClient
-      .post("/orders", {
-        currency: "WALLET",
-        total: !discountedPoints ? totalPoint : discountedPoints,
-        type: "WALLET_SHOP",
-        ...(add.id && { addressId: add.id })
-      })
-      .then(result => {
-        if (result?.data?.data) {
-          navigate("/success");
-        } else {
-          console.error("result: ", result);
-        }
-      })
-      .catch(err => {
-        console.error("fetchUserCartsSummary: ", err);
-        message.error(err.message);
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
-  };
 
   return (
     <div id="cart-page" className="px-3">
@@ -353,10 +296,10 @@ const Cart = () => {
                     3
                 }
                 className="landing-btn montserrat"
-                onClick={() => setRedeem(true)}
+                onClick={() => navigate("/address", { state: { redeemed, selectedCarts, isAbleToCheckout, userCart, discountedPoints, totalPoint } })}
                 style={{fontSize: "18px"}}
               >
-                {t("Checkout")}
+                {t("Select Address")}
               </Button>
             </div>
           </>
@@ -384,33 +327,6 @@ const Cart = () => {
           </div>
         )}
       </div>
-      <Modal
-        open={redeem}
-        cancelButtonProps={{ style: { display: "none" } }}
-        okButtonProps={{ style: { display: "none" } }}
-        centered
-        closable={false}
-        onCancel={() => setRedeem(false)}
-      >
-        <div className="align-center">
-          <h2 className="mt-2 montserrat" style={{fontSize: "20px"}}>{t("Redeem Reward")}</h2>
-          <p className="mt-1 t-grey montserrat-14">{t("ConfirmRedeem")}</p>
-          <Button
-            onClick={() => setRedeem(false)}
-            className="border-btn montserrat"
-            style={{ width: "40%", borderRadius: "12px", fontWeight: "700", fontSize: "18px" }}
-          >
-            {t("Cancel")}
-          </Button>
-          <Button
-            onClick={handleConfirm}
-            style={{ fontWeight: "700", width: "40%", borderRadius: "12px", fontSize: "18px" }}
-            className="ml-2 landing-btn montserrat"
-          >
-            {t("Confirm")}
-          </Button>
-        </div>
-      </Modal>
     </div>
   );
 };
