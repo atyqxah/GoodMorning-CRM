@@ -26,7 +26,7 @@ const RewardInfo = () => {
   const instructionsLines = (convertLinksInText(location.state.descriptionTnc).split('\n').filter(line => line.trim() !== ''));
   const [isRedeemModalOpen, setIsRedeemModalOpen] = useState(false);
   const { user } = useSelector((state) => state.user);
-  const isRedeemable = user?.totalUnitsBalance >= Number(location.state.reward.rewardValue)
+  const isRedeemable = user?.totalUnitsBalance >= Number(location.state.priceValue)
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
 
@@ -170,8 +170,8 @@ const RewardInfo = () => {
       shopItemId: location.state.id,
       qty: 1,
       currency: "WALLET",
-      totalPrice: Number(location.state.reward.rewardValue) * ((100 - user.tier.discountRate) / 100), //* Goodmorning project has discount
-      total: Number(location.state.reward.rewardValue) * ((100 - user.tier.discountRate) / 100),
+      totalPrice: Number(location.state.priceValue) * ((100 - user.tier.discountRate) / 100), //* Goodmorning project has discount
+      total: Number(location.state.priceValue) * ((100 - user.tier.discountRate) / 100),
       description: true,
       type: "WALLET_SHOP"
     }).then(() => {

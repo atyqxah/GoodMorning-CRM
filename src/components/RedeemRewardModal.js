@@ -1,6 +1,5 @@
 const RedeemRewardModal = ({
   isRedeemable,
-  isOpen,
   onClose = () => {},
   onConfirm,
   isLoading,
