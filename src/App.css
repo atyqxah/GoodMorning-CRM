@@ -549,6 +549,20 @@ background-color: #fff3ed;
     padding-top: 10px
   }
 
+.selectable-address-card {
+  box-shadow: 0px 0px 23px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding-left: 16px;
+  margin-top: 16px;
+  position: relative;
+  padding-top: 10px;
+  cursor: pointer;  
+}
+
+.selectable-address-card:hover {
+    border: 1px solid #fe5000 !important;
+}
+
 .edit-address-btn {
   margin-left: auto;
     width: 55%;
