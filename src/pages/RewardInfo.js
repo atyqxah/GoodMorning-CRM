@@ -8,6 +8,9 @@ import pickupAvailable from "../assets/Screenshot 2024-01-27 232447.png";
 import WhatsAppHotline from "../components/HotlineButton";
 import { useTranslation } from "react-i18next";
 import { convertLinksInText } from "../utils/convertLinksInText";
+import RedeemRewardModal from "../components/RedeemRewardModal";
+import { useDispatch, useSelector } from "react-redux";
+import { saveUser } from "../redux/slices/userSlice";
 
 const RewardInfo = () => {
   const { t } = useTranslation();
@@ -20,8 +23,13 @@ const RewardInfo = () => {
     location.state.reward.category[0] === "Product" || location.state.reward.category[0] === "Refill Pack";
   const localtoken = localStorage.getItem("user-token");
   const [activeKey, setActiveKey] = useState("2");
-
   const instructionsLines = (convertLinksInText(location.state.descriptionTnc).split('\n').filter(line => line.trim() !== ''));
+  const [isRedeemModalOpen, setIsRedeemModalOpen] = useState(false);
+  const { user } = useSelector((state) => state.user);
+  const isRedeemable = user?.totalUnitsBalance >= Number(location.state.priceValue)
+  const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useDispatch();
+
   const tabItems = [
     {
       key: "1",
@@ -109,6 +117,21 @@ const RewardInfo = () => {
     }
   ];
 
+   useEffect(() => {
+    const check = async () => {
+      try {
+        const res = await axiosClient.get("/users/details");
+
+        if (res) dispatch(saveUser(res.data.data.personalInfo));
+        
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    check();
+  }, []);
+
+
   useEffect(() => {
     if (!localtoken) navigate("/landing");
   }, []);
@@ -141,8 +164,27 @@ const RewardInfo = () => {
       .finally(() => setIsAddingToCart(false));
   };
 
+  const redeemVoucher = async () => {
+    setIsLoading(true);
+    await axiosClient.post("orders-direct", {
+      shopItemId: location.state.id,
+      qty: 1,
+      currency: "WALLET",
+      totalPrice: Number(location.state.priceValue) * ((100 - user.tier.discountRate) / 100), //* Goodmorning project has discount
+      total: Number(location.state.priceValue) * ((100 - user.tier.discountRate) / 100),
+      description: true,
+      type: "WALLET_SHOP"
+    }).then(() => {
+      navigate("/success");
+    }).catch(err => {
+      console.error("redeemVoucher: ", err);
+      message.error(err?.response?.data?.message || 'Error occur on redeem voucher.');
+    })
+  };
+
   return (
-    <div>
+    <div >
+      {isRedeemModalOpen && <RedeemRewardModal isOpen={isRedeemModalOpen} onClose={() => setIsRedeemModalOpen(false)} isRedeemable={isRedeemable} onConfirm={async () => await redeemVoucher()} isLoading={isLoading} />}
       <div
       // className="mt-3"
       >
@@ -227,25 +269,24 @@ const RewardInfo = () => {
               {t("pts")}
             </span>
           </div>
-          {product ? (
+          {location.state.reward.type === 'VOUCHER' ? (
             <div className="mr-2 mt-1">
               <Button
                 onClick={() => {
-                  setIsAddingToCart(true);
-                  handleAddToCart();
+                  setIsRedeemModalOpen(true);
+                  // setIsAddingToCart(true);
+                  // handleAddToCart();
                 }}
-                // disabled={true}
                 style={{
                   height: "40px",
                   backgroundColor: "white",
                   border: "none",
                   borderRadius: "5px",
-                  fontWeight: "600"
+                  fontWeight: "500"
                 }}
-                className="align-center t-orange cart-btn"
+                className="align-center t-orange montserrat-16"
               >
                 Redeem
-                {/* {t('Coming Soon')} */}
               </Button>
             </div>
           ) : (

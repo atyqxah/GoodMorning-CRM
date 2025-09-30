@@ -140,7 +140,7 @@ const PointShop = () => {
   };
 
   const handleStock = (e) => {
-    if (e.reward.qtyUsed >= e.reward.qtyMax) {
+    if (e.totalStock <= 0) {
       return;
     }
     navigate("/reward/info", { state: e });
@@ -232,7 +232,8 @@ const PointShop = () => {
           <div style={{ flexGrow: "1", height: "65vh", overflowY: "scroll", paddingBottom: "100px" }} className="px-2">
             {shopItems && shopItems.length
               ? shopItems.map((e, i) => {
-                  const isOutOfStock = e.reward.qtyUsed >= e.reward.qtyMax;
+                  const isOutOfStock = e.totalStock <= 0 //* Expired at is included in totalStock (But cannot proceed to add to cart)
+
                   return (
                     <div key={i} className="mb-1">
                       <div
