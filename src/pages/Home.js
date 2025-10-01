@@ -581,7 +581,7 @@ const Home = () => {
                         {e.name}
                       </p>
                       {
-                        convertLinksInText(e.descriptionTnc).split('\n').filter(line => line.trim() !== '').map((line,index) => (
+                        e.descriptionTnc && convertLinksInText(e.descriptionTnc).split('\n').filter(line => line.trim() !== '').map((line,index) => (
                           <p
                           key={index}
                           className="align-left font-weight-boldish t-grey mb-1"
