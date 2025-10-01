@@ -31,6 +31,7 @@ const HuatLong = lazy(() => import("./pages/HuatLongLong.js"));
 const Language = lazy(() => import("./pages/Language.js"));
 const Referral = lazy(() => import("./pages/Referral.js"));
 const MembersDay = lazy(() => import("./pages/MembersDay.js"));
+const Address = lazy(() => import("./pages/Address.js"));
 
 function App() {
   const [language, setLanguage] = useState(localStorage.getItem("language"));
@@ -64,6 +65,7 @@ function App() {
             <Route path="/reward/info" element={<RewardInfo />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/details" element={<ProfileDetails />} />
+            <Route path="/address" element={<Address />} />
             <Route path="/allAddress" element={<AddressPage />} />
             <Route path="/add/address" element={<AddAddress />} />
             <Route path="/update/address" element={<UpdateAddress />} />

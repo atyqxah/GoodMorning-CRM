@@ -18,6 +18,7 @@ import VoucherModal from "../components/VoucherModal";
 import tng from "../assets/tng.png";
 import tnc from "../assets/tnc.png";
 import { addMonths } from 'date-fns';
+import { convertLinksInText } from "../utils/convertLinksInText";
 
 const PointShop = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -39,6 +40,9 @@ const PointShop = () => {
   const [howToRedeem, setHowToRedeem] = useState(false);
   const [termsCondition, setTermsCondition] = useState(false);
   const [voucherExpiry, setVoucherExpiry] = useState("");
+
+
+  
 
   useEffect(() => {
     if (!localtoken) navigate("/landing");
@@ -234,6 +238,8 @@ const PointShop = () => {
               ? shopItems.map((e, i) => {
                   const isOutOfStock = e.totalStock <= 0 //* Expired at is included in totalStock (But cannot proceed to add to cart)
 
+                  const rawProductDesc = convertLinksInText(e.reward.description) || "";
+                  const instructionsLinesProductInfo = rawProductDesc.split("\n").filter(line => line.trim() !== "");
                   return (
                     <div key={i} className="mb-1">
                       <div
@@ -283,9 +289,21 @@ const PointShop = () => {
                         </div>
                         <div className="pl-1 d-flex" style={{ flexGrow: "1", flexDirection: "column", gap: "5px" }}>
                           <p className="align-left font-weight-bold small-t montserrat-14">{e.name}</p>
-                          <p className="align-left font-weight-boldish t-grey montserrat" style={{ fontSize: "10px" }}>
+                          {/* <p className="align-left font-weight-boldish t-grey montserrat" style={{ fontSize: "10px" }}>
                             {e.reward.description}
-                          </p>
+                          </p> */}
+                          <p
+                            className="align-left t-grey montserrat-12"
+                            style={{
+                              display: "-webkit-box",
+                              WebkitLineClamp: 1,
+                              WebkitBoxOrient: "vertical",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                              maxWidth: "100%",
+                            }}
+                            dangerouslySetInnerHTML={{ __html: instructionsLinesProductInfo.join(" ") }}
+                          />
                           <div className="d-flex half-width justify-content-between" style={{ width: "90%" }}>
                             <span className="align-left xs-t montserrat-14">
                               {e.priceValue} {t("pts")}
