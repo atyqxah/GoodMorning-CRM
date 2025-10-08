@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import backArrow from "../assets/icons/Combined Shape(1).png";
-import { Modal, Button, message, Checkbox } from "antd";
+import { Modal, Button, message } from "antd";
 import React, { useEffect, useState } from "react";
 import axiosClient from "../utils/axiosClient";
 import CartItem from "../components/CartItem";
@@ -27,6 +27,8 @@ const Cart = () => {
   const [discountedPoints, setDiscountedPoints] = useState(0);
   const [address, setAddress] = useState([]);
   const [redeemed, setRedeemed] = useState(0);
+  const [isRedeemable, setIsRedeemable] = useState(false);  
+
 
   useEffect(() => {
     if (!localtoken) navigate("/landing");
@@ -69,6 +71,7 @@ const Cart = () => {
           ).length;
 
           const totalRedeemed = products + vouchers;
+          setIsRedeemable(totalRedeemed <= 3);
 
           // const products = res.data.checkProduct
           // 	.map(product => product.orderItem)
@@ -159,11 +162,7 @@ const Cart = () => {
     setIsLoading(true);
     setRedeem(false);
 
-    if (
-      redeemed +
-        userCart.filter(cart => cart.isSelected).reduce((total, cartItem) => total + parseInt(cartItem.qty), 0) >
-      3
-    ) {
+    if (!isRedeemable) {
       alert("You have already reached maximum 3 redemptions of the month");
       setIsLoading(false);
       return;
