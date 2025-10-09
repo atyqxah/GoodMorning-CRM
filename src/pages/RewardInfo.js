@@ -31,7 +31,7 @@ const RewardInfo = () => {
   
   const [isRedeemModalOpen, setIsRedeemModalOpen] = useState(false);
   const { user } = useSelector((state) => state.user);
-  const [isMaxRedeemed, setIsMaxRedeemed] = useState(false);
+  const [isMaxRedeemed, setIsMaxRedeemed] = useState();
   const isRedeemable = user?.totalUnitsBalance >= Number(location.state.priceValue)
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
@@ -207,6 +207,8 @@ const RewardInfo = () => {
       message.error(err?.response?.data?.message || 'Error occur on redeem voucher.');
     })
   };
+
+  if(isMaxRedeemed === undefined) return
 
   return (
     <div >
