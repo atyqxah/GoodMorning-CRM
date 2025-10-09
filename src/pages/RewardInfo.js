@@ -36,8 +36,6 @@ const RewardInfo = () => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
 
-
-  const instructionsLines = (convertLinksInText(location.state.descriptionTnc).split('\n').filter(line => line.trim() !== ''));
   const tabItems = [
     {
       key: "1",
