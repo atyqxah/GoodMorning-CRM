@@ -31,7 +31,8 @@ const RewardInfo = () => {
   
   const [isRedeemModalOpen, setIsRedeemModalOpen] = useState(false);
   const { user } = useSelector((state) => state.user);
-  const isRedeemable = user?.totalUnitsBalance >= Number(location.state.reward.rewardValue)
+  const [isMaxRedeemed, setIsMaxRedeemed] = useState(false);
+  const isRedeemable = user?.totalUnitsBalance >= Number(location.state.priceValue)
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
 
@@ -122,6 +123,51 @@ const RewardInfo = () => {
     setActiveKey(key);
   };
 
+    useEffect(() => {
+    const check = async () => {
+      try {
+        const res = await axiosClient.get("/users/details");
+
+        if (res) dispatch(saveUser(res.data.data.personalInfo))
+      } catch (error) {
+        message.error(error.message);
+      }
+    };
+    check();
+    
+    const fetchDataForCurrentMonth = async () => {
+      try {
+        // const currentMonth = new Date().getMonth() + 1;
+        const res = await axiosClient.get("/order/get");
+        if (res) {
+          const today = new Date();
+          const firstDay = new Date(today.getFullYear(), today.getMonth(), 1, 0, 0, 0, 0);
+          const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0, 23, 59, 59, 999);
+
+          const products = res.data.checkProduct
+            .map(order => order.orderItem)
+            .flat()
+            .filter(item => new Date(item.createdAt) >= firstDay && new Date(item.createdAt) <= lastDay)
+            .reduce((total, orderItem) => total + parseInt(orderItem.qty), 0);
+
+          const vouchers = res.data.checkVoucher.filter(
+            voucher =>
+              voucher.sourceType === "ORDER" &&
+              new Date(voucher.createdAt) >= firstDay &&
+              new Date(voucher.createdAt) <= lastDay
+          ).length;
+
+          const totalRedeemed = products + vouchers;
+          setIsMaxRedeemed(totalRedeemed >= 3);
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+        // Handle error as needed
+      }
+    };
+    fetchDataForCurrentMonth();
+  }, []);
+
   const handleAddToCart = () => {
     // Prevent multiple clicks while the action is processing
     if (isAddingToCart) {
@@ -152,8 +198,8 @@ const RewardInfo = () => {
       shopItemId: location.state.id,
       qty: 1,
       currency: "WALLET",
-      totalPrice: Number(location.state.reward.rewardValue) * ((100 - user.tier.discountRate) / 100), //* Goodmorning project has discount
-      total: Number(location.state.reward.rewardValue) * ((100 - user.tier.discountRate) / 100),
+      totalPrice: Number(location.state.priceValue) * ((100 - user.tier.discountRate) / 100), //* Goodmorning project has discount
+      total: Number(location.state.priceValue) * ((100 - user.tier.discountRate) / 100),
       description: true,
       type: "WALLET_SHOP"
     }).then(() => {
@@ -166,7 +212,7 @@ const RewardInfo = () => {
 
   return (
     <div >
-      {isRedeemModalOpen && <RedeemRewardModal isOpen={isRedeemModalOpen} onClose={() => setIsRedeemModalOpen(false)} isRedeemable={isRedeemable} onConfirm={async () => await redeemVoucher()} isLoading={isLoading} />}
+      {isRedeemModalOpen && <RedeemRewardModal isMaxRedeemed={isMaxRedeemed} isOpen={isRedeemModalOpen} onClose={() => setIsRedeemModalOpen(false)} isRedeemable={isRedeemable} onConfirm={async () => await redeemVoucher()} isLoading={isLoading} />}
       <div
       // className="mt-3"
       >

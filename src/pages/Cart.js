@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import backArrow from "../assets/icons/Combined Shape(1).png";
-import { Button, message } from "antd";
+import { Modal, Button, message } from "antd";
 import React, { useEffect, useState } from "react";
 import axiosClient from "../utils/axiosClient";
 import CartItem from "../components/CartItem";
@@ -26,6 +26,8 @@ const Cart = () => {
   const [discountRate, setDiscountRate] = useState(null);
   const [discountedPoints, setDiscountedPoints] = useState(0);
   const [redeemed, setRedeemed] = useState(0);
+  const [isRedeemable, setIsRedeemable] = useState(false);  
+
 
   useEffect(() => {
     if (!localtoken) navigate("/landing");
@@ -67,6 +69,7 @@ const Cart = () => {
           ).length;
 
           const totalRedeemed = products + vouchers;
+          setIsRedeemable(totalRedeemed <= 3);
 
           // const products = res.data.checkProduct
           // 	.map(product => product.orderItem)
@@ -152,6 +155,57 @@ const Cart = () => {
   const productCarts = userCart.filter(_cart => _cart?.shopItem?.reward?.type === "PRODUCT");
 
   const voucherCarts = userCart.filter(_cart => _cart?.shopItem?.reward?.type === "VOUCHER");
+
+  const handleConfirm = () => {
+    setIsLoading(true);
+    setRedeem(false);
+
+    if (!isRedeemable) {
+      alert("You have already reached maximum 3 redemptions of the month");
+      setIsLoading(false);
+      return;
+    }
+
+    if (!address.length) {
+      navigate("/add/address", {
+        state: {
+          currency: "WALLET",
+          total: !discountedPoints ? totalPoint : discountedPoints,
+          type: "WALLET_SHOP",
+          item: "PRODUCT"
+        }
+      });
+      return;
+    }
+
+    const add = address
+      .map(function (e) {
+        return e;
+      })
+      .sort()
+      .reverse()[0];
+    axiosClient
+      .post("/orders", {
+        currency: "WALLET",
+        total: !discountedPoints ? totalPoint : discountedPoints,
+        type: "WALLET_SHOP",
+        ...(add.id && { addressId: add.id })
+      })
+      .then(result => {
+        if (result?.data?.data) {
+          navigate("/success");
+        } else {
+          console.error("result: ", result);
+        }
+      })
+      .catch(err => {
+        console.error("fetchUserCartsSummary: ", err);
+        message.error(err.message);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
 
   return (
     <div id="cart-page" className="px-3">
