@@ -1,4 +1,5 @@
 const RedeemRewardModal = ({
+  isMaxRedeemed,
   isRedeemable,
   onClose = () => {},
   onConfirm,
@@ -48,23 +49,22 @@ const RedeemRewardModal = ({
             deducted once details confirmation are done.
           </p>
           <p style={{ fontSize: "14px", textAlign: "center", color: "red" }}>
-            {isRedeemable ? "**Once redeemed, items and e-vouchers cannot be canceled, returned, or exchanged for points." : "You don't have enough points to redeem this reward."
-        }
+            {isRedeemable && !isMaxRedeemed ? "**Once redeemed, items and e-vouchers cannot be canceled, returned, or exchanged for points." : isMaxRedeemed ? "You have redeemed a maximum of 3 rewards this month":"You don't have enough points to redeem this reward."}
           </p>
           <div style={{ display: "flex", gap: "8px", width: "100%" }}>
             <button
               style={{
-                cursor: `${!isRedeemable ? "not-allowed" : "pointer"}`,
+                cursor: `${!isRedeemable || isMaxRedeemed || isLoading ? "not-allowed" : "pointer"}`,
                 padding: "8px 16px",
                 width: "100%",
                 borderRadius: "16px",
                 outline: "none",
                 border: "none",
-                backgroundColor: `${isRedeemable ? "#FF5000" : "#C4C4C4"}`,
+                backgroundColor: `${isRedeemable && !isMaxRedeemed && !isLoading ? "#FF5000" : "#C4C4C4"}`,
                 color: "white",
                 fontWeight: "bold",
               }}
-                disabled={!isRedeemable}
+                disabled={!isRedeemable || isMaxRedeemed || isLoading}
               onClick={async () => await onConfirm()}
             >
               {isLoading ? "Submitting..." : "Confirm"}

@@ -236,10 +236,10 @@ const PointShop = () => {
           <div style={{ flexGrow: "1", height: "65vh", overflowY: "scroll", paddingBottom: "100px" }} className="px-2">
             {shopItems && shopItems.length
               ? shopItems.map((e, i) => {
-                  const isOutOfStock = e.totalStock <= 0 //* Expired at is included in totalStock (But cannot proceed to add to cart)
-
                   const rawProductDesc = convertLinksInText(e.reward.description) || "";
                   const instructionsLinesProductInfo = rawProductDesc.split("\n").filter(line => line.trim() !== "");
+                  const isOutOfStock = e.totalStock <= 0 //* Expired at is included in totalStock (But cannot proceed to add to cart)
+
                   return (
                     <div key={i} className="mb-1">
                       <div
