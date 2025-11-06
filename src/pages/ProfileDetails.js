@@ -234,6 +234,7 @@ const ProfileDetails = () => {
                 value={day}
                 style={{ width: "20%", border: "2px solid grey", fontWeight: "300" }}
                 onChange={e => setDay(e.target.value)}
+                disabled
               />
               <span style={{ margin: "0 5px" }}>/</span>
               <Input
@@ -244,6 +245,7 @@ const ProfileDetails = () => {
                 value={month}
                 style={{ width: "20%", border: "2px solid grey", fontWeight: "300" }}
                 onChange={e => setMonth(e.target.value)}
+                disabled
               />
               <span style={{ margin: "0 5px" }}>/</span>
               <Input
@@ -254,6 +256,7 @@ const ProfileDetails = () => {
                 value={year}
                 style={{ width: "20%", border: "2px solid grey", fontWeight: "300" }}
                 onChange={e => setYear(e.target.value)}
+                disabled
               />
             </div>
 
