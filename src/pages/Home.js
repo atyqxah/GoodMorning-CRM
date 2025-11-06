@@ -31,6 +31,7 @@ import MembersDayModal from "../components/MembersDayModal";
 import { useMembersDayCountdown } from "../utils/hooks/useMembersDayCountdown";
 import getOrdinalSuffix from "../utils/ordinalSuffix";
 import { convertLinksInText } from "../utils/convertLinksInText";
+import outOfStock from '../assets/outOfStock.png';
 
 const Home = () => {
   const localtoken = localStorage.getItem("user-token");
@@ -65,10 +66,15 @@ const Home = () => {
   const [membersDayModalOpen, setMembersDayModalOpen] = useState(false);
   
   const {realTimeCountdown, isMembersDay,  diffDays, upcomingHappyHour, diffHours, diffMinutes, diffSeconds} = useMembersDayCountdown()
-
   useEffect(() => {
     setMembersDayModalOpen(isMembersDay)
   }, [isMembersDay])
+
+  const stripHtmlTags = (html) => {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  return tmp.textContent || tmp.innerText || '';
+};
     
   // const handleChange = value => {
   //   const monthApproved =
@@ -563,10 +569,23 @@ const Home = () => {
         <div className="x-scrolling d-flex px-2 mt-1" style={{ paddingBottom: "100px" }}>
           {shopItems && shopItems.length
             ? shopItems.map((e, i) => {
+              const isOutOfStock = e.totalStock <= 0;
                 return (
                   <div key={i} className="mr-1 mt-1">
                     <div className="reward">
-                      <div className="img-container">
+                      <div className="img-container pos-rel">
+                        {isOutOfStock &&
+                        <img
+                        style={{
+                          position: "absolute",
+                          objectFit: "contain",
+                          borderRadius: "10px",
+                          width: "100%"
+                        }}
+                        src={outOfStock}
+                        alt=""
+                        />
+                      }
                         <img
                           style={{
                             objectFit: "contain",
@@ -581,14 +600,24 @@ const Home = () => {
                         {e.name}
                       </p>
                       {
-                        e.descriptionTnc && convertLinksInText(e.descriptionTnc).split('\n').filter(line => line.trim() !== '').map((line,index) => (
-                          <p
-                          key={index}
-                          className="align-left font-weight-boldish t-grey mb-1"
-                          style={{ marginTop: "5px", fontSize: "10px", textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden' }}
-                          dangerouslySetInnerHTML={{ __html: line }}/>
-                          )
-                        )
+                        e.descriptionTnc && (() => {
+                          const text = stripHtmlTags(convertLinksInText(e.descriptionTnc));
+                          const truncated = text.length > 60 ? text.substring(0, 60) + '...' : text;
+                          return (
+                            <p
+                              className="align-left font-weight-boldish t-grey mb-1"
+                              style={{ 
+                                marginTop: "5px", 
+                                fontSize: "10px", 
+                                textOverflow: 'ellipsis', 
+                                whiteSpace: 'nowrap', 
+                                overflow: 'hidden'
+                              }}
+                            >
+                              {truncated}
+                            </p>
+                          );
+                        })()
                       }
                       <div className="d-flex justify-content-between">
                         <span className="align-left xs-t montserrat" style={{ fontSize: "10px" }}>
@@ -596,11 +625,10 @@ const Home = () => {
                         </span>
                         <div
                           className="plus-btn"
-                          onClick={() => {
-                            navigate("/reward/info", { state: e });
-                          }}
+                          style={{background: isOutOfStock ? '#C4C4C4' : '', cursor: isOutOfStock ? 'not-allowed' : 'pointer'}}
+                          onClick={() => { !isOutOfStock &&  navigate("/reward/info", { state: e })}}
                         >
-                          <span className="big-t" style={{ marginBottom: "3px" }}>
+                          <span className="big-t" style={{ marginBottom: "4px" }} >
                             +
                           </span>
                         </div>

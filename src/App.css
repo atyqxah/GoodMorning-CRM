@@ -258,19 +258,24 @@
 
 .plus-btn {
   display: flex;
-  align-items: self-end;
+  align-items: center;
+  justify-content: center;
   background-color: #fe5000;
   color: white;
   border-radius: 12px;
   width: 24px;
   height: 24px;
-  justify-content: center;
 }
 
 .plus-btn.small {
   width: 18px;
   height: 18px;
   align-items: center;
+}
+
+.big-t {
+  font-size: 20px;
+  line-height: 0;
 }
 
 .upload-receipt-input-file-box {
