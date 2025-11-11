@@ -114,6 +114,7 @@ const PointShop = () => {
     const query = {
       // DEFAULT:
       rewardTypes: ["VOUCHER", "PRODUCT"], //only show purchase able rewards
+      perPage: 50, //increase per page to 50
 
       // CUSTOM FILTER:
       ...(_selectedCategory &&
