@@ -5,7 +5,7 @@
  * Fixtures ensure consistent test environment and data isolation.
  */
 
-const { test as base } = require('@playwright/test');
+const playwright = require('@playwright/test');
 const LandingPage = require('../pages/landing.page');
 const LoginPage = require('../pages/login.page');
 const RegisterPage = require('../pages/register.page');
@@ -19,7 +19,7 @@ const CartPage = require('../pages/cart.page');
 /**
  * Extended test fixture with page objects
  */
-const test = base.extend({
+const test = playwright.test.extend({
   // Landing page fixture
   landingPage: async ({ page }, use) => {
     const landingPage = new LandingPage(page);
